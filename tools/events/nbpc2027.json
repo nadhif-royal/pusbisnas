@@ -1,0 +1,55 @@
+{
+  "code": "nbpc2027",
+  "prefix": "NBPC27",
+  "label": "NBPC 2027: National Business Plan Competition",
+  "full_name": "National Business Plan Competition (NBPC) 2027",
+  "issuer": "Pusat Bisnis Nasional",
+  "collaborator": "",
+  "nib": "0401260002686",
+  "issue_date": "2027-02-24",
+  "base_url": "https://www.pusbisnas.com",
+  "linkedin_organization_id": "",
+  "tiers": {
+    "gold": {
+      "code": "GOLD",
+      "label": "Gold",
+      "public_directory": true
+    },
+    "silver": {
+      "code": "SILV",
+      "label": "Silver",
+      "public_directory": true
+    },
+    "bronze": {
+      "code": "BRON",
+      "label": "Bronze",
+      "public_directory": true
+    },
+    "special": {
+      "code": "SPEC",
+      "label": "Special Award",
+      "public_directory": true
+    },
+    "participant": {
+      "code": "PART",
+      "label": "Participant",
+      "public_directory": false
+    }
+  },
+  "awards": {
+    "Juara 1": "gold",
+    "Juara 2": "gold",
+    "Juara 3": "gold",
+    "Juara Harapan 1": "silver",
+    "Juara Harapan 2": "silver",
+    "Juara Harapan 3": "silver",
+    "Top 10 Finalist": "bronze",
+    "Top 20 Finalist": "bronze",
+    "Top 30 Finalist": "bronze",
+    "Best of Sub Theme": "special",
+    "Best Innovation Award": "special",
+    "Best Financial Projection Award": "special",
+    "Best Proposal Design Award": "special",
+    "Verified Participant": "participant"
+  }
+}

@@ -101,11 +101,15 @@ def render(cfg, row, tier, badge):
     download = (f'<a class="btn ghost" href="{e(badge)}" download="{e(cid)}{Path(badge).suffix}">Unduh badge</a>'
                 if badge else "")
     details = [("Nama tim", row["nama_tim"]), ("Instansi", row["instansi"]),
+               ("Judul karya", row.get("judul_karya", "")),
                ("Kategori", row["kategori"]), ("Sub tema", row["subtema"]),
                ("Tanggal terbit", f"{day} {MONTHS[month - 1]} {year}"),
                ("Credential ID", cid)]
     items = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in details if v)
     robots = "" if cfg["tiers"][tier]["public_directory"] else '<meta name="robots" content="noindex">'
+
+    collab = (f", berkolaborasi dengan {e(cfg['collaborator'])}"
+              if cfg.get("collaborator") else "")
 
     return f"""<!DOCTYPE html>
 <html lang="id">
@@ -147,7 +151,7 @@ def render(cfg, row, tier, badge):
       </div>
     </div>
   </article>
-  <p class="issuer">Diterbitkan oleh {e(cfg['issuer'])} (NIB {e(cfg['nib'])}), berkolaborasi dengan {e(cfg['collaborator'])}.</p>
+  <p class="issuer">Diterbitkan oleh {e(cfg['issuer'])} (NIB {e(cfg['nib'])}){collab}.</p>
 </main>
 <script src="/js/verify.js"></script>
 </body>

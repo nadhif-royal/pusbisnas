@@ -16,3 +16,7 @@
 
 ## Event baru
 Salin `tools/events/ief2026.json`, ganti `code`, `prefix`, nama, tanggal, dan daftar predikat. Buat folder badge dengan nama `code` yang sama. Tidak perlu mengubah kode.
+
+## Event yang sudah dikonfigurasi
+- `ief2026` (terbit 24 Desember 2026)
+- `nbpc2027` (terbit 24 Februari 2027). Satu peserta boleh punya sampai 3 karya: isi kolom opsional `judul_karya` agar kredensialnya bisa dibedakan.
