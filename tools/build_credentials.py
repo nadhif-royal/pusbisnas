@@ -75,7 +75,69 @@ def find_badge(code, tier):
     return None
 
 
-def render(cfg, row, tier, badge):
+def web_badge(code, tier, badge):
+    """Versi ringan untuk tampilan halaman: WebP 680 px, latar luar transparan.
+    File asli tetap dipakai untuk unduhan dan pratinjau LinkedIn.
+    Tanpa Pillow, halaman memakai file asli (lebih berat, tapi tidak pernah usang)."""
+    try:
+        from PIL import Image, ImageDraw
+    except ImportError:
+        print(f"Catatan: Pillow belum terpasang, badge {tier} tidak diringankan (pip install pillow).")
+        return badge
+    im = Image.open(ROOT / badge.lstrip("/")).convert("RGBA")
+    w, h = im.size
+    for corner in [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)]:
+        r, g, b, a = im.getpixel(corner)
+        if a and min(r, g, b) > 235:
+            ImageDraw.floodfill(im, corner, (255, 255, 255, 0), thresh=30)
+    im.thumbnail((680, 680), Image.LANCZOS)
+    out = ROOT / "assets" / "badges" / code / "web" / f"{tier}.webp"
+    out.parent.mkdir(exist_ok=True)
+    im.save(out, "WEBP", quality=86, method=6)
+    return f"/assets/badges/{code}/web/{tier}.webp"
+
+
+def check_rules(cfg, rows):
+    """Cek kuota juara sesuai guidebook. Satu tim + satu karya = satu pemenang."""
+    rules = cfg.get("rules", {})
+    errors, winners, seen_rows = [], {}, set()
+    for row in rows:
+        team = ((row["nama_tim"] or row["nama_lengkap"]).casefold(),
+                row.get("judul_karya", "").casefold())
+        award, cat = row["predikat"], row["kategori"]
+        dup = (row["nama_lengkap"].casefold(), team, award, cat)
+        if dup in seen_rows:
+            errors.append(f"baris ganda: {row['nama_lengkap']}, {award}")
+        seen_rows.add(dup)
+        slot = None
+        if award in rules.get("one_team_per_category", []):
+            slot = (award, cat)
+        elif award in rules.get("one_team_national", []):
+            slot = (award, "nasional")
+        elif award in rules.get("one_team_per_subtema", []):
+            slot = (award, row["subtema"].casefold())
+            if "lainnya" in row["subtema"].casefold():
+                errors.append(f"{row['nama_lengkap']}: sub tema Lainnya tidak bisa menerima {award}")
+        elif award in rules.get("max_teams", {}):
+            slot = (award, "nasional")
+        if slot:
+            winners.setdefault(slot, set()).add(team)
+    for (award, scope), teams in winners.items():
+        limit = rules.get("max_teams", {}).get(award, 1)
+        if len(teams) > limit:
+            names = ", ".join(sorted(t[0] for t in teams))
+            errors.append(f"{award} ({scope}) diisi {len(teams)} tim, batasnya {limit}: {names}")
+    for blocked in rules.get("no_overlap", []):
+        first, second = blocked
+        def teams_with(group):
+            return {((r["nama_tim"] or r["nama_lengkap"]).casefold(), r.get("judul_karya", "").casefold())
+                    for r in rows if r["predikat"] in group}
+        for t in sorted(teams_with(first) & teams_with(second)):
+            errors.append(f"tim '{t[0]}' merangkap {', '.join(second)} dengan juara utama atau harapan")
+    return errors
+
+
+def render(cfg, row, tier, badge, shown):
     e = html.escape
     cid = row["credential_id"]
     base = cfg["base_url"].rstrip("/")
@@ -83,6 +145,8 @@ def render(cfg, row, tier, badge):
     award = row["predikat"]
     if award == "Best of Sub Theme":
         award = f"Best of Sub Theme: {row['subtema']}"
+    if len(cfg["categories"]) > 1 and row["predikat"] in cfg.get("per_category_awards", []):
+        award = f"{award} Kategori {row['kategori']}"
     cert_name = f"{award}, {cfg['label']}"
     year, month, day = (int(x) for x in cfg["issue_date"].split("-"))
     params = {"startTask": "CERTIFICATION_NAME", "name": cert_name}
@@ -96,7 +160,8 @@ def render(cfg, row, tier, badge):
     title = f"{row['nama_lengkap']}: {award}"
     desc = f"Kredensial resmi {cfg['label']} dari {cfg['issuer']}. ID {cid}."
     og_image = f'<meta property="og:image" content="{e(base + badge)}">' if badge else ""
-    image = (f'<img class="badge-img" src="{e(badge)}" alt="Badge {e(cfg["tiers"][tier]["label"])}">'
+    image = (f'<img class="badge-img" src="{e(shown)}" width="680" height="680" decoding="async" '
+             f'fetchpriority="high" alt="Badge {e(cfg["tiers"][tier]["label"])}">'
              if badge else f'<div class="badge-fallback">{e(cfg["tiers"][tier]["label"])}</div>')
     download = (f'<a class="btn ghost" href="{e(badge)}" download="{e(cid)}{Path(badge).suffix}">Unduh badge</a>'
                 if badge else "")
@@ -127,12 +192,13 @@ def render(cfg, row, tier, badge):
 {og_image}
 <link rel="canonical" href="{e(url)}">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/verify.css">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="/"><img src="/assets/Logo%20Pusbisnas.png" alt="Pusbisnas"></a>
+  <a class="brand" href="/"><img src="/assets/logo-pusbisnas-96.webp" width="48" height="48" alt="Pusbisnas"></a>
   <a class="toplink" href="/verify/">Direktori kredensial</a>
 </header>
 <main class="wrap">
@@ -162,7 +228,9 @@ def render(cfg, row, tier, badge):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("event")
-    ap.add_argument("csv_path", type=Path)
+    ap.add_argument("csv_path", type=Path, nargs="?")
+    ap.add_argument("--badges-only", action="store_true",
+                    help="hanya buat versi ringan gambar badge")
     ap.add_argument("--allow-remove", action="store_true",
                     help="izinkan menghapus halaman yang barisnya hilang dari CSV")
     ap.add_argument("--allow-missing-badge", action="store_true")
@@ -170,16 +238,34 @@ def main():
 
     cfg = json.loads((ROOT / "tools" / "events" / f"{args.event}.json").read_text(encoding="utf-8"))
     code = cfg["code"]
+    if args.badges_only:
+        for tier in cfg["tiers"]:
+            src = find_badge(code, tier)
+            print(tier, "->", web_badge(code, tier, src) if src else "belum ada gambar")
+        return
+    if not args.csv_path:
+        fail("path CSV belum diisi.")
     rows, fields, delim = read_csv(args.csv_path)
     awards = {k.lower(): (k, v) for k, v in cfg["awards"].items()}
 
     errors, seen = [], set()
+    categories = {}
+    for name, aliases in cfg["categories"].items():
+        for alias in [name, *aliases]:
+            categories[alias.casefold()] = name
     for n, row in enumerate(rows, start=2):
         found = awards.get(row["predikat"].lower())
         if not found:
             errors.append(f"baris {n}: predikat tidak dikenal '{row['predikat']}'")
             continue
         row["predikat"] = found[0]
+        if not row["kategori"] and len(cfg["categories"]) == 1:
+            row["kategori"] = next(iter(cfg["categories"]))
+        if row["kategori"].casefold() not in categories:
+            errors.append(f"baris {n}: kategori '{row['kategori']}' tidak dikenal "
+                          f"(pilihan: {', '.join(cfg['categories'])})")
+        else:
+            row["kategori"] = categories[row["kategori"].casefold()]
         if not row["nama_lengkap"]:
             errors.append(f"baris {n}: nama_lengkap kosong")
         if found[0] == "Best of Sub Theme" and not row["subtema"]:
@@ -191,6 +277,8 @@ def main():
             if cid in seen:
                 errors.append(f"baris {n}: credential_id ganda {cid}")
             seen.add(cid)
+    if not errors:
+        errors = check_rules(cfg, rows)
     if errors:
         fail("\n  " + "\n  ".join(errors))
 
@@ -207,6 +295,7 @@ def main():
     if no_badge and not args.allow_missing_badge:
         fail(f"gambar badge belum ada di assets/badges/{code}/: {', '.join(no_badge)}")
 
+    shown = {t: web_badge(code, t, badges[t]) if badges[t] else None for t in cfg["tiers"]}
     used = seen | old
     for row in rows:
         if not row["credential_id"]:
@@ -228,7 +317,7 @@ def main():
         tier = awards[row["predikat"].lower()][1]
         out = ROOT / "verify" / row["credential_id"]
         out.mkdir(parents=True, exist_ok=True)
-        (out / "index.html").write_text(render(cfg, row, tier, badges[tier]), encoding="utf-8")
+        (out / "index.html").write_text(render(cfg, row, tier, badges[tier], shown[tier]), encoding="utf-8")
         if cfg["tiers"][tier]["public_directory"]:
             directory.append({"id": row["credential_id"], "nama": row["nama_lengkap"],
                               "tim": row["nama_tim"], "instansi": row["instansi"],
@@ -245,6 +334,7 @@ def main():
     events = json.loads(index.read_text(encoding="utf-8")) if index.exists() else []
     events = [ev for ev in events if ev["code"] != code]
     events.append({"code": code, "label": cfg["label"], "date": cfg["issue_date"],
+                   "categories": list(cfg["categories"]),
                    "tiers": {k: v["label"] for k, v in cfg["tiers"].items() if v["public_directory"]}})
     events.sort(key=lambda ev: ev["date"], reverse=True)
     index.write_text(json.dumps(events, ensure_ascii=False, indent=1), encoding="utf-8")

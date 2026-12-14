@@ -20,7 +20,7 @@
 
     var $ = function (id) { return document.getElementById(id); };
     var PAGE = 24;
-    var state = { events: [], rows: [], tier: 'all', query: '', shown: PAGE };
+    var state = { events: [], rows: [], tier: 'all', category: '', query: '', shown: PAGE };
 
     function openCredential(raw) {
         var id = raw.trim().toUpperCase();
@@ -56,6 +56,7 @@
         var q = state.query.toLowerCase();
         var list = state.rows.filter(function (r) {
             return (state.tier === 'all' || r.tier === state.tier) &&
+                (!state.category || r.kategori === state.category) &&
                 [r.nama, r.tim, r.instansi, r.id].join(' ').toLowerCase().indexOf(q) !== -1;
         });
         var box = $('cards');
@@ -90,6 +91,17 @@
         });
     }
 
+    function renderCategories(categories) {
+        var box = $('category');
+        box.textContent = '';
+        box.hidden = categories.length < 2;
+        [''].concat(categories).forEach(function (name) {
+            var opt = el('option', '', name || 'Semua kategori');
+            opt.value = name;
+            box.appendChild(opt);
+        });
+    }
+
     function loadEvent(code) {
         var ev = state.events.filter(function (e) { return e.code === code; })[0];
         fetch('/data/verify/' + encodeURIComponent(code) + '.json', { cache: 'no-cache' })
@@ -97,7 +109,9 @@
             .then(function (rows) {
                 state.rows = rows;
                 state.tier = 'all';
+                state.category = '';
                 state.shown = PAGE;
+                renderCategories(ev.categories || []);
                 renderTabs(ev.tiers);
                 render();
             })
@@ -106,6 +120,7 @@
 
     $('search').addEventListener('input', function (e) { state.query = e.target.value; state.shown = PAGE; render(); });
     $('event').addEventListener('change', function (e) { loadEvent(e.target.value); });
+    $('category').addEventListener('change', function (e) { state.category = e.target.value; state.shown = PAGE; render(); });
     $('more').addEventListener('click', function () { state.shown += PAGE; render(); });
 
     fetch('/data/verify/events.json', { cache: 'no-cache' })

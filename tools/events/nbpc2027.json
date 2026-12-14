@@ -50,6 +50,60 @@
     "Best Innovation Award": "special",
     "Best Financial Projection Award": "special",
     "Best Proposal Design Award": "special",
+    "Best High School Award": "special",
     "Verified Participant": "participant"
+  },
+  "categories": {
+    "Umum": [
+      "kategori umum",
+      "nasional"
+    ]
+  },
+  "per_category_awards": [
+    "Juara 1",
+    "Juara 2",
+    "Juara 3",
+    "Juara Harapan 1",
+    "Juara Harapan 2",
+    "Juara Harapan 3",
+    "Top 10 Finalist",
+    "Top 20 Finalist",
+    "Top 30 Finalist"
+  ],
+  "rules": {
+    "one_team_per_category": [
+      "Juara 1",
+      "Juara 2",
+      "Juara 3",
+      "Juara Harapan 1",
+      "Juara Harapan 2",
+      "Juara Harapan 3"
+    ],
+    "one_team_per_subtema": [
+      "Best of Sub Theme"
+    ],
+    "one_team_national": [
+      "Best Innovation Award",
+      "Best Financial Projection Award",
+      "Best Proposal Design Award"
+    ],
+    "max_teams": {
+      "Best High School Award": 10
+    },
+    "no_overlap": [
+      [
+        [
+          "Juara 1",
+          "Juara 2",
+          "Juara 3",
+          "Juara Harapan 1",
+          "Juara Harapan 2",
+          "Juara Harapan 3"
+        ],
+        [
+          "Best of Sub Theme"
+        ]
+      ]
+    ]
   }
 }
