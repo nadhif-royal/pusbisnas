@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""Membuat halaman verifikasi kredensial dari satu file CSV master.
+
+Pakai (dari folder utama repo):
+    python tools/build_credentials.py ief2026 tools/private/master-ief2026.csv
+
+CSV master adalah sumber kebenaran. Skrip mengisi kolom credential_id sekali
+saja, lalu ID itu dipakai selamanya. Simpan CSV tersebut, jangan di-push.
+"""
+import argparse
+import csv
+import html
+import json
+import re
+import secrets
+import shutil
+import sys
+from pathlib import Path
+from urllib.parse import quote, urlencode
+
+ROOT = Path(__file__).resolve().parent.parent
+ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"
+FIELDS = ["credential_id", "nama_lengkap", "nama_tim", "instansi", "kategori",
+          "subtema", "predikat", "persetujuan"]
+ID_RE = re.compile(r"^[A-Z0-9]+-[A-Z]{4}-[A-Z0-9]{4,12}$")
+MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli",
+          "Agustus", "September", "Oktober", "November", "Desember"]
+
+
+def fail(msg):
+    sys.exit("GAGAL: " + msg)
+
+
+def read_csv(path):
+    text = path.read_text(encoding="utf-8-sig")
+    if not text.strip():
+        fail("CSV kosong.")
+    header = text.splitlines()[0]
+    delim = ";" if header.count(";") > header.count(",") else ","
+    reader = csv.DictReader(text.splitlines(keepends=True), delimiter=delim)
+    reader.fieldnames = [f.strip().lower() for f in reader.fieldnames]
+    missing = [f for f in FIELDS[1:] if f not in reader.fieldnames]
+    if missing:
+        fail("kolom tidak ada: " + ", ".join(missing))
+    rows = []
+    for row in reader:
+        clean = {k: (v or "").strip() for k, v in row.items() if k}
+        if any(clean.values()):
+            clean.setdefault("credential_id", "")
+            rows.append(clean)
+    extra = [f for f in reader.fieldnames if f not in FIELDS]
+    return rows, FIELDS + extra, delim
+
+
+def write_csv(path, rows, fields, delim):
+    shutil.copy2(path, path.with_name(path.name + ".bak"))
+    tmp = path.with_name(path.name + ".tmp")
+    with tmp.open("w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields, delimiter=delim)
+        w.writeheader()
+        w.writerows(rows)
+    tmp.replace(path)
+
+
+def published_ids(code):
+    marker = f'<meta name="credential-event" content="{code}">'
+    return {p.parent.name for p in (ROOT / "verify").glob("*/index.html")
+            if marker in p.read_text(encoding="utf-8")}
+
+
+def find_badge(code, tier):
+    for ext in ("png", "webp"):
+        if (ROOT / "assets" / "badges" / code / f"{tier}.{ext}").is_file():
+            return f"/assets/badges/{code}/{tier}.{ext}"
+    return None
+
+
+def render(cfg, row, tier, badge):
+    e = html.escape
+    cid = row["credential_id"]
+    base = cfg["base_url"].rstrip("/")
+    url = f"{base}/verify/{cid}/"
+    award = row["predikat"]
+    if award == "Best of Sub Theme":
+        award = f"Best of Sub Theme: {row['subtema']}"
+    cert_name = f"{award}, {cfg['label']}"
+    year, month, day = (int(x) for x in cfg["issue_date"].split("-"))
+    params = {"startTask": "CERTIFICATION_NAME", "name": cert_name}
+    if cfg.get("linkedin_organization_id"):
+        params["organizationId"] = cfg["linkedin_organization_id"]
+    else:
+        params["organizationName"] = cfg["issuer"]
+    params.update(issueYear=year, issueMonth=month, certId=cid, certUrl=url)
+    linkedin = "https://www.linkedin.com/profile/add?" + urlencode(params, quote_via=quote)
+
+    title = f"{row['nama_lengkap']}: {award}"
+    desc = f"Kredensial resmi {cfg['label']} dari {cfg['issuer']}. ID {cid}."
+    og_image = f'<meta property="og:image" content="{e(base + badge)}">' if badge else ""
+    image = (f'<img class="badge-img" src="{e(badge)}" alt="Badge {e(cfg["tiers"][tier]["label"])}">'
+             if badge else f'<div class="badge-fallback">{e(cfg["tiers"][tier]["label"])}</div>')
+    download = (f'<a class="btn ghost" href="{e(badge)}" download="{e(cid)}{Path(badge).suffix}">Unduh badge</a>'
+                if badge else "")
+    details = [("Nama tim", row["nama_tim"]), ("Instansi", row["instansi"]),
+               ("Kategori", row["kategori"]), ("Sub tema", row["subtema"]),
+               ("Tanggal terbit", f"{day} {MONTHS[month - 1]} {year}"),
+               ("Credential ID", cid)]
+    items = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in details if v)
+    robots = "" if cfg["tiers"][tier]["public_directory"] else '<meta name="robots" content="noindex">'
+
+    return f"""<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{e(title)}</title>
+<meta name="credential-event" content="{e(cfg['code'])}">
+{robots}
+<meta name="description" content="{e(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{e(url)}">
+{og_image}
+<link rel="canonical" href="{e(url)}">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/verify.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><img src="/assets/Logo%20Pusbisnas.png" alt="Pusbisnas"></a>
+  <a class="toplink" href="/verify/">Direktori kredensial</a>
+</header>
+<main class="wrap">
+  <article class="credential tier-{e(tier)}">
+    <div class="credential-art">{image}</div>
+    <div class="credential-body">
+      <p class="status">Kredensial resmi terverifikasi</p>
+      <h1>{e(row['nama_lengkap'])}</h1>
+      <p class="award">{e(award)}</p>
+      <p class="event">{e(cfg['full_name'])}</p>
+      <dl>{items}</dl>
+      <div class="actions">
+        <a class="btn solid" href="{e(linkedin)}" target="_blank" rel="noopener">Add to LinkedIn Profile</a>
+        {download}
+        <button class="btn ghost" type="button" data-copy="{e(url)}">Salin tautan</button>
+      </div>
+    </div>
+  </article>
+  <p class="issuer">Diterbitkan oleh {e(cfg['issuer'])} (NIB {e(cfg['nib'])}), berkolaborasi dengan {e(cfg['collaborator'])}.</p>
+</main>
+<script src="/js/verify.js"></script>
+</body>
+</html>
+"""
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("event")
+    ap.add_argument("csv_path", type=Path)
+    ap.add_argument("--allow-remove", action="store_true",
+                    help="izinkan menghapus halaman yang barisnya hilang dari CSV")
+    ap.add_argument("--allow-missing-badge", action="store_true")
+    args = ap.parse_args()
+
+    cfg = json.loads((ROOT / "tools" / "events" / f"{args.event}.json").read_text(encoding="utf-8"))
+    code = cfg["code"]
+    rows, fields, delim = read_csv(args.csv_path)
+    awards = {k.lower(): (k, v) for k, v in cfg["awards"].items()}
+
+    errors, seen = [], set()
+    for n, row in enumerate(rows, start=2):
+        found = awards.get(row["predikat"].lower())
+        if not found:
+            errors.append(f"baris {n}: predikat tidak dikenal '{row['predikat']}'")
+            continue
+        row["predikat"] = found[0]
+        if not row["nama_lengkap"]:
+            errors.append(f"baris {n}: nama_lengkap kosong")
+        if found[0] == "Best of Sub Theme" and not row["subtema"]:
+            errors.append(f"baris {n}: Best of Sub Theme wajib punya subtema")
+        cid = row["credential_id"]
+        if cid:
+            if not ID_RE.match(cid):
+                errors.append(f"baris {n}: credential_id tidak valid '{cid}'")
+            if cid in seen:
+                errors.append(f"baris {n}: credential_id ganda {cid}")
+            seen.add(cid)
+    if errors:
+        fail("\n  " + "\n  ".join(errors))
+
+    old = published_ids(code)
+    lost = old - seen
+    if lost and not args.allow_remove:
+        fail(f"{len(lost)} halaman yang sudah terbit tidak ada di CSV (contoh: {sorted(lost)[0]}). "
+             "Pakai CSV master yang sudah berisi credential_id, atau tambahkan --allow-remove.")
+
+    consented = [r for r in rows if r["persetujuan"].lower() == "ya"]
+    needed = {awards[r["predikat"].lower()][1] for r in consented}
+    badges = {t: find_badge(code, t) for t in cfg["tiers"]}
+    no_badge = sorted(t for t in needed if not badges[t])
+    if no_badge and not args.allow_missing_badge:
+        fail(f"gambar badge belum ada di assets/badges/{code}/: {', '.join(no_badge)}")
+
+    used = seen | old
+    for row in rows:
+        if not row["credential_id"]:
+            tier = awards[row["predikat"].lower()][1]
+            while True:
+                cid = "-".join([cfg["prefix"], cfg["tiers"][tier]["code"],
+                                "".join(secrets.choice(ALPHABET) for _ in range(6))])
+                if cid not in used:
+                    break
+            used.add(cid)
+            row["credential_id"] = cid
+    write_csv(args.csv_path, rows, fields, delim)
+
+    for cid in old:
+        shutil.rmtree(ROOT / "verify" / cid)
+
+    directory = []
+    for row in consented:
+        tier = awards[row["predikat"].lower()][1]
+        out = ROOT / "verify" / row["credential_id"]
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "index.html").write_text(render(cfg, row, tier, badges[tier]), encoding="utf-8")
+        if cfg["tiers"][tier]["public_directory"]:
+            directory.append({"id": row["credential_id"], "nama": row["nama_lengkap"],
+                              "tim": row["nama_tim"], "instansi": row["instansi"],
+                              "kategori": row["kategori"], "subtema": row["subtema"],
+                              "predikat": row["predikat"], "tier": tier})
+
+    order = list(cfg["awards"])
+    directory.sort(key=lambda d: (d["kategori"], order.index(d["predikat"]), d["nama"].lower()))
+    data = ROOT / "data" / "verify"
+    data.mkdir(parents=True, exist_ok=True)
+    (data / f"{code}.json").write_text(json.dumps(directory, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    index = data / "events.json"
+    events = json.loads(index.read_text(encoding="utf-8")) if index.exists() else []
+    events = [ev for ev in events if ev["code"] != code]
+    events.append({"code": code, "label": cfg["label"], "date": cfg["issue_date"],
+                   "tiers": {k: v["label"] for k, v in cfg["tiers"].items() if v["public_directory"]}})
+    events.sort(key=lambda ev: ev["date"], reverse=True)
+    index.write_text(json.dumps(events, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    skipped = len(rows) - len(consented)
+    print(f"Selesai: {len(consented)} halaman, {len(directory)} masuk direktori publik, "
+          f"{skipped} dilewati karena persetujuan bukan 'ya'.")
+    print(f"Simpan CSV master ini baik-baik: {args.csv_path}")
+
+
+if __name__ == "__main__":
+    main()

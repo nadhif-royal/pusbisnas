@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verifikasi Kredensial | Pusbisnas</title>
+<meta name="description" content="Verifikasi kredensial kompetisi yang diterbitkan Pusat Bisnis Nasional.">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/verify.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><img src="/assets/Logo%20Pusbisnas.png" alt="Pusbisnas"></a>
+  <a class="toplink" href="/">Beranda</a>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Verifikasi Kredensial</h1>
+    <p>Periksa keaslian kredensial kompetisi yang diterbitkan Pusat Bisnis Nasional.</p>
+    <form id="lookup" class="lookup">
+      <input id="lookup-id" placeholder="Masukkan Credential ID" aria-label="Credential ID" autocomplete="off" required>
+      <button class="btn solid" type="submit">Verifikasi</button>
+    </form>
+    <p id="lookup-msg" class="lookup-msg" role="status"></p>
+  </section>
+
+  <section id="directory" hidden>
+    <h2>Pemenang dan Finalis</h2>
+    <div class="filters">
+      <select id="event" aria-label="Pilih event"></select>
+      <input id="search" type="search" placeholder="Cari nama, tim, atau instansi" aria-label="Cari">
+    </div>
+    <div id="tabs" class="tabs"></div>
+    <div id="cards" class="cards"></div>
+    <button id="more" class="btn ghost more" type="button" hidden>Muat lebih banyak</button>
+  </section>
+  <p id="empty" class="empty" hidden>Belum ada kredensial yang diterbitkan.</p>
+</main>
+<script src="/js/verify.js"></script>
+</body>
+</html>
