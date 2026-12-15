@@ -4,24 +4,38 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dewan Juri | Pusbisnas</title>
-<meta name="description" content="Dewan juri yang pernah bekerja sama dengan Pusat Bisnis Nasional.">
+<meta name="description" content="Dewan juri yang pernah bekerja sama dengan Pusat Bisnis Nasional, termasuk Judges Reveal IEF 2026.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dewan Juri | Pusat Bisnis Nasional">
+<meta property="og:description" content="Dewan juri yang pernah bekerja sama dengan Pusat Bisnis Nasional.">
+<meta property="og:url" content="https://www.pusbisnas.com/juri/">
+<meta property="og:image" content="https://www.pusbisnas.com/assets/logo-pusbisnas-96.webp">
+<meta name="theme-color" content="#030B17">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <link rel="stylesheet" href="/css/juri.css">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="/"><img src="/assets/logo-pusbisnas-96.webp" width="48" height="48" alt="Pusbisnas"></a>
-  <a class="toplink" href="/">Beranda</a>
+  <a class="brand" href="/" aria-label="Pusbisnas, ke beranda"><img src="/assets/logo-pusbisnas-96.webp" width="48" height="48" alt="Pusbisnas"></a>
+  <nav class="topnav" aria-label="Navigasi">
+    <a class="toplink" href="/verify/">Verifikasi</a>
+    <a class="toplink" href="/">Beranda</a>
+  </nav>
 </header>
 <main class="wrap">
   <section class="hero">
-    <h1>Dewan Juri</h1>
-    <p>Para juri yang pernah bekerja sama dengan Pusat Bisnis Nasional.</p>
+    <span class="kicker">Dewan Juri</span>
+    <h1>Para Juri yang Mengawal Kompetisi Kami</h1>
+    <div class="gold-line" aria-hidden="true"></div>
+    <p>Praktisi dan juara kompetisi yang pernah bekerja sama dengan Pusat Bisnis Nasional.</p>
   </section>
-  <div id="judges"></div>
+  <div id="judges" class="list"><noscript><p class="note">Aktifkan JavaScript untuk melihat daftar juri.</p></noscript></div>
 </main>
+<footer class="foot">&copy; Pusat Bisnis Nasional</footer>
 <script src="/js/juri.js"></script>
 </body>
 </html>

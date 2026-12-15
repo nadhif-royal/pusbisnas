@@ -5,7 +5,9 @@
   "foto": "/assets/judges/ief2026-bintang-foto.webp",
   "instagram": "https://www.instagram.com/bintangg_lubis/",
   "linkedin": "https://www.linkedin.com/in/bintanglubis/",
-  "event": ["IEF 2026: National BMC Competition"],
+  "event": [
+   "IEF 2026: National BMC Competition"
+  ],
   "profil": [
    "Judges of 650+ International & National Business Competition",
    "Mahasiswa Double Degree Hukum & Manajemen",
@@ -18,6 +20,7 @@
   "slide": [
    "/assets/judges/ief2026-kakbintang-judgesrevealslide2.webp",
    "/assets/judges/ief2026-kakbintang-judgesrevealslide1.webp"
-  ]
+  ],
+  "reveal_at": "2026-12-19T00:00:00+07:00"
  }
 ]
