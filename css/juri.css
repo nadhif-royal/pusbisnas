@@ -1,0 +1,31 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #030B17; color: #E2E8F0; font-family: Poppins, system-ui, sans-serif; line-height: 1.6; }
+h1, h2 { font-family: 'Playfair Display', Georgia, serif; line-height: 1.25; color: #fff; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid rgba(200, 157, 40, .25); }
+.brand { background: #fff; border-radius: 8px; padding: 4px 8px; display: flex; }
+.brand img { object-fit: contain; }
+.toplink { color: #E5C365; text-decoration: none; font-size: .9rem; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 32px 16px 56px; }
+.hero { text-align: center; margin-bottom: 32px; }
+.hero h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); }
+.hero p { color: #94A3B8; }
+.judge { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 32px; background: #0A192F; border: 1px solid rgba(200, 157, 40, .25); border-top: 4px solid #C89D28; border-radius: 18px; padding: 28px; margin-bottom: 24px; }
+.judge > img { width: 100%; height: auto; border-radius: 14px; background: #fff; }
+.chip { display: inline-block; background: #146C43; color: #fff; border-radius: 50px; padding: 4px 14px; font-size: .78rem; font-weight: 500; margin: 0 6px 12px 0; }
+.judge h2 { font-size: clamp(1.3rem, 3.5vw, 1.8rem); overflow-wrap: anywhere; }
+.role { color: #E5C365; font-weight: 600; margin-top: 4px; }
+ul { margin: 16px 0 20px 18px; font-size: .9rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 8px 22px; border-radius: 50px; border: 1px solid #C89D28; color: #E5C365; font-weight: 600; font-size: .9rem; text-decoration: none; }
+.btn:hover { background: #C89D28; color: #030B17; }
+details { margin-top: 20px; }
+summary { cursor: pointer; color: #E5C365; font-weight: 500; min-height: 44px; display: flex; align-items: center; gap: 6px; }
+summary::before { content: '+'; }
+details[open] summary::before { content: '\2212'; }
+.slides { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 8px; }
+.slides img { width: 100%; height: auto; border-radius: 10px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid #E5C365; outline-offset: 2px; }
+@media (max-width: 720px) {
+    .judge { grid-template-columns: minmax(0, 1fr); padding: 20px; gap: 20px; }
+    .judge > img { max-width: 260px; margin: 0 auto; }
+}
