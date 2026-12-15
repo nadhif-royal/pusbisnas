@@ -1,0 +1,50 @@
+/* Section Institutional Recognition (beranda). Hanya kelas berawalan inst-. */
+.inst-section { padding: 70px 0 30px; }
+.inst-section[hidden], .inst-grid[hidden] { display: none; }
+.inst-head { max-width: 760px; margin: 0 auto 45px; text-align: center; }
+.inst-eyebrow { display: block; color: var(--gold-main); font-size: .8rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; }
+.inst-head h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4.2vw, 3rem); color: #fff; line-height: 1.2; margin-bottom: 15px; }
+.inst-head .gold-line { margin: 0 auto 20px; }
+.inst-sub-head { color: var(--text-muted); font-size: 1rem; line-height: 1.7; }
+
+.inst-card { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 20px; transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
+.inst-card:hover { transform: translateY(-4px); border-color: var(--gold-main); box-shadow: 0 0 0 1px rgba(200, 157, 40, .35), 0 12px 32px rgba(200, 157, 40, .14); }
+
+.inst-card--featured { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: center; padding: 40px; }
+.inst-side { display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0; }
+.inst-logo { display: flex; align-items: center; justify-content: center; width: 100%; background: #fff; border-radius: 14px; padding: 18px 20px; box-sizing: border-box; }
+.inst-logo img { display: block; width: 100%; max-width: 360px; height: auto; }
+.inst-logo--text span { color: #0B1121; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.3rem; text-align: center; }
+.inst-badge { display: inline-block; max-width: 100%; background: var(--green-main); color: #fff; border-radius: 50px; padding: 6px 16px; font-size: .75rem; font-weight: 600; letter-spacing: .5px; text-align: center; }
+
+.inst-body { min-width: 0; }
+.inst-name { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: #fff; line-height: 1.25; margin-bottom: 6px; }
+.inst-sub { color: var(--gold-light); font-size: .95rem; font-weight: 500; margin-bottom: 16px; }
+.inst-desc { color: var(--text-muted); font-size: .98rem; line-height: 1.75; margin-bottom: 14px; }
+.inst-event { color: var(--text-muted); font-size: .82rem; margin-bottom: 22px; }
+.inst-cta { display: inline-block; padding: 11px 26px; border: 1px solid var(--gold-main); border-radius: 50px; color: var(--gold-light); font-size: .9rem; font-weight: 600; text-decoration: none; transition: background .3s ease, color .3s ease; }
+.inst-cta:hover, .inst-cta:focus-visible { background: var(--gold-main); color: #0B1121; }
+
+.inst-grid { display: grid; gap: 24px; margin-top: 24px; }
+.inst-grid--one { grid-template-columns: minmax(0, 1fr); }
+.inst-grid--multi { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.inst-card--small { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 28px; }
+.inst-card--small .inst-name { font-size: 1.3rem; margin: 0; }
+.inst-card--small .inst-sub, .inst-card--small .inst-desc { margin: 0; }
+.inst-card--small .inst-desc { font-size: .9rem; flex: 1; }
+
+@media (max-width: 860px) {
+    .inst-card--featured { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 28px 22px; }
+    .inst-name { font-size: 1.5rem; }
+    .inst-cta { display: block; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .inst-card, .inst-cta { transition: none; } .inst-card:hover { transform: none; } }
+
+body.light-mode .inst-head h2, body.light-mode .inst-name { color: #0B1121; }
+body.light-mode .inst-sub-head, body.light-mode .inst-desc, body.light-mode .inst-event { color: #475569; }
+body.light-mode .inst-card { background: #fff; border-color: rgba(11, 17, 33, .08); box-shadow: 0 8px 20px rgba(11, 17, 33, .04); }
+body.light-mode .inst-card:hover { border-color: var(--gold-main); }
+body.light-mode .inst-logo { border: 1px solid rgba(11, 17, 33, .08); }
+body.light-mode .inst-sub { color: #8a6a12; }
+body.light-mode .inst-cta { color: #8a6a12; }
+body.light-mode .inst-cta:hover { color: #0B1121; }

@@ -7,7 +7,7 @@
     
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/sponsors.css">
+    <link rel="stylesheet" href="css/institutional.css">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -343,6 +343,20 @@
         </div>
     </section>
 
+    <!-- INSTITUTIONAL RECOGNITION (data: data/institutional-highlights.json) -->
+    <section id="institutional" class="inst-section">
+        <div class="container">
+            <div class="inst-head" data-aos="fade-up">
+                <span class="inst-eyebrow">Institutional Recognition</span>
+                <h2>Dipercaya oleh Ekosistem &amp; Inkubator Bisnis Kampus</h2>
+                <div class="gold-line"></div>
+                <p class="inst-sub-head">Standar dan kredibilitas kompetisi Pusat Bisnis Nasional mendorong institusi kampus serta komunitas memfasilitasi pesertanya untuk berkompetisi.</p>
+            </div>
+            <div id="inst-featured"></div>
+            <div id="inst-grid" class="inst-grid"></div>
+        </div>
+    </section>
+
     <!-- ========================================================
          ONGOING COMPETITIONS SECTION (POSTER GRID)
     ======================================================== -->
@@ -399,18 +413,6 @@
                 if (event.target.id === id) { closeModal(id); }
             }
         </script>
-    </section>
-
-    <!-- SPONSOR SECTION (data: data/sponsors.json) -->
-    <section id="sponsors" class="sponsor-section">
-        <div class="container">
-            <div class="section-heading" data-aos="fade-up">
-                <span class="subtitle-gold" style="margin-bottom: 10px;">Dukungan Sponsor</span>
-                <h2 class="title-serif">Dipercaya Para Pendukung</h2>
-                <div class="gold-line"></div>
-            </div>
-            <div id="sponsor-list" class="sponsor-grid"></div>
-        </div>
     </section>
 
     <!-- ARCHIVE SECTION -->
@@ -511,7 +513,7 @@
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="js/main.js"></script>
-    <script src="js/sponsors.js"></script>
+    <script src="js/institutional.js"></script>
 
     <!-- ============================================== -->
     <!-- SCRIPT FIREBASE UNTUK CMS PUSBISNAS -->
