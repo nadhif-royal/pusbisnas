@@ -1,0 +1,51 @@
+/* Perbaikan beranda: Media Partner (dua tema) dan tombol "Lihat Event Lainnya" pada Riwayat Event. */
+
+/* ---------- Media Partner ---------- */
+.mp-section { padding: 40px 0 60px; position: relative; background: radial-gradient(circle at 100% 0%, rgba(59, 130, 246, .06) 0%, #0f172a 40%); }
+.mp-section .container { position: relative; z-index: 10; }
+.mp-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px; padding: 50px; border-radius: 20px; border: 1px solid #1e293b; background: linear-gradient(145deg, #111827 0%, #0f172a 100%); }
+.mp-text { flex: 1 1 500px; min-width: 0; }
+.mp-text .subtitle-gold { margin-bottom: 15px; display: inline-block; }
+.mp-title { font-size: 2.5rem; margin-bottom: 20px; line-height: 1.2; color: #fff; }
+.mp-desc { font-size: 1.05rem; line-height: 1.6; color: #94a3b8; max-width: 100%; text-align: left; }
+.mp-desc strong { color: #fbbf24; }
+.mp-cta { margin-top: 35px; }
+.mp-cta .btn-gold-solid { padding: 15px 35px; font-size: 1.1rem; display: inline-flex; align-items: center; gap: 10px; border-radius: 8px; }
+.mp-qr { flex: 0 1 320px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(30, 41, 59, .4); padding: 35px; border-radius: 20px; border: 1px solid #334155; box-shadow: inset 0 0 20px rgba(0, 0, 0, .2); }
+.mp-qr-box { background: #fff; padding: 15px; border-radius: 12px; transition: transform .3s ease; }
+.mp-qr-box:hover { transform: scale(1.08); }
+.mp-qr-box img { width: 150px; height: 150px; object-fit: contain; display: block; border-radius: 8px; }
+.mp-qr p { font-size: .85rem; color: #cbd5e1; margin-top: 20px; text-align: center; line-height: 1.5; font-weight: 500; }
+.mp-qr p i { color: #fbbf24; }
+
+body.light-mode .mp-section { background: linear-gradient(to bottom, #F4F7F9, #EAEFF5); }
+body.light-mode .mp-card { background: #fff; border: 1px solid rgba(11, 17, 33, .08); box-shadow: 0 10px 30px rgba(11, 17, 33, .06); }
+body.light-mode .mp-title { color: #0B1121; }
+body.light-mode .mp-desc { color: #475569; }
+body.light-mode .mp-desc strong { color: #8a6a12; }
+body.light-mode .mp-qr { background: #F1F5F9; border-color: rgba(11, 17, 33, .1); box-shadow: none; }
+body.light-mode .mp-qr-box { border: 1px solid rgba(11, 17, 33, .08); box-shadow: 0 6px 16px rgba(11, 17, 33, .08); }
+body.light-mode .mp-qr p { color: #334155; }
+body.light-mode .mp-qr p i { color: #B8860B; }
+@media (max-width: 768px) {
+  .mp-card { padding: 30px 22px; gap: 28px; }
+  .mp-title { font-size: 1.9rem; }
+  .mp-qr { flex-basis: 100%; padding: 28px 20px; }
+  .mp-cta .btn-gold-solid { width: 100%; justify-content: center; padding: 14px 20px; font-size: 1rem; }
+}
+
+/* ---------- Riwayat Event: ringkas 3 + "Lihat Event Lainnya" ---------- */
+.is-archive-hidden { display: none !important; }
+.archive-more { position: relative; z-index: 3; display: flex; justify-content: center; align-items: flex-end; height: 200px; margin-top: -200px; padding-bottom: 8px; pointer-events: none; background: linear-gradient(to bottom, rgba(3, 11, 23, 0) 0%, var(--navy-bg) 88%); }
+body.light-mode .archive-more { background: linear-gradient(to bottom, rgba(244, 247, 249, 0) 0%, var(--navy-bg) 88%); }
+.archive-btn { pointer-events: auto; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 28px; border-radius: 50px; border: 1px solid var(--gold-main); background: var(--navy-card); color: #fff; font: 600 .95rem Poppins, sans-serif; cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); transition: transform .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease; }
+.archive-btn svg { width: 18px; height: 18px; transition: transform .25s ease; }
+.archive-btn:hover, .archive-btn:focus-visible { background: var(--gold-main); color: #0B1121; transform: translateY(-2px); box-shadow: 0 12px 28px rgba(200, 157, 40, .3); }
+.archive-btn:hover svg { transform: translateY(2px); }
+body.light-mode .archive-btn { background: #fff; color: #0B1121; box-shadow: 0 8px 24px rgba(11, 17, 33, .12); }
+body.light-mode .archive-btn:hover, body.light-mode .archive-btn:focus-visible { background: var(--gold-main); color: #0B1121; }
+.archive-less { display: flex; justify-content: center; margin-top: 8px; }
+.archive-less .archive-btn { min-height: 44px; box-shadow: none; }
+.archive-less .archive-btn:hover svg { transform: translateY(-2px); }
+@media (max-width: 480px) { .archive-more { height: 170px; margin-top: -170px; } .archive-btn { padding: 0 22px; } }
+@media (prefers-reduced-motion: reduce) { .archive-btn, .archive-btn svg, .mp-qr-box { transition: none; } }
