@@ -34,8 +34,9 @@
             <!-- Injeksi CSS Khusus untuk Optimasi Navigasi (Mencegah Menu Bertumpuk & Bug Mobile) -->
             <style>
                 /* 1. LAYAR HP & TABLET (Paksa jadi Hamburger Dropdown) */
-                @media (max-width: 991px) {
-                    .menu-toggle { display: flex !important; }
+                @media (max-width: 1199px) {
+                    .menu-toggle { display: block !important; cursor: pointer; }
+                    .menu-toggle .bar { display: block; width: 25px; height: 2px; margin: 5px auto; background: var(--text-main); }
                     .nav-menu { 
                         display: flex !important;
                         position: absolute;
@@ -56,17 +57,17 @@
                 }
 
                 /* 2. LAYAR LAPTOP STANDAR (13-14 inch) */
-                @media (min-width: 992px) {
+                @media (min-width: 1200px) {
                     .menu-toggle { display: none !important; }
-                    .nav-menu { display: flex !important; flex-direction: row; gap: 12px !important; position: static; width: auto; background: transparent; padding: 0; box-shadow: none; border: none; }
-                    .nav-link { font-size: 0.85rem !important; padding: 5px 8px !important; letter-spacing: 0.3px; }
+                    .nav-menu { display: flex !important; flex-direction: row; gap: 6px !important; position: static; width: auto; background: transparent; padding: 0; box-shadow: none; border: none; }
+                    .nav-link { font-size: 0.85rem !important; padding: 5px 7px !important; white-space: nowrap; }
                     .btn-gold-outline { padding: 6px 15px !important; font-size: 0.85rem !important; }
                 }
 
                 /* 3. LAYAR PC/MONITOR BESAR */
-                @media (min-width: 1200px) {
-                    .nav-menu { gap: 20px !important; }
-                    .nav-link { font-size: 0.9rem !important; padding: 5px 10px !important; }
+                @media (min-width: 1400px) {
+                    .nav-menu { gap: 14px !important; }
+                    .nav-link { font-size: 0.9rem !important; }
                 }
             </style>
 
@@ -78,6 +79,7 @@
                 <li><a href="#media-partner" class="nav-link">Media Partner</a></li>
                 <li><a href="#ongoing-competitions" class="nav-link">Kompetisi</a></li>
                 <li><a href="#projects" class="nav-link">Riwayat Kolaborasi</a></li>
+                <li><a href="/juri/" class="nav-link">Dewan Juri</a></li>
                 <li><a href="#contact" class="nav-link btn-gold-outline">Hubungi Kami</a></li>
                 <li style="display: flex; align-items: center; margin-left: 5px;">
                     <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
