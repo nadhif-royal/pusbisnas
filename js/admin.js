@@ -69,21 +69,44 @@ function renderTableRow(id, type, title, statusDate, badgeClass) {
     const tr = document.createElement("tr");
     tr.className = "hover:bg-gray-800 transition duration-150";
     const collectionType = type === "Ongoing" ? "ongoing_competitions" : "completed_projects";
-    
-    // Perhatikan onclick pada tombol edit memanggil window.editData
-    tr.innerHTML = `
-        <td class="p-5 border-b border-gray-700"><span class="${badgeClass} border text-xs px-2.5 py-1 rounded font-bold uppercase tracking-wider">${type}</span></td>
-        <td class="p-5 border-b border-gray-700 font-bold text-white text-base">${title || 'Tanpa Judul'}</td>
-        <td class="p-5 border-b border-gray-700 text-gray-400 text-sm">${statusDate || '-'}</td>
-        <td class="p-5 border-b border-gray-700 text-center">
-            <button class="text-blue-400 hover:text-white bg-blue-900 bg-opacity-30 hover:bg-blue-600 p-2 rounded transition mx-1" title="Edit Data" onclick="window.editData('${id}', '${collectionType}')">
-                <i class="fas fa-edit"></i>
-            </button>
-            <button class="text-red-400 hover:text-white bg-red-900 bg-opacity-30 hover:bg-red-600 p-2 rounded transition mx-1" title="Hapus Data" onclick="window.deleteData('${id}', '${collectionType}', '${title}')">
-                <i class="fas fa-trash-alt"></i>
-            </button>
-        </td>
-    `;
+    const safeTitle = title || "Tanpa Judul";
+
+    // Semua data dari Firestore dimasukkan lewat textContent dan addEventListener
+    // (bukan onclick inline), agar judul bertanda petik tidak merusak tombol dan tidak ada celah XSS.
+    const tdType = document.createElement("td");
+    tdType.className = "p-5 border-b border-gray-700";
+    const badge = document.createElement("span");
+    badge.className = `${badgeClass} border text-xs px-2.5 py-1 rounded font-bold uppercase tracking-wider`;
+    badge.textContent = type;
+    tdType.appendChild(badge);
+
+    const tdTitle = document.createElement("td");
+    tdTitle.className = "p-5 border-b border-gray-700 font-bold text-white text-base";
+    tdTitle.textContent = safeTitle;
+
+    const tdStatus = document.createElement("td");
+    tdStatus.className = "p-5 border-b border-gray-700 text-gray-400 text-sm";
+    tdStatus.textContent = statusDate || "-";
+
+    const tdActions = document.createElement("td");
+    tdActions.className = "p-5 border-b border-gray-700 text-center";
+
+    const btnEdit = document.createElement("button");
+    btnEdit.type = "button";
+    btnEdit.className = "text-blue-400 hover:text-white bg-blue-900 bg-opacity-30 hover:bg-blue-600 p-2 rounded transition mx-1";
+    btnEdit.title = "Edit Data";
+    btnEdit.innerHTML = '<i class="fas fa-edit"></i>';
+    btnEdit.addEventListener("click", () => window.editData(id, collectionType));
+
+    const btnDelete = document.createElement("button");
+    btnDelete.type = "button";
+    btnDelete.className = "text-red-400 hover:text-white bg-red-900 bg-opacity-30 hover:bg-red-600 p-2 rounded transition mx-1";
+    btnDelete.title = "Hapus Data";
+    btnDelete.innerHTML = '<i class="fas fa-trash-alt"></i>';
+    btnDelete.addEventListener("click", () => window.deleteData(id, collectionType, safeTitle));
+
+    tdActions.append(btnEdit, btnDelete);
+    tr.append(tdType, tdTitle, tdStatus, tdActions);
     tableBody.appendChild(tr);
 }
 
