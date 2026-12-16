@@ -1,0 +1,21 @@
+// Draf aturan Firestore untuk project pusbisnas-cms. TIDAK otomatis terpasang:
+// tempel manual di Firebase Console > Firestore Database > Rules, lalu Publish.
+// Ganti GANTI_DENGAN_UID_ADMIN dengan UID akun admin (Authentication > Users > kolom User UID).
+// Satu UID per admin. Jangan pakai email sebagai syarat: pendaftar luar bisa membuat akun dengan email apa pun.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+          && request.auth.uid in ['GANTI_DENGAN_UID_ADMIN'];
+    }
+
+    match /ongoing_competitions/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /completed_projects/{id}   { allow read: if true; allow write: if isAdmin(); }
+    match /web_content/{id}          { allow read: if true; allow write: if isAdmin(); }
+
+    // Koleksi lain: tertutup. Jika ada koleksi lain yang dipakai situs, tambahkan di atas.
+    match /{document=**} { allow read, write: if false; }
+  }
+}
