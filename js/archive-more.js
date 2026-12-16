@@ -51,6 +51,12 @@
         });
     }
 
+    // Posisi elemen AOS dihitung ulang setiap tinggi halaman berubah (kartu disembunyikan/dibuka).
+    // Tanpa ini, bagian di bawahnya (institusi, footer) tetap transparan karena AOS memakai posisi lama.
+    function refreshAOS() {
+        if (window.AOS && typeof window.AOS.refreshHard === 'function') window.AOS.refreshHard();
+    }
+
     function cards() { return [].slice.call(box.children).filter(function (n) { return n.classList.contains('project-card'); }); }
 
     function apply() {
@@ -62,7 +68,9 @@
 
         var hidden = list.slice(VISIBLE);
         if (!expanded) {
-            hidden.forEach(function (c) { if (!c.classList.contains('is-archive-hidden')) { stash(c); c.classList.add('is-archive-hidden'); } });
+            var changed = false;
+            hidden.forEach(function (c) { if (!c.classList.contains('is-archive-hidden')) { stash(c); c.classList.add('is-archive-hidden'); changed = true; } });
+            if (changed) refreshAOS();
             if (less) less.remove();
             if (!more) {
                 more = document.createElement('div');
@@ -79,7 +87,7 @@
         var more = box.querySelector('.archive-more');
         if (more) more.remove();
         list.slice(VISIBLE).forEach(function (c) { unstash(c); c.classList.remove('is-archive-hidden'); });
-        if (window.AOS && typeof window.AOS.refreshHard === 'function') window.AOS.refreshHard();
+        refreshAOS();
         var less = document.createElement('div');
         less.className = 'archive-less';
         less.appendChild(button('Tampilkan Lebih Sedikit', true, collapse));
@@ -91,6 +99,7 @@
         var less = box.querySelector('.archive-less');
         if (less) less.remove();
         apply();
+        refreshAOS();
         var sec = document.getElementById('projects');
         if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -101,4 +110,6 @@
         requestAnimationFrame(apply);
     }).observe(box, { childList: true });
     apply();
+    // Gambar/font yang selesai dimuat belakangan juga mengubah tinggi halaman
+    window.addEventListener('load', refreshAOS);
 }());

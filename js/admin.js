@@ -49,7 +49,7 @@ async function loadDashboardTable() {
         const ongoingSnap = await getDocs(collection(db, "ongoing_competitions"));
         ongoingSnap.forEach((doc) => {
             const data = doc.data();
-            renderTableRow(doc.id, "Ongoing", data.title, data.status, "bg-blue-900 text-blue-300 border-blue-700");
+            renderTableRow(doc.id, "Ongoing", data.title, (data.status || "") + (data.urutan ? " | Urutan " + data.urutan : ""), "bg-blue-900 text-blue-300 border-blue-700");
         });
 
         const arsipSnap = await getDocs(collection(db, "completed_projects"));
@@ -142,6 +142,8 @@ window.editData = async (id, collectionType) => {
             if (collectionType === "ongoing_competitions") {
                 // Isi Field Khusus Ongoing
                 document.getElementById("input-status-ongoing").value = data.status || "Pendaftaran Buka";
+                const inputUrutan = document.getElementById("input-urutan");
+                if (inputUrutan) inputUrutan.value = (data.urutan === undefined || data.urutan === null) ? "" : data.urutan;
                 document.getElementById("input-logo").value = data.image_url || ""; 
                 document.getElementById("input-modal-logo1").value = data.modal_logo1 || ""; 
                 document.getElementById("input-modal-logo2").value = data.modal_logo2 || ""; 
@@ -247,9 +249,15 @@ if (adminForm) {
                 const modalLogo1 = document.getElementById("input-modal-logo1") ? document.getElementById("input-modal-logo1").value : "";
                 const modalLogo2 = document.getElementById("input-modal-logo2") ? document.getElementById("input-modal-logo2").value : "";
 
+                // Urutan tampil di beranda (1 = paling kiri). Kosong = otomatis menurut status.
+                const urutanEl = document.getElementById("input-urutan");
+                const urutanParsed = urutanEl ? parseInt(urutanEl.value, 10) : NaN;
+                const urutanValue = Number.isFinite(urutanParsed) && urutanParsed > 0 ? urutanParsed : null;
+
                 newData = {
                     ...newData,
                     status: document.getElementById("input-status-ongoing").value,
+                    urutan: urutanValue,
                     image_url: document.getElementById("input-logo").value,
                     modal_logo1: modalLogo1,
                     modal_logo2: modalLogo2,
