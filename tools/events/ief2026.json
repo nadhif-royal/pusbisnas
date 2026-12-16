@@ -1,0 +1,97 @@
+{
+  "code": "ief2026",
+  "prefix": "IEF26",
+  "label": "IEF 2026: National BMC Competition",
+  "full_name": "Indonesia Entrepreneur Festival (IEF) 2026: National Business Model Canvas Competition",
+  "issuer": "Pusat Bisnis Nasional",
+  "collaborator": "Muda Berdaya Indonesia",
+  "nib": "0401260002686",
+  "issue_date": "2026-12-24",
+  "base_url": "https://www.pusbisnas.com",
+  "linkedin_organization_id": "",
+  "tiers": {
+    "gold": {
+      "code": "GOLD",
+      "label": "Gold",
+      "public_directory": true
+    },
+    "silver": {
+      "code": "SILV",
+      "label": "Silver",
+      "public_directory": true
+    },
+    "bronze": {
+      "code": "BRON",
+      "label": "Bronze",
+      "public_directory": true
+    },
+    "special": {
+      "code": "SPEC",
+      "label": "Special Award",
+      "public_directory": true
+    },
+    "participant": {
+      "code": "PART",
+      "label": "Participant",
+      "public_directory": false
+    }
+  },
+  "awards": {
+    "Juara 1": "gold",
+    "Juara 2": "gold",
+    "Juara 3": "gold",
+    "Juara Harapan 1": "silver",
+    "Juara Harapan 2": "silver",
+    "Juara Harapan 3": "silver",
+    "Top 10 Finalist": "bronze",
+    "Top 20 Finalist": "bronze",
+    "Top 30 Finalist": "bronze",
+    "Best of Sub Theme": "special",
+    "Best Innovation Award": "special",
+    "Best Design Award": "special",
+    "Verified Participant": "participant"
+  },
+  "categories": {
+    "Pelajar": [
+      "siswa",
+      "sma",
+      "smk",
+      "ma"
+    ],
+    "Mahasiswa & Umum": [
+      "mahasiswa dan umum",
+      "mahasiswa + umum",
+      "mahasiswa/umum",
+      "mahasiswa",
+      "umum"
+    ]
+  },
+  "per_category_awards": [
+    "Juara 1",
+    "Juara 2",
+    "Juara 3",
+    "Juara Harapan 1",
+    "Juara Harapan 2",
+    "Juara Harapan 3",
+    "Top 10 Finalist",
+    "Top 20 Finalist",
+    "Top 30 Finalist"
+  ],
+  "rules": {
+    "one_team_per_category": [
+      "Juara 1",
+      "Juara 2",
+      "Juara 3",
+      "Juara Harapan 1",
+      "Juara Harapan 2",
+      "Juara Harapan 3"
+    ],
+    "one_team_per_subtema": [
+      "Best of Sub Theme"
+    ],
+    "one_team_national": [
+      "Best Innovation Award",
+      "Best Design Award"
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+Unggah di folder ini: gold.png, silver.png, bronze.png, special.png, participant.png
+Saran: persegi 1200x1200, PNG, mencantumkan NBPC 2027.
