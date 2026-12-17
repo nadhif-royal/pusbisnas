@@ -35,3 +35,15 @@ export function sortOngoing(list) {
         return wA - wB;
     });
 }
+
+// Urutan kartu ARSIP di beranda: "order" kecil = paling atas. Kosong / tidak valid = 99 (paling bawah).
+// Pengelolaannya lewat panel "Atur Urutan" di admin: posisi 1 = paling atas (terbaru).
+export function orderOf(d) {
+    if (!d || d.order === undefined || d.order === null || d.order === "") return 99;
+    const n = Number(d.order);
+    return Number.isFinite(n) ? n : 99;
+}
+
+export function sortArsip(list) {
+    return list.slice().sort((a, b) => orderOf(a) - orderOf(b));
+}

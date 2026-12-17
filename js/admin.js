@@ -5,8 +5,8 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
 // Tambahan: doc, getDoc, dan updateDoc untuk fitur Edit
-import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
-import { sortOngoing, urutanOf } from "./ongoing-order.js";
+import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, getDoc, setDoc, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+import { sortOngoing, sortArsip, urutanOf, orderOf } from "./ongoing-order.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyARWa3rTSLxoaLBqYT09URuHuUyhH0SkJE",
@@ -34,7 +34,8 @@ const adminForm = document.getElementById("admin-form");
 // Variabel Global untuk melacak Mode Edit
 let editModeId = null; 
 let originalCollectionType = null; // TAMBAHAN: Mengingat laci asal data
-let ongoingCache = []; // Salinan data Ongoing untuk panel preview urutan
+let ongoingCache = []; // Salinan data Ongoing (untuk panel Atur Urutan dan penempatan event baru)
+let arsipCache = [];   // Salinan data Arsip
 
 onAuthStateChanged(auth, (user) => {
     if (user) {
@@ -48,6 +49,7 @@ onAuthStateChanged(auth, (user) => {
 async function loadDashboardTable() {
     tableBody.innerHTML = ""; 
     ongoingCache = [];
+    arsipCache = [];
     try {
         const ongoingSnap = await getDocs(collection(db, "ongoing_competitions"));
         ongoingSnap.forEach((doc) => {
@@ -59,12 +61,13 @@ async function loadDashboardTable() {
         const arsipSnap = await getDocs(collection(db, "completed_projects"));
         arsipSnap.forEach((doc) => {
             const data = doc.data();
+            arsipCache.push({ id: doc.id, title: data.title, date: data.date, order: data.order });
             renderTableRow(doc.id, "Arsip", data.title, data.date, "bg-emerald-900 text-emerald-300 border-emerald-700");
         });
     } catch (error) {
         console.error("Gagal memuat tabel:", error);
     }
-    renderOrderPreview();
+    initOrderPanel();
 }
 
 // -------------------------------------------------------------
@@ -147,8 +150,6 @@ window.editData = async (id, collectionType) => {
             if (collectionType === "ongoing_competitions") {
                 // Isi Field Khusus Ongoing
                 document.getElementById("input-status-ongoing").value = data.status || "Pendaftaran Buka";
-                const inputUrutan = document.getElementById("input-urutan");
-                if (inputUrutan) inputUrutan.value = (data.urutan === undefined || data.urutan === null) ? "" : data.urutan;
                 document.getElementById("input-logo").value = data.image_url || ""; 
                 document.getElementById("input-modal-logo1").value = data.modal_logo1 || ""; 
                 document.getElementById("input-modal-logo2").value = data.modal_logo2 || ""; 
@@ -166,7 +167,6 @@ window.editData = async (id, collectionType) => {
                 document.getElementById("input-date-arsip").value = data.date || "";
                 document.getElementById("input-logo-arsip1").value = data.logo1_url || "";
                 if(document.getElementById("input-logo-arsip2")) document.getElementById("input-logo-arsip2").value = data.logo2_url || "";
-                document.getElementById("input-order").value = (data.order !== undefined && data.order !== null) ? data.order : "";
                 
                 if(document.getElementById("input-stat1-num")) document.getElementById("input-stat1-num").value = data.stat1_num || "";
                 if(document.getElementById("input-stat1-label")) document.getElementById("input-stat1-label").value = data.stat1_label || "";
@@ -254,15 +254,11 @@ if (adminForm) {
                 const modalLogo1 = document.getElementById("input-modal-logo1") ? document.getElementById("input-modal-logo1").value : "";
                 const modalLogo2 = document.getElementById("input-modal-logo2") ? document.getElementById("input-modal-logo2").value : "";
 
-                // Urutan tampil di beranda (1 = paling kiri). Kosong = otomatis menurut status.
-                const urutanEl = document.getElementById("input-urutan");
-                const urutanParsed = urutanEl ? parseInt(urutanEl.value, 10) : NaN;
-                const urutanValue = Number.isFinite(urutanParsed) && urutanParsed > 0 ? urutanParsed : null;
+                // Urutan tampil TIDAK diisi di sini: diatur lewat panel "Atur Urutan" (event baru otomatis masuk paling depan).
 
                 newData = {
                     ...newData,
                     status: document.getElementById("input-status-ongoing").value,
-                    urutan: urutanValue,
                     image_url: document.getElementById("input-logo").value,
                     modal_logo1: modalLogo1,
                     modal_logo2: modalLogo2,
@@ -280,10 +276,6 @@ if (adminForm) {
                     modal_daftar: document.getElementById("input-daftar").value
                 };
             } else {
-                // Ambil urutan dan pastikan itu Integer
-                const orderInput = document.getElementById("input-order");
-                const orderValue = orderInput && orderInput.value !== "" ? parseInt(orderInput.value) : 99;
-                
                 // Ambil Logo khusus Arsip
                 const logoArsip1 = document.getElementById("input-logo-arsip1") ? document.getElementById("input-logo-arsip1").value : "";
                 const logoArsip2 = document.getElementById("input-logo-arsip2") ? document.getElementById("input-logo-arsip2").value : "";
@@ -304,7 +296,6 @@ if (adminForm) {
                     logo1_url: logoArsip1,
                     logo2_url: logoArsip2,
                     desc: themeValue,
-                    order: orderValue,
                     ig1_handle: ig1Handle,
                     ig1_url: ig1Url,
                     ig2_handle: ig2Handle,
@@ -321,23 +312,29 @@ if (adminForm) {
             }
 
             // LOGIKA PERCABANGAN: CREATE, UPDATE, ATAU MOVE
-            if (editModeId) {
-                if (originalCollectionType === koleksiTarget) {
-                    // JIKA LACI TETAP SAMA: UPDATE
-                    const docRef = doc(db, koleksiTarget, editModeId);
-                    await updateDoc(docRef, newData);
-                    console.log("SUKSES UPDATE!");
-                } else {
-                    // JIKA PINDAH LACI (Ongoing -> Arsip): MOVE DATA
-                    await addDoc(collection(db, koleksiTarget), newData);
-                    const oldDocRef = doc(db, originalCollectionType, editModeId);
-                    await deleteDoc(oldDocRef);
-                    console.log(`SUKSES PINDAH DATA DARI ${originalCollectionType} ke ${koleksiTarget}.`);
-                }
+            if (editModeId && originalCollectionType === koleksiTarget) {
+                // JIKA LACI TETAP SAMA: UPDATE (posisi urutan tidak disentuh, ubah lewat panel Atur Urutan)
+                const docRef = doc(db, koleksiTarget, editModeId);
+                await updateDoc(docRef, newData);
+                console.log("SUKSES UPDATE!");
             } else {
-                // JIKA BUKAN MODE EDIT: CREATE BARU
-                await addDoc(collection(db, koleksiTarget), newData);
-                console.log("SUKSES CREATE!");
+                // CREATE BARU atau PINDAH LACI (Ongoing <-> Arsip): ditempatkan di posisi pilihan
+                // (default paling depan / paling atas), sisanya digeser rapi dalam satu batch.
+                const posEl = document.getElementById("input-posisi");
+                const atBack = posEl && posEl.value === "back";
+                const isOngoing = koleksiTarget === "ongoing_competitions";
+                const field = isOngoing ? "urutan" : "order";
+                const siblings = (isOngoing ? sortOngoing(ongoingCache) : sortArsip(arsipCache)).filter((x) => x.id !== editModeId);
+                const newRef = doc(collection(db, koleksiTarget));
+                const seq = atBack ? [...siblings, { _new: true }] : [{ _new: true }, ...siblings];
+                const batch = writeBatch(db);
+                seq.forEach((x, i) => {
+                    if (x._new) batch.set(newRef, { ...newData, [field]: i + 1 });
+                    else if ((isOngoing ? urutanOf(x) : orderOf(x)) !== i + 1) batch.update(doc(db, koleksiTarget, x.id), { [field]: i + 1 });
+                });
+                if (editModeId) batch.delete(doc(db, originalCollectionType, editModeId));
+                await batch.commit();
+                console.log(editModeId ? `SUKSES PINDAH DATA DARI ${originalCollectionType} ke ${koleksiTarget}.` : "SUKSES CREATE!");
             }
             
             closeModal();
@@ -373,6 +370,15 @@ function toggleDynamicFields() {
         // Jika Ongoing: Tampilkan Ongoing, Sembunyikan Arsip
         ongoingElements.forEach(el => el.style.display = "block");
         arsipElements.forEach(el => el.style.display = "none");
+    }
+
+    // Pilihan posisi hanya untuk event baru atau event yang dipindah laci; edit biasa tidak mengubah posisi
+    const posisiWrap = document.getElementById("posisi-wrap");
+    const posisiHint = document.getElementById("posisi-hint");
+    if (posisiWrap) {
+        const placing = !editModeId || originalCollectionType !== colValue;
+        posisiWrap.style.display = placing ? "block" : "none";
+        if (posisiHint) posisiHint.style.display = placing ? "none" : "block";
     }
 }
 
@@ -621,154 +627,173 @@ if(btnCloseTentang) btnCloseTentang.addEventListener("click", closeModalPengatur
 if(btnCancelTentang) btnCancelTentang.addEventListener("click", closeModalPengaturan);
 
 // =============================================================
-// PREVIEW URUTAN "ONGOING COMPETITIONS" (kiri ke kanan, sama persis dengan beranda)
-// Memakai sortOngoing() yang sama dengan js/cms.js. Saat form terbuka, kartu yang sedang
-// ditambah/diedit ikut dihitung memakai nilai yang sedang diketik (ditandai "belum disimpan").
+// PANEL "ATUR URUTAN" (drag and drop + tombol naik/turun), tanpa mengetik angka
+//  - Ongoing: posisi 1 = paling kiri di beranda  (field "urutan")
+//  - Arsip  : posisi 1 = paling atas di beranda  (field "order"), jadi yang terbaru ditaruh di atas
+// Penomoran ditulis otomatis (1..n) untuk semua event sekaligus, tidak ada lagi angka yang bentrok.
 // =============================================================
-function formIsOpen() {
-    return formModal && !formModal.classList.contains("hidden") && !formModal.classList.contains("opacity-0");
+const orderWork = { ongoing: [], arsip: [] };
+const ORDER_LISTS = {
+    ongoing: { el: "order-list-ongoing", col: "ongoing_competitions", field: "urutan" },
+    arsip: { el: "order-list-arsip", col: "completed_projects", field: "order" }
+};
+let dragSrc = null; // { key, id }
+
+function orderBase(key) {
+    return key === "ongoing" ? sortOngoing(ongoingCache) : sortArsip(arsipCache);
 }
 
-function buildPreviewItems() {
-    let items = ongoingCache.map((x) => ({ ...x }));
-    if (!formIsOpen() || !inputKoleksi) return items;
+function orderDirty(key) {
+    const base = orderBase(key).map((x) => x.id);
+    return base.length !== orderWork[key].length || base.some((id, i) => id !== orderWork[key][i].id);
+}
 
-    const toOngoing = inputKoleksi.value === "ongoing_competitions";
-    const titleEl = document.getElementById("input-title");
-    const statusEl = document.getElementById("input-status-ongoing");
-    const urutanEl = document.getElementById("input-urutan");
-    const typedTitle = titleEl ? titleEl.value.trim() : "";
-    const parsed = urutanEl ? parseInt(urutanEl.value, 10) : NaN;
-    const pending = {
-        title: typedTitle,
-        status: statusEl ? statusEl.value : "",
-        urutan: Number.isFinite(parsed) && parsed > 0 ? parsed : null,
-        _editing: true
-    };
+function initOrderPanel() {
+    ["ongoing", "arsip"].forEach((key) => { orderWork[key] = orderBase(key).map((x) => ({ ...x })); });
+    renderOrderPanel();
+}
 
-    const idx = (editModeId && originalCollectionType === "ongoing_competitions")
-        ? items.findIndex((x) => x.id === editModeId) : -1;
+function moveOrderItem(key, from, to) {
+    const arr = orderWork[key];
+    if (from === to || from < 0 || to < 0 || from >= arr.length || to >= arr.length) return;
+    const [item] = arr.splice(from, 1);
+    arr.splice(to, 0, item);
+    renderOrderPanel(item.id);
+}
 
-    if (idx >= 0) {
-        if (toOngoing) {
-            const saved = items[idx];
-            const merged = { ...saved, ...pending, title: typedTitle || saved.title };
-            // Hanya ditandai "belum disimpan" bila memang ada yang berubah dari data tersimpan
-            merged._draft = merged.title !== saved.title || merged.status !== saved.status || urutanOf(merged) !== urutanOf(saved);
-            items[idx] = merged;
+function renderOrderPanel(focusId) {
+    ["ongoing", "arsip"].forEach((key) => {
+        const cfg = ORDER_LISTS[key];
+        const list = document.getElementById(cfg.el);
+        if (!list) return;
+        list.replaceChildren();
+        const arr = orderWork[key];
+        if (arr.length === 0) {
+            const empty = document.createElement("li");
+            empty.className = "text-sm text-gray-500 py-2";
+            empty.textContent = key === "ongoing" ? "Belum ada event Ongoing." : "Belum ada event Arsip.";
+            list.appendChild(empty);
         }
-        else items.splice(idx, 1); // sedang dipindah ke Arsip
-    } else if (toOngoing) {
-        items.push({ id: "__draft__", ...pending, title: typedTitle || "(Event baru)", _new: true, _draft: true });
+        arr.forEach((item, i) => {
+            const li = document.createElement("li");
+            li.className = "order-item flex items-center gap-3 rounded-lg border border-gray-600 bg-gray-800 px-3 py-2";
+            li.draggable = true;
+            li.dataset.id = item.id;
+
+            const grip = document.createElement("span");
+            grip.className = "shrink-0 text-gray-500 cursor-grab select-none text-lg leading-none";
+            grip.setAttribute("aria-hidden", "true");
+            grip.textContent = "\u22EE\u22EE";
+
+            const pos = document.createElement("span");
+            pos.className = "shrink-0 w-7 h-7 rounded-full bg-yellow-500 text-black text-xs font-bold flex items-center justify-center";
+            pos.textContent = String(i + 1);
+
+            const box = document.createElement("div");
+            box.className = "min-w-0 flex-1";
+            const t = document.createElement("div");
+            t.className = "text-sm font-bold text-white truncate";
+            t.textContent = item.title || "Tanpa Judul";
+            const meta = document.createElement("div");
+            meta.className = "text-xs text-gray-400 truncate";
+            meta.textContent = key === "ongoing" ? (item.status || "Tanpa status") : (item.date || "Tanpa tanggal");
+            box.append(t, meta);
+
+            const mkBtn = (label, text, disabled, handler) => {
+                const b = document.createElement("button");
+                b.type = "button";
+                b.className = "shrink-0 w-9 h-9 rounded-md bg-gray-700 hover:bg-gray-600 text-white text-sm disabled:opacity-30 disabled:cursor-not-allowed";
+                b.setAttribute("aria-label", label + ": " + (item.title || "event"));
+                b.textContent = text;
+                b.disabled = disabled;
+                b.dataset.act = text;
+                b.addEventListener("click", handler);
+                return b;
+            };
+            const up = mkBtn("Naikkan", "\u25B2", i === 0, () => moveOrderItem(key, i, i - 1));
+            const down = mkBtn("Turunkan", "\u25BC", i === arr.length - 1, () => moveOrderItem(key, i, i + 1));
+            li.append(grip, pos, box, up, down);
+
+            // Drag and drop (desktop). Di HP gunakan tombol naik/turun.
+            li.addEventListener("dragstart", (e) => {
+                dragSrc = { key, id: item.id };
+                li.classList.add("opacity-40");
+                if (e.dataTransfer) { e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", item.id); } catch (err) {} }
+            });
+            li.addEventListener("dragend", () => {
+                dragSrc = null;
+                li.classList.remove("opacity-40");
+                list.querySelectorAll(".order-item").forEach((x) => x.classList.remove("border-t-yellow-400", "border-b-yellow-400", "border-t-4", "border-b-4"));
+            });
+            li.addEventListener("dragover", (e) => {
+                if (!dragSrc || dragSrc.key !== key) return;
+                e.preventDefault();
+                const r = li.getBoundingClientRect();
+                const before = e.clientY < r.top + r.height / 2;
+                li.classList.toggle("border-t-4", before); li.classList.toggle("border-t-yellow-400", before);
+                li.classList.toggle("border-b-4", !before); li.classList.toggle("border-b-yellow-400", !before);
+                li.dataset.drop = before ? "before" : "after";
+            });
+            li.addEventListener("dragleave", () => {
+                li.classList.remove("border-t-yellow-400", "border-b-yellow-400", "border-t-4", "border-b-4");
+            });
+            li.addEventListener("drop", (e) => {
+                if (!dragSrc || dragSrc.key !== key) return;
+                e.preventDefault();
+                const from = arr.findIndex((x) => x.id === dragSrc.id);
+                let to = i + (li.dataset.drop === "after" ? 1 : 0);
+                if (from < to) to -= 1;
+                dragSrc = null;
+                moveOrderItem(key, from, to);
+            });
+            list.appendChild(li);
+        });
+
+        const dirty = orderDirty(key);
+        const status = document.getElementById("order-status-" + key);
+        const save = document.getElementById("order-save-" + key);
+        const reset = document.getElementById("order-reset-" + key);
+        if (status) {
+            const stored = orderBase(key).some((x) => (key === "ongoing" ? urutanOf(x) !== null : orderOf(x) !== 99));
+            status.textContent = dirty ? "Urutan diubah, belum disimpan." : (stored || arr.length < 2 ? "Urutan tersimpan." : "Belum ada urutan tersimpan, susunan masih otomatis.");
+            status.className = "text-xs " + (dirty ? "text-yellow-400" : "text-gray-500");
+        }
+        if (save) save.disabled = !dirty;
+        if (reset) reset.disabled = !dirty;
+    });
+    if (focusId) {
+        const target = document.querySelector('.order-item[data-id="' + focusId + '"]');
+        if (target) target.scrollIntoView({ block: "nearest" });
     }
-    return items;
 }
 
-function renderOrderPreview() {
-    const list = document.getElementById("order-preview-list");
-    const warn = document.getElementById("order-preview-warn");
-    if (!list || !warn) return;
-
-    const sorted = sortOngoing(buildPreviewItems());
-    list.replaceChildren();
-    warn.replaceChildren();
-
-    if (sorted.length === 0) {
-        const empty = document.createElement("li");
-        empty.className = "text-sm text-gray-500";
-        empty.textContent = "Belum ada event Ongoing.";
-        list.appendChild(empty);
-        renderMiniPreview(sorted);
-        return;
+async function saveOrder(key) {
+    const cfg = ORDER_LISTS[key];
+    const save = document.getElementById("order-save-" + key);
+    const status = document.getElementById("order-status-" + key);
+    if (save) { save.disabled = true; save.textContent = "Menyimpan..."; }
+    try {
+        const batch = writeBatch(db);
+        let n = 0;
+        orderWork[key].forEach((item, i) => {
+            const current = key === "ongoing" ? urutanOf(item) : (item.order === undefined || item.order === null || item.order === "" ? null : Number(item.order));
+            if (current !== i + 1) { batch.update(doc(db, cfg.col, item.id), { [cfg.field]: i + 1 }); n++; }
+        });
+        if (n > 0) await batch.commit();
+        if (status) { status.textContent = "Urutan tersimpan."; status.className = "text-xs text-emerald-400"; }
+        await loadDashboardTable();
+    } catch (error) {
+        console.error("Gagal menyimpan urutan:", error);
+        alert("Urutan gagal disimpan. Cek konsol (kemungkinan izin Firestore).");
+    } finally {
+        if (save) save.textContent = "Simpan Urutan";
+        renderOrderPanel();
     }
-
-    sorted.forEach((item, i) => {
-        const li = document.createElement("li");
-        const u = urutanOf(item);
-        li.className = "flex items-center gap-3 rounded-lg border px-3 py-2 bg-gray-800 " +
-            (item._editing ? "border-yellow-400 ring-2 ring-yellow-400/60" : "border-gray-600");
-
-        const pos = document.createElement("span");
-        pos.className = "shrink-0 w-7 h-7 rounded-full bg-yellow-500 text-black text-xs font-bold flex items-center justify-center";
-        pos.textContent = String(i + 1);
-        pos.title = "Posisi dari kiri";
-
-        const box = document.createElement("div");
-        box.className = "min-w-0";
-        const t = document.createElement("div");
-        t.className = "text-sm font-bold text-white truncate max-w-[220px]";
-        t.textContent = item.title || "Tanpa Judul";
-        const meta = document.createElement("div");
-        meta.className = "text-xs text-gray-400";
-        meta.textContent = (item.status || "Tanpa status") + " | " + (u !== null ? "Urutan " + u : "Otomatis");
-        box.append(t, meta);
-
-        li.append(pos, box);
-        if (item._draft) {
-            const tag = document.createElement("span");
-            tag.className = "shrink-0 text-[10px] uppercase tracking-wider font-bold text-yellow-300";
-            tag.textContent = item._new ? "Baru, belum disimpan" : "Belum disimpan";
-            li.appendChild(tag);
-        }
-        list.appendChild(li);
-    });
-
-    renderMiniPreview(sorted);
-
-    // Catatan dan peringatan
-    const notes = [];
-    const byNumber = new Map();
-    sorted.forEach((x) => {
-        const u = urutanOf(x);
-        if (u === null) return;
-        if (!byNumber.has(u)) byNumber.set(u, []);
-        byNumber.get(u).push(x.title || "Tanpa Judul");
-    });
-    byNumber.forEach((titles, u) => {
-        if (titles.length > 1) {
-            notes.push({ warn: true, text: "Urutan " + u + " dipakai " + titles.length + " event (" + titles.join(", ") + "). Sesama angka disusun menurut status, jadi beri angka berbeda agar pasti." });
-        }
-    });
-    const manual = sorted.filter((x) => urutanOf(x) !== null).length;
-    const auto = sorted.length - manual;
-    if (manual === 0) notes.push({ warn: false, text: "Belum ada event yang diberi urutan, susunan mengikuti status secara otomatis." });
-    else if (auto > 0) notes.push({ warn: false, text: auto + " event tanpa urutan selalu tampil setelah event yang berurutan." });
-
-    notes.forEach((n) => {
-        const p = document.createElement("p");
-        p.className = n.warn ? "text-yellow-400" : "text-gray-500";
-        p.textContent = (n.warn ? "Perhatian: " : "Catatan: ") + n.text;
-        warn.appendChild(p);
-    });
 }
 
-// Versi ringkas di dalam form (modal menutupi panel utama saat form terbuka)
-function renderMiniPreview(sorted) {
-    const box = document.getElementById("order-preview-mini");
-    if (!box) return;
-    box.replaceChildren();
-    const pos = sorted.findIndex((x) => x._editing);
-    const head = document.createElement("p");
-    head.className = "text-gray-300 mb-2";
-    head.textContent = pos >= 0
-        ? "Posisi kartu ini di beranda: " + (pos + 1) + " dari " + sorted.length + " (dihitung dari kiri)."
-        : "Susunan Ongoing di beranda dari kiri ke kanan:";
-    const ol = document.createElement("ol");
-    ol.className = "flex flex-wrap gap-2";
-    sorted.forEach((x, i) => {
-        const li = document.createElement("li");
-        li.className = "rounded px-2 py-1 border " + (x._editing ? "border-yellow-400 bg-yellow-500 text-black font-bold" : "border-gray-600 text-gray-300");
-        li.textContent = (i + 1) + ". " + (x.title || "Tanpa Judul");
-        ol.appendChild(li);
-    });
-    box.append(head, ol);
-}
-
-// Perbarui preview saat form diketik, status/koleksi diganti, atau modal dibuka/ditutup
-if (adminForm) {
-    adminForm.addEventListener("input", renderOrderPreview);
-    adminForm.addEventListener("change", renderOrderPreview);
-}
-if (formModal && typeof MutationObserver !== "undefined") {
-    new MutationObserver(renderOrderPreview).observe(formModal, { attributes: true, attributeFilter: ["class"] });
-}
+["ongoing", "arsip"].forEach((key) => {
+    const save = document.getElementById("order-save-" + key);
+    const reset = document.getElementById("order-reset-" + key);
+    if (save) save.addEventListener("click", () => saveOrder(key));
+    if (reset) reset.addEventListener("click", () => initOrderPanel());
+});

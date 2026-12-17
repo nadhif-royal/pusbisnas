@@ -4,7 +4,7 @@
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
 import { getFirestore, doc, getDoc, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
-import { sortOngoing } from "./ongoing-order.js";
+import { sortOngoing, sortArsip } from "./ongoing-order.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyARWa3rTSLxoaLBqYT09URuHuUyhH0SkJE",
@@ -211,12 +211,8 @@ async function loadArchivedProjects() {
             let arsipData = [];
             querySnapshot.forEach(doc => arsipData.push({ id: doc.id, ...doc.data() }));
 
-            // SORTING LOGIC: Konversi paksa ke Angka, lalu urutkan Ascending (Terkecil ke Terbesar)
-            arsipData.sort((a, b) => {
-                const orderA = (a.order !== undefined && a.order !== "") ? Number(a.order) : 99;
-                const orderB = (b.order !== undefined && b.order !== "") ? Number(b.order) : 99;
-                return orderA - orderB; 
-            });
+            // SORTING LOGIC: order terkecil di atas (aturan di js/ongoing-order.js, dikelola lewat panel Atur Urutan di admin).
+            arsipData = sortArsip(arsipData);
 
             arsipData.forEach((data) => {
                 const hasStats = data.stat1_num || data.stat2_num;

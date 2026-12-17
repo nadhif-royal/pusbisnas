@@ -51,13 +51,33 @@
         </div>
 
         <!-- ========================================== -->
-        <!-- PREVIEW URUTAN ONGOING (KIRI KE KANAN)     -->
+        <!-- ATUR URUTAN (DRAG AND DROP)                -->
         <!-- ========================================== -->
-        <div id="order-preview" role="region" class="bg-[#1e293b] rounded-xl border border-gray-700 shadow-xl p-5 mb-6" aria-labelledby="order-preview-title">
-            <h2 id="order-preview-title" class="text-base font-bold text-white flex items-center gap-2"><i class="fas fa-list-ol text-yellow-500"></i> Preview Urutan Ongoing Competitions</h2>
-            <p class="text-xs text-gray-400 mt-1">Susunan kartu di beranda dari kiri ke kanan. Angka kuning = posisi. Saat form event dibuka, perubahan yang sedang Anda ketik langsung terlihat di sini (kotak kuning, belum disimpan).</p>
-            <ol id="order-preview-list" class="flex flex-wrap gap-3 mt-4"></ol>
-            <div id="order-preview-warn" class="mt-3 text-xs space-y-1" aria-live="polite"></div>
+        <div id="order-panel" role="region" class="bg-[#1e293b] rounded-xl border border-gray-700 shadow-xl p-5 mb-6" aria-labelledby="order-panel-title">
+            <h2 id="order-panel-title" class="text-base font-bold text-white flex items-center gap-2"><i class="fas fa-arrows-up-down text-yellow-500"></i> Atur Urutan Tampil di Beranda</h2>
+            <p class="text-xs text-gray-400 mt-1">Tarik baris untuk memindahkannya (di HP pakai tombol panah), lalu tekan Simpan Urutan. Tidak perlu mengetik angka. Event baru otomatis masuk paling depan.</p>
+            <div class="grid gap-4 mt-4 md:grid-cols-2">
+            <div class="rounded-lg border border-gray-700 bg-gray-900/40 p-4">
+                <h3 class="text-sm font-bold text-white flex items-center gap-2"><i class="fas fa-play text-yellow-500"></i> Ongoing Competitions</h3>
+                <p class="text-xs text-gray-400 mt-1">Posisi 1 = paling kiri di beranda.</p>
+                <ol id="order-list-ongoing" class="flex flex-col gap-2 mt-3"></ol>
+                <div class="flex flex-wrap items-center gap-3 mt-4">
+                    <button type="button" id="order-save-ongoing" class="px-4 py-2 rounded-lg bg-yellow-500 text-black text-sm font-bold disabled:opacity-40 disabled:cursor-not-allowed" disabled>Simpan Urutan</button>
+                    <button type="button" id="order-reset-ongoing" class="px-4 py-2 rounded-lg bg-gray-700 text-white text-sm disabled:opacity-40 disabled:cursor-not-allowed" disabled>Batalkan</button>
+                    <span id="order-status-ongoing" class="text-xs text-gray-500" aria-live="polite"></span>
+                </div>
+            </div>
+            <div class="rounded-lg border border-gray-700 bg-gray-900/40 p-4">
+                <h3 class="text-sm font-bold text-white flex items-center gap-2"><i class="fas fa-box-archive text-yellow-500"></i> Arsip Competition</h3>
+                <p class="text-xs text-gray-400 mt-1">Posisi 1 = paling atas di beranda, jadi taruh yang terbaru di atas.</p>
+                <ol id="order-list-arsip" class="flex flex-col gap-2 mt-3"></ol>
+                <div class="flex flex-wrap items-center gap-3 mt-4">
+                    <button type="button" id="order-save-arsip" class="px-4 py-2 rounded-lg bg-yellow-500 text-black text-sm font-bold disabled:opacity-40 disabled:cursor-not-allowed" disabled>Simpan Urutan</button>
+                    <button type="button" id="order-reset-arsip" class="px-4 py-2 rounded-lg bg-gray-700 text-white text-sm disabled:opacity-40 disabled:cursor-not-allowed" disabled>Batalkan</button>
+                    <span id="order-status-arsip" class="text-xs text-gray-500" aria-live="polite"></span>
+                </div>
+            </div>
+            </div>
         </div>
 
         <!-- ========================================== -->
@@ -154,11 +174,16 @@
                             </select>
                         </div>
 
-                        <div class="ongoing-only" style="display: block;">
-                            <label class="block text-sm font-medium text-gray-300 mb-1" for="input-urutan">Urutan Tampil (1 = paling kiri)</label>
-                            <input type="number" id="input-urutan" min="1" step="1" inputmode="numeric" class="w-full px-4 py-2 bg-gray-800 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Contoh: 1">
-                            <p class="text-xs text-gray-500 mt-1">Kartu disusun dari kiri ke kanan sesuai angka ini. Kosongkan untuk mengikuti urutan otomatis menurut status.</p>
-                            <div id="order-preview-mini" class="mt-3 rounded-lg border border-gray-700 bg-gray-900 p-3 text-xs" aria-live="polite"></div>
+                        <div>
+                            <div id="posisi-wrap">
+                                <label class="block text-sm font-medium text-gray-300 mb-1" for="input-posisi">Posisi di Beranda</label>
+                                <select id="input-posisi" class="w-full px-4 py-2 bg-gray-800 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-yellow-500 outline-none">
+                                    <option value="front">Paling depan (kiri / paling atas)</option>
+                                    <option value="back">Paling belakang (kanan / paling bawah)</option>
+                                </select>
+                                <p class="text-xs text-gray-500 mt-1">Event lain bergeser otomatis. Bisa diatur lagi nanti lewat panel Atur Urutan.</p>
+                            </div>
+                            <p id="posisi-hint" class="text-xs text-gray-500" style="display: none;">Posisi event ini diatur lewat panel &quot;Atur Urutan&quot; di bagian atas dashboard.</p>
                         </div>
                         
                         <div class="ongoing-only" style="display: block;">
@@ -205,10 +230,6 @@
                             <input type="text" id="input-logo-arsip2" class="w-full px-4 py-2 bg-gray-800 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="Contoh: assets/logo-gmbcc.png">
                         </div>
                         
-                        <div class="arsip-only" style="display: none;">
-                            <label class="block text-sm font-medium text-gray-300 mb-1 text-emerald-400">Urutan Tampil di Web (Angka)</label>
-                            <input type="number" id="input-order" class="w-full px-4 py-2 bg-gray-800 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="Makin kecil makin atas (Cth: 1)">
-                        </div>
                     </div>
 
                     <!-- DESKRIPSI SINGKAT / TEMA (Berlaku Keduanya) -->
@@ -436,6 +457,6 @@
     </div>
 
     <!-- Script khusus Admin Dashboard -->
-    <script type="module" src="js/admin.js?v=20261217"></script>
+    <script type="module" src="js/admin.js?v=20261217b"></script>
 </body>
 </html>
