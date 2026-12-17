@@ -27,15 +27,55 @@
             var img = el('img');
             img.src = item.logo_url;
             img.alt = 'Logo ' + item.institution_name + (item.sub_label ? ' (' + item.sub_label + ')' : '');
-            img.width = 700; img.height = 236;
+            img.width = item.logo_w || 700; img.height = item.logo_h || 236;
             img.decoding = 'async';
             img.loading = eager ? 'eager' : 'lazy';
             plate.appendChild(img);
+            // Logo pendamping (mis. institusi induk) di bawah logo utama, ukuran lebih kecil
+            if (item.logo_secondary_url) {
+                plate.classList.add('inst-logo--stack');
+                plate.appendChild(el('span', 'inst-logo-divider'));
+                var img2 = el('img', 'inst-logo-secondary');
+                img2.src = item.logo_secondary_url;
+                img2.alt = item.logo_secondary_alt || '';
+                img2.width = item.logo_secondary_w || 300; img2.height = item.logo_secondary_h || 92;
+                img2.decoding = 'async';
+                img2.loading = eager ? 'eager' : 'lazy';
+                plate.appendChild(img2);
+            }
         } else {
             plate.classList.add('inst-logo--text');
             plate.appendChild(el('span', '', item.institution_name));
         }
         return plate;
+    }
+
+    // Lencana sorotan (klaim dari institusi itu sendiri) beserta sumbernya
+    function highlight(item) {
+        if (!item.highlight_text) return null;
+        var wrap = el('div', 'inst-highlight-wrap');
+        var pill = el('p', 'inst-highlight');
+        var ns = 'http://www.w3.org/2000/svg';
+        var svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('class', 'inst-highlight-icon');
+        var path = document.createElementNS(ns, 'path');
+        path.setAttribute('fill', 'currentColor');
+        path.setAttribute('d', 'M7 3h10v2h3v3a4 4 0 0 1-4 4h-.35A5 5 0 0 1 13 14.9V17h3v2H8v-2h3v-2.1A5 5 0 0 1 8.35 12H8a4 4 0 0 1-4-4V5h3V3Zm-1 4v1a2 2 0 0 0 2 2V7H6Zm12 0h-2v3a2 2 0 0 0 2-2V7Z');
+        svg.appendChild(path);
+        pill.appendChild(svg);
+        pill.appendChild(el('span', '', item.highlight_text));
+        wrap.appendChild(pill);
+        var src = safeUrl(item.highlight_source_url);
+        if (item.highlight_source_label) {
+            var note = el('p', 'inst-highlight-src');
+            if (src) {
+                var a = el('a', '', item.highlight_source_label + ' ↗');
+                a.href = src; a.target = '_blank'; a.rel = 'noopener noreferrer';
+                note.appendChild(a);
+            } else { note.textContent = item.highlight_source_label; }
+            wrap.appendChild(note);
+        }
+        return wrap;
     }
 
     function cta(item) {
@@ -54,6 +94,7 @@
         var right = el('div', 'inst-body');
         right.appendChild(el('h3', 'inst-name', item.institution_name));
         if (item.sub_label) right.appendChild(el('p', 'inst-sub', item.sub_label));
+        var hl = highlight(item); if (hl) right.appendChild(hl);
         right.appendChild(el('p', 'inst-desc', item.description));
         if (item.event_name) right.appendChild(el('p', 'inst-event', item.event_name));
         var c = cta(item); if (c) right.appendChild(c);
@@ -67,6 +108,7 @@
         card.appendChild(el('span', 'inst-badge', item.badge_text));
         card.appendChild(el('h3', 'inst-name', item.institution_name));
         if (item.sub_label) card.appendChild(el('p', 'inst-sub', item.sub_label));
+        var hl2 = highlight(item); if (hl2) card.appendChild(hl2);
         card.appendChild(el('p', 'inst-desc', item.description));
         var c = cta(item); if (c) card.appendChild(c);
         return card;

@@ -14,10 +14,20 @@
 .inst-side { display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0; }
 .inst-logo { display: flex; align-items: center; justify-content: center; width: 100%; background: #fff; border-radius: 14px; padding: 18px 20px; box-sizing: border-box; }
 .inst-logo img { display: block; width: 100%; max-width: 360px; height: auto; }
+.inst-logo--stack { flex-direction: column; gap: 14px; padding: 22px 24px; }
+.inst-logo-divider { display: block; width: 56%; height: 1px; background: rgba(11, 17, 33, .14); }
+.inst-logo .inst-logo-secondary { width: auto; max-width: 100%; max-height: 38px; }
 .inst-logo--text span { color: #0B1121; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.3rem; text-align: center; }
 .inst-badge { display: inline-block; max-width: 100%; background: var(--green-main); color: #fff; border-radius: 50px; padding: 6px 16px; font-size: .75rem; font-weight: 600; letter-spacing: .5px; text-align: center; }
 
 .inst-body { min-width: 0; }
+
+/* Lencana sorotan: kecil tetapi paling mencolok di kartu */
+.inst-highlight-wrap { margin: 0 0 16px; }
+.inst-highlight { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; margin: 0; padding: 7px 14px; border-radius: 10px; background: linear-gradient(135deg, var(--gold-light), var(--gold-main)); color: #0B1121; font-size: .72rem; font-weight: 700; letter-spacing: .6px; line-height: 1.35; text-transform: uppercase; box-shadow: 0 0 0 1px rgba(229, 195, 101, .5), 0 6px 18px rgba(200, 157, 40, .28); }
+.inst-highlight-icon { flex: 0 0 auto; width: 16px; height: 16px; }
+.inst-highlight-src { margin: 6px 0 0; font-size: .72rem; color: var(--text-muted); }
+.inst-highlight-src a { color: var(--gold-light); text-decoration: underline; text-underline-offset: 2px; }
 .inst-name { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: #fff; line-height: 1.25; margin-bottom: 6px; }
 .inst-sub { color: var(--gold-light); font-size: .95rem; font-weight: 500; margin-bottom: 16px; }
 .inst-desc { color: var(--text-muted); font-size: .98rem; line-height: 1.75; margin-bottom: 14px; }
@@ -45,6 +55,8 @@ body.light-mode .inst-sub-head, body.light-mode .inst-desc, body.light-mode .ins
 body.light-mode .inst-card { background: #fff; border-color: rgba(11, 17, 33, .08); box-shadow: 0 8px 20px rgba(11, 17, 33, .04); }
 body.light-mode .inst-card:hover { border-color: var(--gold-main); }
 body.light-mode .inst-logo { border: 1px solid rgba(11, 17, 33, .08); }
+body.light-mode .inst-highlight-src { color: #475569; }
+body.light-mode .inst-highlight-src a { color: #8a6a12; }
 body.light-mode .inst-sub { color: #8a6a12; }
 body.light-mode .inst-cta { color: #8a6a12; }
 body.light-mode .inst-cta:hover { color: #0B1121; }

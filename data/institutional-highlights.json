@@ -6,8 +6,17 @@
     "event_name": "Indonesia Entrepreneur Festival (IEF) 2026",
     "badge_text": "Registration Sponsor • IEF 2026",
     "description": "Mensponsori biaya pendaftaran (100% Free Registration) peserta Indonesia Entrepreneur Festival (IEF) 2026: National Business Model Canvas Competition, atas inisiatif President University melalui SetSail BizAccel.",
-    "logo_url": "assets/sponsors/president-university-setsail.webp",
+    "logo_url": "assets/sponsors/logo-setsail-trim.webp",
     "proof_url": "https://www.instagram.com/p/Dg9CdjmHUlF/",
-    "featured": true
+    "featured": true,
+    "logo_w": 1100,
+    "logo_h": 221,
+    "logo_secondary_url": "assets/sponsors/logo-presidentuniversity-trim.webp",
+    "logo_secondary_alt": "Logo President University",
+    "logo_secondary_w": 298,
+    "logo_secondary_h": 58,
+    "highlight_text": "#1 IN THE WORLD FOR ENTREPRENEURIAL SPIRIT",
+    "highlight_source_label": "Sumber: situs resmi SetSail BizAccel",
+    "highlight_source_url": "https://setsail.president.ac.id/"
   }
 ]
