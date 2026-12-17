@@ -50,7 +50,7 @@ body.luxury-dark {
 .logo-box-light {
     background: #ffffff; padding: 4px 8px; border-radius: 8px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1);
 }
-.logo-box-light img { height: 58px; display: block; object-fit: contain; }
+.logo-box-light img { height: 58px; width: auto; display: block; object-fit: contain; }
 
 .nav-menu { display: flex; gap: 35px; align-items: center; list-style: none; }
 .nav-link { color: var(--text-main); text-decoration: none; font-weight: 500; transition: var(--transition-fast); position: relative; font-size: 0.95rem; }
@@ -96,7 +96,7 @@ section { padding: 80px 0; }
 /* Hover Item pada Siapa Kami (Modern Bento Grid UI) */
 .about-highlights { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; list-style: none; padding: 0; text-align: left; }
 .about-highlights > div { display: flex; width: 100%; }
-.highlight-item { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 18px; background: rgba(10, 25, 47, 0.6); padding: 18px 24px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.05); transition: var(--transition-fast); cursor: default; width: 100%; backdrop-filter: blur(10px); }
+.highlight-item { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 18px; background: rgba(10, 25, 47, 0.6); padding: 18px 24px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.05); transition: var(--transition-fast); cursor: default; width: 100%; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .highlight-item:hover { background: rgba(17, 34, 64, 0.8); border-color: var(--gold-main); transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
 
 /* Icon Box Modern */
@@ -124,7 +124,7 @@ body.light-mode .highlight-item:hover .highlight-icon { background: var(--gold-m
 .feature-card { 
     background: var(--glass-bg); padding: 40px 30px; border-radius: 20px; text-align: center; 
     border: 1px solid rgba(255,255,255,0.05); transition: var(--transition-fast); 
-    backdrop-filter: blur(10px); height: 100%;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); height: 100%;
 }
 .feature-card:hover { 
     transform: translateY(-15px) rotate(1.5deg); 
@@ -195,7 +195,7 @@ body.light-mode .highlight-item:hover .highlight-icon { background: var(--gold-m
     border: 1px solid rgba(255, 255, 255, 0.05);
     background: rgba(11, 17, 33, 0.4);
     -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     transition: border-color 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
 }
 
@@ -273,7 +273,7 @@ body.light-mode .impact-back p { color: #475569; }
     background: var(--glass-bg); border: 1px solid rgba(255, 255, 255, 0.05); 
     border-radius: 20px; padding: 35px 25px; text-align: left; 
     display: flex; flex-direction: column; justify-content: flex-start; height: 100%;
-    transition: var(--transition-slow); backdrop-filter: blur(10px);
+    transition: var(--transition-slow); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     position: relative;
 }
 .service-card:hover { 
@@ -294,7 +294,7 @@ body.light-mode .impact-back p { color: #475569; }
 @media (max-width: 600px) { .services-grid { grid-template-columns: 1fr; } }
 
 /* PROJECT SECTION */
-.premium-card { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 30px; padding: 50px 60px; position: relative; box-shadow: 0 30px 60px rgba(0,0,0,0.5); backdrop-filter: blur(20px); overflow: hidden; transition: var(--transition-slow); }
+.premium-card { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 30px; padding: 50px 60px; position: relative; box-shadow: 0 30px 60px rgba(0,0,0,0.5); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); overflow: hidden; transition: var(--transition-slow); }
 .premium-card:hover { border-color: rgba(200, 157, 40, 0.4); }
 .mb-5 { margin-bottom: 50px; }
 .mb-4 { margin-bottom: 25px; }
@@ -375,7 +375,7 @@ body.light-mode .impact-back p { color: #475569; }
 .track-reverse.slow-marquee { animation: scrollRight 110s linear infinite; }
 .marquee-track:hover { animation-play-state: paused; }
 
-.inst-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 12px 25px; border-radius: 50px; color: var(--text-main); font-size: 0.95rem; font-weight: 500; white-space: nowrap; transition: var(--transition-fast); backdrop-filter: blur(5px); cursor: pointer; }
+.inst-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 12px 25px; border-radius: 50px; color: var(--text-main); font-size: 0.95rem; font-weight: 500; white-space: nowrap; transition: var(--transition-fast); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); cursor: pointer; }
 .inst-item:hover { border-color: var(--gold-main); color: var(--gold-light); transform: translateY(-3px) scale(1.05); box-shadow: 0 5px 15px rgba(200,157,40,0.2); z-index: 10; }
 
 @keyframes scrollLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
@@ -386,7 +386,7 @@ body.light-mode .impact-back p { color: #475569; }
 
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1.5fr; gap: 50px; margin-bottom: 40px; }
 
-.footer-logo { height: 50px; object-fit: contain; }
+.footer-logo { height: 50px; width: auto; object-fit: contain; }
 .footer-desc { color: var(--text-muted); font-size: 0.95rem; max-width: 400px; line-height: 1.8; }
 
 .footer-links h4, .footer-contact h4 { font-size: 1.3rem; margin-bottom: 25px; letter-spacing: 1px; }
@@ -432,7 +432,7 @@ body.light-mode .impact-back p { color: #475569; }
     .mb-5 { margin-bottom: 30px; }
     
     .menu-toggle { display: block; cursor: pointer; }
-    .bar { display: block; width: 25px; height: 2px; background: #fff; margin: 5px auto; transition: 0.3s; }
+    .bar { display: block; width: 25px; height: 2px; background: var(--text-main); margin: 5px auto; transition: 0.3s; }
     .nav-menu { position: fixed; left: -100%; top: 85px; flex-direction: column; background: var(--navy-bg); width: 100%; text-align: center; padding: 30px 0; border-bottom: 1px solid var(--glass-border); transition: 0.4s ease; }
     .nav-menu.active { left: 0; }
     
@@ -578,7 +578,7 @@ body.light-mode .info-box:hover .tag {
 ======================================================== */
 .premium-card, .achievement-card, .service-card, .feature-card, .info-box, .stat-box, .premium-card-light {
     -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     backface-visibility: hidden;
     transform: translateZ(0);
     will-change: transform, background-color, box-shadow;
@@ -590,7 +590,7 @@ body.light-mode .info-box:hover .tag {
 /* FIX FATAL: Hapus z-index: 5 agar Modal Overlay bisa menembus dan menutupi Navbar 100%! */
 .ongoing-section { background: linear-gradient(to bottom, var(--navy-bg), #020710); position: relative; z-index: auto; }
 .poster-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 35px; margin-top: 20px; }
-.poster-card { background: rgba(17, 34, 64, 0.4); border-radius: 24px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); transition: var(--transition-slow); backdrop-filter: blur(10px); display: flex; flex-direction: column; }
+.poster-card { background: rgba(17, 34, 64, 0.4); border-radius: 24px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); transition: var(--transition-slow); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: flex; flex-direction: column; }
 .poster-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.5); border-color: rgba(200, 157, 40, 0.4); }
 
 .poster-img-wrapper { position: relative; width: 100%; aspect-ratio: 4/5; overflow: hidden; background: #0B1121; }
@@ -602,7 +602,7 @@ body.light-mode .info-box:hover .tag {
 
 /* Overlay Logo Mini (Penyelenggara & Acara) */
 .poster-logos-overlay { position: absolute; top: 15px; right: 15px; display: flex; gap: 8px; z-index: 2; }
-.poster-mini-logo { height: 38px; width: 38px; object-fit: contain; background: rgba(255, 255, 255, 0.95); padding: 5px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); backdrop-filter: blur(4px); }
+.poster-mini-logo { height: 38px; width: 38px; object-fit: contain; background: rgba(255, 255, 255, 0.95); padding: 5px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 
 .poster-content { padding: 30px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
 .poster-title { font-size: 1.35rem; color: #fff; margin-bottom: 15px; font-family: 'Playfair Display', serif; line-height: 1.4; }
@@ -614,7 +614,7 @@ body.light-mode .info-box:hover .tag {
 
 /* --- Overlay Modal Detail (ANTI-CUTOFF FIX) --- */
 /* Overlay menutup 100% layar & align-items: flex-start memastikan modal SELALU MULAI DARI ATAS, tidak terdorong keluar layar */
-.detail-modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(3, 11, 23, 0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 999999; display: flex; align-items: flex-start; justify-content: center; opacity: 0; visibility: hidden; transition: 0.4s ease; padding: 5vh 20px; overflow-y: auto; }
+.detail-modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; background: rgba(3, 11, 23, 0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 999999; display: flex; align-items: flex-start; justify-content: center; opacity: 0; visibility: hidden; transition: 0.4s ease; padding: 5vh 20px; overflow-y: auto; }
 
 /* Menghapus warna putih paksaan dan menyerahkan warnanya ke CSS default */
 .modal-section p.highlight-quote { font-weight: 500; color: var(--text-main); font-size: 1.05rem; margin-bottom: 10px; border-left: 3px solid var(--gold-main); padding-left: 15px; }
@@ -660,17 +660,6 @@ body.light-mode .info-box:hover .tag {
 .modal-section li { margin-bottom: 8px; }
 .modal-section li strong { color: #fff; }
 
-/* --- Light Mode Overrides --- */
-body.light-mode .detail-modal-container { background: #F4F7F9; border-color: rgba(0,0,0,0.1); }
-body.light-mode .modal-header { background: #FFFFFF; border-bottom-color: rgba(0,0,0,0.08); }
-body.light-mode .modal-header h3 { color: #0B1121; }
-body.light-mode .close-modal { background: rgba(0,0,0,0.05); border-color: rgba(0,0,0,0.1); color: #0B1121; }
-body.light-mode .close-modal:hover { background: #ef4444; border-color: #ef4444; color: #fff; }
-body.light-mode .modal-footer { background: #FFFFFF; border-top-color: rgba(0,0,0,0.08); }
-body.light-mode .modal-left img { border-color: rgba(0,0,0,0.1); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
-body.light-mode .modal-section { background: #FFFFFF; border-color: rgba(0,0,0,0.08); box-shadow: 0 5px 15px rgba(0,0,0,0.02); }
-body.light-mode .modal-section:hover { border-color: var(--gold-main); background: #FFFFFF; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
-body.light-mode .modal-section li strong { color: #0B1121; }
 
 @media (max-width: 992px) { 
     .modal-split { flex-direction: column; gap: 30px; } 
@@ -711,3 +700,8 @@ body.light-mode .modal-section li strong { color: #0B1121; }
     .modal-body { padding: 30px 25px; }
 }
 @media (max-width: 768px) { .poster-img-wrapper { aspect-ratio: 1/1; } }
+
+/* Tautan footer ringkas (halaman kompetisi) */
+.footer-mini-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; padding-bottom: 22px; }
+.footer-mini-links a { color: var(--text-muted); font-size: 0.95rem; font-weight: 500; text-decoration: none; transition: var(--transition-fast); }
+.footer-mini-links a:hover { color: var(--gold-main); }

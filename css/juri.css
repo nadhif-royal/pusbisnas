@@ -9,7 +9,7 @@ html.light {
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { background: var(--bg); color: var(--text); font-family: Poppins, system-ui, sans-serif; line-height: 1.6; min-height: 100vh; overflow-x: hidden; }
+body { background: var(--bg); color: var(--text); font-family: Poppins, system-ui, sans-serif; line-height: 1.6; min-height: 100vh; min-height: 100dvh; overflow-x: hidden; }
 h1, h2 { font-family: 'Playfair Display', Georgia, serif; line-height: 1.25; color: var(--head); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
