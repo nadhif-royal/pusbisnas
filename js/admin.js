@@ -6,6 +6,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/fireba
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
 // Tambahan: doc, getDoc, dan updateDoc untuk fitur Edit
 import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+import { sortOngoing, urutanOf } from "./ongoing-order.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyARWa3rTSLxoaLBqYT09URuHuUyhH0SkJE",
@@ -33,6 +34,7 @@ const adminForm = document.getElementById("admin-form");
 // Variabel Global untuk melacak Mode Edit
 let editModeId = null; 
 let originalCollectionType = null; // TAMBAHAN: Mengingat laci asal data
+let ongoingCache = []; // Salinan data Ongoing untuk panel preview urutan
 
 onAuthStateChanged(auth, (user) => {
     if (user) {
@@ -45,10 +47,12 @@ onAuthStateChanged(auth, (user) => {
 
 async function loadDashboardTable() {
     tableBody.innerHTML = ""; 
+    ongoingCache = [];
     try {
         const ongoingSnap = await getDocs(collection(db, "ongoing_competitions"));
         ongoingSnap.forEach((doc) => {
             const data = doc.data();
+            ongoingCache.push({ id: doc.id, title: data.title, status: data.status, urutan: data.urutan });
             renderTableRow(doc.id, "Ongoing", data.title, (data.status || "") + (data.urutan ? " | Urutan " + data.urutan : ""), "bg-blue-900 text-blue-300 border-blue-700");
         });
 
@@ -60,6 +64,7 @@ async function loadDashboardTable() {
     } catch (error) {
         console.error("Gagal memuat tabel:", error);
     }
+    renderOrderPreview();
 }
 
 // -------------------------------------------------------------
@@ -614,3 +619,156 @@ if (formTentang) {
 if(btnEditTentang) btnEditTentang.addEventListener("click", openModalPengaturan);
 if(btnCloseTentang) btnCloseTentang.addEventListener("click", closeModalPengaturan);
 if(btnCancelTentang) btnCancelTentang.addEventListener("click", closeModalPengaturan);
+
+// =============================================================
+// PREVIEW URUTAN "ONGOING COMPETITIONS" (kiri ke kanan, sama persis dengan beranda)
+// Memakai sortOngoing() yang sama dengan js/cms.js. Saat form terbuka, kartu yang sedang
+// ditambah/diedit ikut dihitung memakai nilai yang sedang diketik (ditandai "belum disimpan").
+// =============================================================
+function formIsOpen() {
+    return formModal && !formModal.classList.contains("hidden") && !formModal.classList.contains("opacity-0");
+}
+
+function buildPreviewItems() {
+    let items = ongoingCache.map((x) => ({ ...x }));
+    if (!formIsOpen() || !inputKoleksi) return items;
+
+    const toOngoing = inputKoleksi.value === "ongoing_competitions";
+    const titleEl = document.getElementById("input-title");
+    const statusEl = document.getElementById("input-status-ongoing");
+    const urutanEl = document.getElementById("input-urutan");
+    const typedTitle = titleEl ? titleEl.value.trim() : "";
+    const parsed = urutanEl ? parseInt(urutanEl.value, 10) : NaN;
+    const pending = {
+        title: typedTitle,
+        status: statusEl ? statusEl.value : "",
+        urutan: Number.isFinite(parsed) && parsed > 0 ? parsed : null,
+        _editing: true
+    };
+
+    const idx = (editModeId && originalCollectionType === "ongoing_competitions")
+        ? items.findIndex((x) => x.id === editModeId) : -1;
+
+    if (idx >= 0) {
+        if (toOngoing) {
+            const saved = items[idx];
+            const merged = { ...saved, ...pending, title: typedTitle || saved.title };
+            // Hanya ditandai "belum disimpan" bila memang ada yang berubah dari data tersimpan
+            merged._draft = merged.title !== saved.title || merged.status !== saved.status || urutanOf(merged) !== urutanOf(saved);
+            items[idx] = merged;
+        }
+        else items.splice(idx, 1); // sedang dipindah ke Arsip
+    } else if (toOngoing) {
+        items.push({ id: "__draft__", ...pending, title: typedTitle || "(Event baru)", _new: true, _draft: true });
+    }
+    return items;
+}
+
+function renderOrderPreview() {
+    const list = document.getElementById("order-preview-list");
+    const warn = document.getElementById("order-preview-warn");
+    if (!list || !warn) return;
+
+    const sorted = sortOngoing(buildPreviewItems());
+    list.replaceChildren();
+    warn.replaceChildren();
+
+    if (sorted.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "text-sm text-gray-500";
+        empty.textContent = "Belum ada event Ongoing.";
+        list.appendChild(empty);
+        renderMiniPreview(sorted);
+        return;
+    }
+
+    sorted.forEach((item, i) => {
+        const li = document.createElement("li");
+        const u = urutanOf(item);
+        li.className = "flex items-center gap-3 rounded-lg border px-3 py-2 bg-gray-800 " +
+            (item._editing ? "border-yellow-400 ring-2 ring-yellow-400/60" : "border-gray-600");
+
+        const pos = document.createElement("span");
+        pos.className = "shrink-0 w-7 h-7 rounded-full bg-yellow-500 text-black text-xs font-bold flex items-center justify-center";
+        pos.textContent = String(i + 1);
+        pos.title = "Posisi dari kiri";
+
+        const box = document.createElement("div");
+        box.className = "min-w-0";
+        const t = document.createElement("div");
+        t.className = "text-sm font-bold text-white truncate max-w-[220px]";
+        t.textContent = item.title || "Tanpa Judul";
+        const meta = document.createElement("div");
+        meta.className = "text-xs text-gray-400";
+        meta.textContent = (item.status || "Tanpa status") + " | " + (u !== null ? "Urutan " + u : "Otomatis");
+        box.append(t, meta);
+
+        li.append(pos, box);
+        if (item._draft) {
+            const tag = document.createElement("span");
+            tag.className = "shrink-0 text-[10px] uppercase tracking-wider font-bold text-yellow-300";
+            tag.textContent = item._new ? "Baru, belum disimpan" : "Belum disimpan";
+            li.appendChild(tag);
+        }
+        list.appendChild(li);
+    });
+
+    renderMiniPreview(sorted);
+
+    // Catatan dan peringatan
+    const notes = [];
+    const byNumber = new Map();
+    sorted.forEach((x) => {
+        const u = urutanOf(x);
+        if (u === null) return;
+        if (!byNumber.has(u)) byNumber.set(u, []);
+        byNumber.get(u).push(x.title || "Tanpa Judul");
+    });
+    byNumber.forEach((titles, u) => {
+        if (titles.length > 1) {
+            notes.push({ warn: true, text: "Urutan " + u + " dipakai " + titles.length + " event (" + titles.join(", ") + "). Sesama angka disusun menurut status, jadi beri angka berbeda agar pasti." });
+        }
+    });
+    const manual = sorted.filter((x) => urutanOf(x) !== null).length;
+    const auto = sorted.length - manual;
+    if (manual === 0) notes.push({ warn: false, text: "Belum ada event yang diberi urutan, susunan mengikuti status secara otomatis." });
+    else if (auto > 0) notes.push({ warn: false, text: auto + " event tanpa urutan selalu tampil setelah event yang berurutan." });
+
+    notes.forEach((n) => {
+        const p = document.createElement("p");
+        p.className = n.warn ? "text-yellow-400" : "text-gray-500";
+        p.textContent = (n.warn ? "Perhatian: " : "Catatan: ") + n.text;
+        warn.appendChild(p);
+    });
+}
+
+// Versi ringkas di dalam form (modal menutupi panel utama saat form terbuka)
+function renderMiniPreview(sorted) {
+    const box = document.getElementById("order-preview-mini");
+    if (!box) return;
+    box.replaceChildren();
+    const pos = sorted.findIndex((x) => x._editing);
+    const head = document.createElement("p");
+    head.className = "text-gray-300 mb-2";
+    head.textContent = pos >= 0
+        ? "Posisi kartu ini di beranda: " + (pos + 1) + " dari " + sorted.length + " (dihitung dari kiri)."
+        : "Susunan Ongoing di beranda dari kiri ke kanan:";
+    const ol = document.createElement("ol");
+    ol.className = "flex flex-wrap gap-2";
+    sorted.forEach((x, i) => {
+        const li = document.createElement("li");
+        li.className = "rounded px-2 py-1 border " + (x._editing ? "border-yellow-400 bg-yellow-500 text-black font-bold" : "border-gray-600 text-gray-300");
+        li.textContent = (i + 1) + ". " + (x.title || "Tanpa Judul");
+        ol.appendChild(li);
+    });
+    box.append(head, ol);
+}
+
+// Perbarui preview saat form diketik, status/koleksi diganti, atau modal dibuka/ditutup
+if (adminForm) {
+    adminForm.addEventListener("input", renderOrderPreview);
+    adminForm.addEventListener("change", renderOrderPreview);
+}
+if (formModal && typeof MutationObserver !== "undefined") {
+    new MutationObserver(renderOrderPreview).observe(formModal, { attributes: true, attributeFilter: ["class"] });
+}

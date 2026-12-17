@@ -4,6 +4,7 @@
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
 import { getFirestore, doc, getDoc, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+import { sortOngoing } from "./ongoing-order.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyARWa3rTSLxoaLBqYT09URuHuUyhH0SkJE",
@@ -89,32 +90,9 @@ async function loadOngoingCompetitions() {
             let ongoingData = [];
             querySnapshot.forEach(doc => ongoingData.push({ id: doc.id, ...doc.data() }));
 
-            // SORTING LOGIC: Buka -> Segera Hadir -> Ditutup -> Berakhir
-            const statusWeight = {
-                "Pendaftaran Buka": 1,
-                "Segera Hadir": 2,
-                "Pendaftaran Ditutup": 3,
-                "Event Telah Berakhir": 4
-            };
-
-            // Field "urutan" (opsional, diisi di admin): 1 = paling kiri. Yang berurutan tampil lebih dulu,
-            // sisanya (urutan kosong) mengikuti aturan status di atas seperti sebelumnya.
-            const urutanOf = (d) => {
-                if (d.urutan === undefined || d.urutan === null || d.urutan === "") return null;
-                const n = Number(d.urutan);
-                return Number.isFinite(n) ? n : null;
-            };
-
-            ongoingData.sort((a, b) => {
-                const uA = urutanOf(a);
-                const uB = urutanOf(b);
-                if (uA !== null && uB === null) return -1;
-                if (uA === null && uB !== null) return 1;
-                if (uA !== null && uB !== null && uA !== uB) return uA - uB;
-                const wA = statusWeight[a.status] || 99;
-                const wB = statusWeight[b.status] || 99;
-                return wA - wB; // Mengurutkan dari angka kecil (Prioritas) ke besar
-            });
+            // SORTING LOGIC: urutan manual dari admin dulu, sisanya Buka -> Segera Hadir -> Ditutup -> Berakhir.
+            // Aturan ada di js/ongoing-order.js (dipakai juga oleh preview di dashboard admin).
+            ongoingData = sortOngoing(ongoingData);
 
             ongoingData.forEach((data) => {
                 // 1. RAKIT HTML KARTU LOMBA

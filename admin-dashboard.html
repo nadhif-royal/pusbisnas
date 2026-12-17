@@ -51,6 +51,16 @@
         </div>
 
         <!-- ========================================== -->
+        <!-- PREVIEW URUTAN ONGOING (KIRI KE KANAN)     -->
+        <!-- ========================================== -->
+        <div id="order-preview" role="region" class="bg-[#1e293b] rounded-xl border border-gray-700 shadow-xl p-5 mb-6" aria-labelledby="order-preview-title">
+            <h2 id="order-preview-title" class="text-base font-bold text-white flex items-center gap-2"><i class="fas fa-list-ol text-yellow-500"></i> Preview Urutan Ongoing Competitions</h2>
+            <p class="text-xs text-gray-400 mt-1">Susunan kartu di beranda dari kiri ke kanan. Angka kuning = posisi. Saat form event dibuka, perubahan yang sedang Anda ketik langsung terlihat di sini (kotak kuning, belum disimpan).</p>
+            <ol id="order-preview-list" class="flex flex-wrap gap-3 mt-4"></ol>
+            <div id="order-preview-warn" class="mt-3 text-xs space-y-1" aria-live="polite"></div>
+        </div>
+
+        <!-- ========================================== -->
         <!-- FITUR LIVE SEARCH & FILTER                 -->
         <!-- ========================================== -->
         <div class="flex flex-col sm:flex-row gap-4 mb-6" data-aos="fade-in">
@@ -148,6 +158,7 @@
                             <label class="block text-sm font-medium text-gray-300 mb-1" for="input-urutan">Urutan Tampil (1 = paling kiri)</label>
                             <input type="number" id="input-urutan" min="1" step="1" inputmode="numeric" class="w-full px-4 py-2 bg-gray-800 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Contoh: 1">
                             <p class="text-xs text-gray-500 mt-1">Kartu disusun dari kiri ke kanan sesuai angka ini. Kosongkan untuk mengikuti urutan otomatis menurut status.</p>
+                            <div id="order-preview-mini" class="mt-3 rounded-lg border border-gray-700 bg-gray-900 p-3 text-xs" aria-live="polite"></div>
                         </div>
                         
                         <div class="ongoing-only" style="display: block;">
@@ -425,6 +436,6 @@
     </div>
 
     <!-- Script khusus Admin Dashboard -->
-    <script type="module" src="js/admin.js"></script>
+    <script type="module" src="js/admin.js?v=20261217"></script>
 </body>
 </html>
