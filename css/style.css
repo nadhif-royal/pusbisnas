@@ -705,3 +705,13 @@ body.light-mode .modal-section li strong { color: #0B1121; }
 .footer-mini-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; padding-bottom: 22px; }
 .footer-mini-links a { color: var(--text-muted); font-size: 0.95rem; font-weight: 500; text-decoration: none; transition: var(--transition-fast); }
 .footer-mini-links a:hover { color: var(--gold-main); }
+
+/* Kontras teks emas di mode terang (laporan uji live 17 Des 2026): --navy-bg berubah terang di light-mode, jadi teks tombol emas ikut terang dan emas muda di atas putih tidak terbaca */
+body.light-mode { --gold-ink: #8a6a12; }
+body.light-mode .btn-gold-solid,
+body.light-mode .btn-gold-outline:hover { color: #0B1121; }
+body.light-mode .btn-gold-outline,
+body.light-mode .subtitle-gold,
+body.light-mode .impact-plus,
+body.light-mode .inst-eyebrow { color: var(--gold-ink); }
+body.light-mode .text-gold { color: var(--gold-ink) !important; }
