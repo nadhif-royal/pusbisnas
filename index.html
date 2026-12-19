@@ -27,80 +27,47 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/nav.css">
 </head>
 <body class="luxury-dark">
 
-    <nav class="navbar premium-glass" data-aos="fade-down" data-aos-duration="800">
-        <div class="container">
-            <a href="#" class="logo">
-                <div class="logo-box-light">
-                    <img src="assets/logo-pusbisnas-192.webp" alt="Logo Pusbisnas" width="192" height="192">
-                </div>
-            </a>
-            <div class="menu-toggle" id="mobile-menu">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-            
-            <!-- Injeksi CSS Khusus untuk Optimasi Navigasi (Mencegah Menu Bertumpuk & Bug Mobile) -->
-            <style>
-                /* 1. LAYAR HP & TABLET (Paksa jadi Hamburger Dropdown) */
-                @media (max-width: 1199px) {
-                    .menu-toggle { display: block !important; cursor: pointer; }
-                    .menu-toggle .bar { display: block; width: 25px; height: 2px; margin: 5px auto; background: var(--text-main); }
-                    .nav-menu { 
-                        display: flex !important;
-                        position: absolute;
-                        top: 100%;
-                        left: -100%; /* Sembunyikan ke luar layar kiri */
-                        width: 100%;
-                        background-color: #0f172a;
-                        flex-direction: column;
-                        align-items: center;
-                        padding: 25px 0;
-                        gap: 20px !important;
-                        transition: left 0.3s ease;
-                        border-bottom: 1px solid #1e293b;
-                        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
-                    }
-                    /* Class .active dipicu oleh main.js saat hamburger diklik */
-                    .nav-menu.active { left: 0 !important; }
-                }
-
-                /* 2. LAYAR LAPTOP STANDAR (13-14 inch) */
-                @media (min-width: 1200px) {
-                    .menu-toggle { display: none !important; }
-                    .nav-menu { display: flex !important; flex-direction: row; gap: 6px !important; position: static; width: auto; background: transparent; padding: 0; box-shadow: none; border: none; }
-                    .nav-link { font-size: 0.85rem !important; padding: 5px 7px !important; white-space: nowrap; }
-                    .btn-gold-outline { padding: 6px 15px !important; font-size: 0.85rem !important; }
-                }
-
-                /* 3. LAYAR PC/MONITOR BESAR */
-                @media (min-width: 1400px) {
-                    .nav-menu { gap: 14px !important; }
-                    .nav-link { font-size: 0.9rem !important; }
-                }
-            </style>
-
-            <ul class="nav-menu">
-                <li><a href="#home" class="nav-link">Beranda</a></li>
-                <li><a href="#about" class="nav-link">Tentang Kami</a></li>
-                <li><a href="#why-us" class="nav-link">Impact</a></li>
-                <li><a href="#services" class="nav-link">Layanan</a></li>
-                <li><a href="#media-partner" class="nav-link">Media Partner</a></li>
-                <li><a href="#ongoing-competitions" class="nav-link">Kompetisi</a></li>
-                <li><a href="#projects" class="nav-link">Riwayat Kolaborasi</a></li>
-                <li><a href="/juri/" class="nav-link">Dewan Juri</a></li>
-                <li><a href="#contact" class="nav-link btn-gold-outline">Hubungi Kami</a></li>
-                <li style="display: flex; align-items: center; margin-left: 5px;">
-                    <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
-                        <i class="fas fa-sun"></i>
-                    </button>
-                </li>
-            </ul>
-        </div>
+<!-- NAV:START -->
+<a class="skip-link" href="#home">Lewati ke konten</a>
+<header class="site-nav" id="site-nav">
+  <div class="snav-inner">
+    <a class="snav-brand" href="/" aria-label="Pusbisnas, ke beranda"><img src="/assets/logo-pusbisnas-96.webp" width="96" height="96" alt="Pusbisnas"></a>
+    <button class="snav-toggle" id="snav-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="snav-menu"><span></span><span></span><span></span></button>
+    <nav class="snav-menu" id="snav-menu" aria-label="Navigasi utama">
+      <ul class="snav-list">
+        <li><a class="snav-link" href="/">Beranda</a></li>
+        <li class="snav-dd">
+          <button class="snav-link snav-dd-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dd-tentang">Tentang<svg class="snav-caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="snav-sub" id="dd-tentang">
+            <li><a href="/#about">Tentang Kami<small>Siapa kami dan apa yang kami kerjakan</small></a></li>
+            <li><a href="/#why-us">Dampak &amp; Pengakuan<small>Angka dampak dan pengakuan institusi</small></a></li>
+            <li><a href="/#sdgs">SDGs<small>Target SDGs yang kami dukung</small></a></li>
+            <li><a href="/layanan/">Layanan<small>Spesialisasi dan layanan Pusbisnas</small></a></li>
+            <li><a href="/media-partner/">Media Partner<small>Kolaborasi publikasi event</small></a></li>
+            <li><a href="/faq/">FAQ<small>Pertanyaan yang sering diajukan</small></a></li>
+          </ul>
+        </li>
+        <li class="snav-dd">
+          <button class="snav-link snav-dd-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dd-kompetisi">Kompetisi<svg class="snav-caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="snav-sub" id="dd-kompetisi">
+            <li><a href="/#ongoing-competitions">Kompetisi Aktif<small>Pendaftaran dan program terbaru</small></a></li>
+            <li><a href="/competitions.html">Semua Program<small>Daftar lengkap kompetisi</small></a></li>
+            <li><a href="/riwayat/">Riwayat Kolaborasi<small>Arsip event yang sudah berjalan</small></a></li>
+          </ul>
+        </li>
+        <li><a class="snav-link" href="/juri/">Dewan Juri</a></li>
+        <li><a class="snav-link" href="/verify/">Verifikasi</a></li>
+        <li class="snav-tools"><a class="snav-cta" href="/#contact">Hubungi Kami</a><button class="snav-theme" id="snav-theme" type="button" aria-label="Ganti tema terang atau gelap"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button></li>
+      </ul>
     </nav>
+  </div>
+</header>
+<script src="/js/nav.js"></script>
+<!-- NAV:END -->
 
     <section id="home" class="hero">
         <div class="hero-glow background-glow-1"></div>

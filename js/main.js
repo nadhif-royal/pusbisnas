@@ -426,6 +426,7 @@ document.addEventListener('DOMContentLoaded', () => {
     /* --- 5. Navbar Scroll Effect --- */
     window.addEventListener('scroll', () => {
         const nav = document.querySelector('.premium-glass');
+        if (!nav) return;
         // Gunakan CSS class untuk mengubah warna, agar sinkron dengan Light/Dark Mode
         if (window.scrollY > 50) {
             nav.classList.add('scrolled');

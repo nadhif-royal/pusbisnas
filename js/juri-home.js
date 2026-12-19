@@ -23,7 +23,9 @@
             img.alt = 'Foto ' + (j.nama || 'juri');
             img.width = 600; img.height = 750;
             img.loading = 'lazy'; img.decoding = 'async';
-            a.appendChild(img);
+            var ph = el('div', 'jh-photo');
+            ph.appendChild(img);
+            a.appendChild(ph);
         }
         var body = el('div', 'jh-body');
         var ev = (j.event && j.event[0]) || '';

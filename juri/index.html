@@ -17,16 +17,47 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <link rel="stylesheet" href="/css/juri.css">
+<link rel="stylesheet" href="/css/nav.css">
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="/" aria-label="Pusbisnas, ke beranda"><img src="/assets/logo-pusbisnas-96.webp" width="48" height="48" alt="Pusbisnas"></a>
-  <nav class="topnav" aria-label="Navigasi">
-    <a class="toplink" href="/verify/">Verifikasi</a>
-    <a class="toplink" href="/">Beranda</a>
-  </nav>
+<!-- NAV:START -->
+<a class="skip-link" href="#main">Lewati ke konten</a>
+<header class="site-nav" id="site-nav">
+  <div class="snav-inner">
+    <a class="snav-brand" href="/" aria-label="Pusbisnas, ke beranda"><img src="/assets/logo-pusbisnas-96.webp" width="96" height="96" alt="Pusbisnas"></a>
+    <button class="snav-toggle" id="snav-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="snav-menu"><span></span><span></span><span></span></button>
+    <nav class="snav-menu" id="snav-menu" aria-label="Navigasi utama">
+      <ul class="snav-list">
+        <li><a class="snav-link" href="/">Beranda</a></li>
+        <li class="snav-dd">
+          <button class="snav-link snav-dd-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dd-tentang">Tentang<svg class="snav-caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="snav-sub" id="dd-tentang">
+            <li><a href="/#about">Tentang Kami<small>Siapa kami dan apa yang kami kerjakan</small></a></li>
+            <li><a href="/#why-us">Dampak &amp; Pengakuan<small>Angka dampak dan pengakuan institusi</small></a></li>
+            <li><a href="/#sdgs">SDGs<small>Target SDGs yang kami dukung</small></a></li>
+            <li><a href="/layanan/">Layanan<small>Spesialisasi dan layanan Pusbisnas</small></a></li>
+            <li><a href="/media-partner/">Media Partner<small>Kolaborasi publikasi event</small></a></li>
+            <li><a href="/faq/">FAQ<small>Pertanyaan yang sering diajukan</small></a></li>
+          </ul>
+        </li>
+        <li class="snav-dd">
+          <button class="snav-link snav-dd-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dd-kompetisi">Kompetisi<svg class="snav-caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="snav-sub" id="dd-kompetisi">
+            <li><a href="/#ongoing-competitions">Kompetisi Aktif<small>Pendaftaran dan program terbaru</small></a></li>
+            <li><a href="/competitions.html">Semua Program<small>Daftar lengkap kompetisi</small></a></li>
+            <li><a href="/riwayat/">Riwayat Kolaborasi<small>Arsip event yang sudah berjalan</small></a></li>
+          </ul>
+        </li>
+        <li><a class="snav-link" href="/juri/">Dewan Juri</a></li>
+        <li><a class="snav-link" href="/verify/">Verifikasi</a></li>
+        <li class="snav-tools"><a class="snav-cta" href="/#contact">Hubungi Kami</a><button class="snav-theme" id="snav-theme" type="button" aria-label="Ganti tema terang atau gelap"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button></li>
+      </ul>
+    </nav>
+  </div>
 </header>
-<main class="wrap">
+<script src="/js/nav.js"></script>
+<!-- NAV:END -->
+<main class="wrap snav-offset" id="main">
   <section class="hero">
     <span class="kicker">Dewan Juri</span>
     <h1>Para Juri yang Mengawal Kompetisi Kami</h1>

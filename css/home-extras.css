@@ -101,8 +101,11 @@ body.light-mode .vc-section { background: none; }
 .jh-head h2 { margin: 10px 0 12px; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.6rem, 3.4vw, 2.3rem); color: var(--text-main); }
 .jh-head p { margin: 0; color: var(--text-muted); line-height: 1.7; }
 .jh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 380px)); gap: 22px; justify-content: center; }
-.jh-card { display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; background: var(--glass-bg); border: 1px solid var(--glass-border); }
-.jh-card img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: top; }
+.jh-card { display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; background: var(--glass-bg); border: 1px solid var(--glass-border); transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
+.jh-card:hover, .jh-card:focus-within { transform: translateY(-4px); border-color: var(--gold-main); box-shadow: 0 14px 34px rgba(200, 157, 40, .14); }
+.jh-photo { overflow: hidden; background: #fff; }
+.jh-card img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: top; transition: transform .6s ease; }
+.jh-card:hover img, .jh-card:focus-within img { transform: scale(1.03); }
 .jh-body { padding: 20px 22px 24px; }
 .jh-pill { display: inline-block; margin-bottom: 10px; padding: 4px 12px; border-radius: 50px; background: #146C43; color: #fff; font-size: .74rem; font-weight: 600; }
 .jh-body h3 { margin: 0 0 6px; font-family: 'Playfair Display', Georgia, serif; font-size: 1.15rem; line-height: 1.35; color: var(--text-main); }
@@ -112,6 +115,6 @@ body.light-mode .vc-section { background: none; }
 .jh-cta a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 26px; border-radius: 50px; border: 1px solid var(--gold-main); color: var(--gold-light); font-weight: 600; font-size: .9rem; text-decoration: none; transition: background .25s ease, color .25s ease; }
 .jh-cta a:hover, .jh-cta a:focus-visible { background: var(--gold-main); color: #0B1121; }
 @media (max-width: 768px) { .jh-section { padding: 56px 0 48px; } }
-@media (prefers-reduced-motion: reduce) { .jh-cta a { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .jh-cta a, .jh-card, .jh-card img { transition: none; } .jh-card:hover, .jh-card:focus-within { transform: none; } .jh-card:hover img, .jh-card:focus-within img { transform: none; } }
 body.light-mode .jh-role, body.light-mode .jh-cta a { color: var(--gold-ink); }
 body.light-mode .jh-cta a:hover, body.light-mode .jh-cta a:focus-visible { color: #0B1121; }
