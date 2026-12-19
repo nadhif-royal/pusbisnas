@@ -93,3 +93,25 @@ body.light-mode .vc-icon, body.light-mode .inst-callout-icon { color: #0B3D2E; }
 body.light-mode .vc-card p a, body.light-mode .inst-callout-link { color: var(--gold-ink); }
 body.light-mode .inst-callout-link:hover, body.light-mode .inst-callout-link:focus-visible { color: #0B1121; }
 body.light-mode .vc-section { background: none; }
+
+/* Strip Dewan Juri di beranda (js/juri-home.js) */
+.jh-section { padding: 70px 0 60px; }
+.jh-section[hidden] { display: none; }
+.jh-head { text-align: center; max-width: 720px; margin: 0 auto 34px; }
+.jh-head h2 { margin: 10px 0 12px; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.6rem, 3.4vw, 2.3rem); color: var(--text-main); }
+.jh-head p { margin: 0; color: var(--text-muted); line-height: 1.7; }
+.jh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 380px)); gap: 22px; justify-content: center; }
+.jh-card { display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; background: var(--glass-bg); border: 1px solid var(--glass-border); }
+.jh-card img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: top; }
+.jh-body { padding: 20px 22px 24px; }
+.jh-pill { display: inline-block; margin-bottom: 10px; padding: 4px 12px; border-radius: 50px; background: #146C43; color: #fff; font-size: .74rem; font-weight: 600; }
+.jh-body h3 { margin: 0 0 6px; font-family: 'Playfair Display', Georgia, serif; font-size: 1.15rem; line-height: 1.35; color: var(--text-main); }
+.jh-role { margin: 0 0 10px; color: var(--gold-light); font-weight: 600; font-size: .9rem; }
+.jh-hl { margin: 0; color: var(--text-muted); font-size: .88rem; line-height: 1.6; }
+.jh-cta { display: flex; justify-content: center; margin-top: 30px; }
+.jh-cta a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 26px; border-radius: 50px; border: 1px solid var(--gold-main); color: var(--gold-light); font-weight: 600; font-size: .9rem; text-decoration: none; transition: background .25s ease, color .25s ease; }
+.jh-cta a:hover, .jh-cta a:focus-visible { background: var(--gold-main); color: #0B1121; }
+@media (max-width: 768px) { .jh-section { padding: 56px 0 48px; } }
+@media (prefers-reduced-motion: reduce) { .jh-cta a { transition: none; } }
+body.light-mode .jh-role, body.light-mode .jh-cta a { color: var(--gold-ink); }
+body.light-mode .jh-cta a:hover, body.light-mode .jh-cta a:focus-visible { color: #0B1121; }
