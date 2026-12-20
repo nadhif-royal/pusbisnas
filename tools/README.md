@@ -29,3 +29,10 @@ Salin `tools/events/ief2026.json`, ganti `code`, `prefix`, nama, tanggal, dan da
 ## Gambar badge
 Taruh PNG asli di `assets/badges/<code>/`. Versi ringan untuk tampilan dibuat otomatis di `web/` (butuh `pip install pillow`).
 Ganti gambar: timpa PNG, jalankan `python tools/build_credentials.py <code> --badges-only`, lalu unggah.
+
+## Catatan batch peserta IEF 2026
+- Tier `participant` tidak masuk direktori publik dan halamannya `noindex`. Peserta memeriksa lewat ID di sertifikat.
+- Di halaman peserta hanya tampil nama, kategori, tanggal terbit, dan ID. Nama tim dan instansi disembunyikan lewat `hide_fields` di `tools/events/ief2026.json` (hapus baris itu bila ingin menampilkannya).
+- Tanggal terbit peserta 22 Desember 2026 (`issue_date` pada tier `participant`).
+- Susulan atau revisi nama: tambahkan baris baru di bawah CSV master dengan `credential_id` lanjutan (mulai `IEF26-PART-1708`), jangan hapus baris lama, lalu jalankan ulang generator.
+- Baris ganda (nama dan tim sama) diizinkan untuk tier peserta karena sertifikatnya sudah tercetak dengan ID masing-masing.

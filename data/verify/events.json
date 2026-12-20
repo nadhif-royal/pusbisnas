@@ -1,1 +1,17 @@
-[]
+[
+ {
+  "code": "ief2026",
+  "label": "IEF 2026: National BMC Competition",
+  "date": "2026-12-24",
+  "categories": [
+   "Pelajar",
+   "Mahasiswa & Umum"
+  ],
+  "tiers": {
+   "gold": "Gold",
+   "silver": "Silver",
+   "bronze": "Bronze",
+   "special": "Special Award"
+  }
+ }
+]

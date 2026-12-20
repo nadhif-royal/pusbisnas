@@ -83,19 +83,36 @@
         if (li) actions.appendChild(li);
         if (actions.children.length) body.appendChild(actions);
 
-        // Poster baru diunduh saat bagian ini dibuka
-        if (j.slide && j.slide.length) {
-            var details = el('details');
-            details.appendChild(el('summary', '', 'Lihat Judges Reveal'));
-            details.addEventListener('toggle', function () {
-                if (!details.open || details.querySelector('.slides')) return;
-                var slides = el('div', 'slides');
-                j.slide.forEach(function (src, i) {
-                    slides.appendChild(image(src, 'Judges Reveal ' + j.nama + ' ' + (i + 1), 1080, 1350));
+        // Baris Judges Reveal: tautan ke postingan (kiri) dan tombol buka poster (kanan).
+        // Poster baru diunduh saat bagian ini dibuka.
+        var postIg = j.reveal_instagram && link(j.reveal_instagram, 'Post Instagram', 'instagram');
+        var postLi = j.reveal_linkedin && link(j.reveal_linkedin, 'Post LinkedIn', 'linkedin');
+        var hasSlides = j.slide && j.slide.length;
+        if (hasSlides || postIg || postLi) {
+            var row = el('div', 'reveal-row');
+            if (postIg || postLi) {
+                var links = el('div', 'reveal-links');
+                if (postIg) links.appendChild(postIg);
+                if (postLi) links.appendChild(postLi);
+                row.appendChild(links);
+            }
+            var slides = null;
+            if (hasSlides) {
+                var details = el('details');
+                details.appendChild(el('summary', '', 'Lihat Judges Reveal'));
+                row.appendChild(details);
+                slides = el('div', 'slides');
+                slides.hidden = true;
+                details.addEventListener('toggle', function () {
+                    slides.hidden = !details.open;
+                    if (!details.open || slides.children.length) return;
+                    j.slide.forEach(function (src, i) {
+                        slides.appendChild(image(src, 'Judges Reveal ' + j.nama + ' ' + (i + 1), 1080, 1350));
+                    });
                 });
-                details.appendChild(slides);
-            });
-            body.appendChild(details);
+            }
+            body.appendChild(row);
+            if (slides) body.appendChild(slides);
         }
         art.appendChild(body);
         return art;

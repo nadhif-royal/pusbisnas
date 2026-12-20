@@ -106,7 +106,8 @@ def check_rules(cfg, rows):
                 row.get("judul_karya", "").casefold())
         award, cat = row["predikat"], row["kategori"]
         dup = (row["nama_lengkap"].casefold(), team, award, cat)
-        if dup in seen_rows:
+        if dup in seen_rows and cfg["awards"].get(award) != "participant":
+            # Sertifikat peserta yang sudah tercetak tetap punya ID masing-masing, jadi tidak dianggap kesalahan
             errors.append(f"baris ganda: {row['nama_lengkap']}, {award}")
         seen_rows.add(dup)
         slot = None
@@ -148,7 +149,8 @@ def render(cfg, row, tier, badge, shown):
     if len(cfg["categories"]) > 1 and row["predikat"] in cfg.get("per_category_awards", []):
         award = f"{award} Kategori {row['kategori']}"
     cert_name = f"{award}, {cfg['label']}"
-    year, month, day = (int(x) for x in cfg["issue_date"].split("-"))
+    issue = cfg["tiers"][tier].get("issue_date", cfg["issue_date"])
+    year, month, day = (int(x) for x in issue.split("-"))
     params = {"startTask": "CERTIFICATION_NAME", "name": cert_name}
     if cfg.get("linkedin_organization_id"):
         params["organizationId"] = cfg["linkedin_organization_id"]
@@ -170,7 +172,8 @@ def render(cfg, row, tier, badge, shown):
                ("Kategori", row["kategori"]), ("Sub tema", row["subtema"]),
                ("Tanggal terbit", f"{day} {MONTHS[month - 1]} {year}"),
                ("Credential ID", cid)]
-    items = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in details if v)
+    hidden = set(cfg["tiers"][tier].get("hide_fields", []))  # minimisasi data pribadi di halaman publik
+    items = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in details if v and k not in hidden)
     robots = "" if cfg["tiers"][tier]["public_directory"] else '<meta name="robots" content="noindex">'
 
     collab = (f", berkolaborasi dengan {e(cfg['collaborator'])}"

@@ -70,7 +70,10 @@
             card.appendChild(el('small', '', r.kategori));
             box.appendChild(card);
         });
-        if (!list.length) box.appendChild(el('p', 'empty', 'Tidak ada hasil.'));
+        if (!list.length) {
+            box.appendChild(el('p', 'empty', state.rows.length ? 'Tidak ada hasil.' :
+                'Direktori pemenang dan finalis akan tampil setelah penjurian selesai. Sertifikat peserta bisa diperiksa dengan memasukkan ID kredensial di atas.'));
+        }
         $('more').hidden = list.length <= state.shown;
     }
 

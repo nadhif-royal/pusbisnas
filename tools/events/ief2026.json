@@ -33,7 +33,12 @@
     "participant": {
       "code": "PART",
       "label": "Participant",
-      "public_directory": false
+      "public_directory": false,
+      "hide_fields": [
+        "Nama tim",
+        "Instansi"
+      ],
+      "issue_date": "2026-12-22"
     }
   },
   "awards": {
