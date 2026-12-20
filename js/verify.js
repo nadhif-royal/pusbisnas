@@ -2,11 +2,18 @@
 (function () {
     'use strict';
 
-    // Tombol salin tautan pada halaman kredensial
+    // Tombol salin tautan: teks berubah sebentar lalu kembali seperti semula
     document.querySelectorAll('[data-copy]').forEach(function (btn) {
+        var original = btn.innerHTML;
+        var timer = null;
         btn.addEventListener('click', function () {
             var url = btn.getAttribute('data-copy');
-            var done = function () { btn.textContent = 'Tautan disalin'; };
+            var done = function () {
+                btn.classList.add('is-done');
+                btn.textContent = 'Tautan disalin';
+                clearTimeout(timer);
+                timer = setTimeout(function () { btn.classList.remove('is-done'); btn.innerHTML = original; }, 2200);
+            };
             if (navigator.clipboard) {
                 navigator.clipboard.writeText(url).then(done, function () { window.prompt('Salin tautan:', url); });
             } else {
@@ -26,7 +33,7 @@
         var id = raw.trim().toUpperCase();
         var msg = $('lookup-msg');
         if (!/^[A-Z0-9]+-[A-Z]{4}-[A-Z0-9]{4,12}$/.test(id)) {
-            msg.textContent = 'Format ID tidak dikenali. Contoh format: IEF26-GOLD-XXXXXX.';
+            msg.textContent = 'Format ID tidak dikenali. Contoh format: IEF26-PART-0001.';
             return;
         }
         var url = '/verify/' + id + '/';

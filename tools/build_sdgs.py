@@ -57,7 +57,7 @@ out.append('    <section id="sdgs" class="sdg-section" aria-labelledby="sdg-titl
 out.append('        <div class="container">')
 out.append('            <div class="sdg-head">')
 out.append('                <span class="subtitle-gold">Selaras dengan SDGs</span>')
-out.append('                <h2 id="sdg-title" class="title-serif">Target SDGs yang Benar-Benar Kami Dukung</h2>')
+out.append('                <h2 id="sdg-title" class="title-serif">Target SDGs yang Kami Dukung</h2>')
 out.append('                <p>Kami memilih target yang dekat dengan kegiatan kami, lengkap dengan batas klaimnya. Pilih kode target untuk melihat relevansi dan buktinya.</p>')
 out.append('            </div>')
 out.append('            <h3 class="sdg-group-title">Kontribusi langsung dari kegiatan Pusbisnas</h3>')

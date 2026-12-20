@@ -165,7 +165,7 @@ def render(cfg, row, tier, badge, shown):
     image = (f'<img class="badge-img" src="{e(shown)}" width="680" height="680" decoding="async" '
              f'fetchpriority="high" alt="Badge {e(cfg["tiers"][tier]["label"])}">'
              if badge else f'<div class="badge-fallback">{e(cfg["tiers"][tier]["label"])}</div>')
-    download = (f'<a class="btn ghost" href="{e(badge)}" download="{e(cid)}{Path(badge).suffix}">Unduh badge</a>'
+    download = (f'<a class="btn ghost" href="{e(badge)}" download="{e(cid)}{Path(badge).suffix}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4L11 12.200V3zM5 18h14v2H5v-2z"/></svg>Unduh badge</a>'
                 if badge else "")
     details = [("Nama tim", row["nama_tim"]), ("Instansi", row["instansi"]),
                ("Judul karya", row.get("judul_karya", "")),
@@ -214,9 +214,9 @@ def render(cfg, row, tier, badge, shown):
       <p class="event">{e(cfg['full_name'])}</p>
       <dl>{items}</dl>
       <div class="actions">
-        <a class="btn solid" href="{e(linkedin)}" target="_blank" rel="noopener">Add to LinkedIn Profile</a>
+        <a class="btn solid" href="{e(linkedin)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm7 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5z"/></svg>Add to LinkedIn Profile</a>
         {download}
-        <button class="btn ghost" type="button" data-copy="{e(url)}">Salin tautan</button>
+        <button class="btn ghost" type="button" data-copy="{e(url)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 0 1.4 1.4l3.5-3.5a3 3 0 0 0-4.2-4.2L9.9 8.5l1.4 1.4 1.4-1.4a1 1 0 0 1 1.4 1.4l-3.5 3.5zM13.4 10.6a1 1 0 0 0-1.4-1.4l-3.5 3.5a3 3 0 0 0 4.2 4.2l1.9-1.9-1.4-1.4-1.4 1.4a1 1 0 0 1-1.4-1.4l3-3z"/></svg>Salin tautan</button>
       </div>
     </div>
   </article>
