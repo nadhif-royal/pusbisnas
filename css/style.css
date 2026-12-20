@@ -84,7 +84,7 @@ section { padding: 80px 0; }
 
 /* Judul Center Lock */
 .section-heading { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; margin-bottom: 45px; width: 100%; }
-.section-heading h2 { font-size: 3rem; color: #fff; margin-bottom: 15px; }
+.section-heading h2, .section-heading h1 { font-size: 3rem; color: #fff; margin-bottom: 15px; }
 .gold-line { width: 80px; height: 4px; background: var(--gold-gradient); border-radius: 5px; }
 
 /* ABOUT SECTION */
@@ -498,6 +498,7 @@ body.light-mode .about-section, body.light-mode .institutions-section { backgrou
 body.light-mode .footer-premium { background: #FFFFFF; border-top: 1px solid #E2E8F0; } /* Footer bersih solid */
 
 /* 2. Warna Teks Headings & Angka (Lebih Tajam) */
+body.light-mode .section-heading h1,
 body.light-mode .section-heading h2,
 body.light-mode .hero h1,
 body.light-mode .feature-card h3,
@@ -715,3 +716,16 @@ body.light-mode .subtitle-gold,
 body.light-mode .impact-plus,
 body.light-mode .inst-eyebrow { color: var(--gold-ink); }
 body.light-mode .text-gold { color: var(--gold-ink) !important; }
+
+/* ===== Placeholder loading gambar + skeleton (hemat performa: hanya animasi transform) ===== */
+@keyframes sk-spin { to { transform: rotate(360deg); } }
+.img-wait { position: relative; }
+.img-wait::after { content: ""; position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 3px solid rgba(200,157,40,.22); border-top-color: var(--gold-main); animation: sk-spin .8s linear infinite; pointer-events: none; }
+.img-wait.is-loaded::after { display: none; }
+.sk-card { aspect-ratio: 4 / 5; border-radius: 24px; background: rgba(17,34,64,.4); border: 1px solid rgba(255,255,255,.06); }
+.sk-wide { min-height: 320px; border-radius: 24px; background: rgba(17,34,64,.4); border: 1px solid rgba(255,255,255,.06); }
+body.light-mode .sk-card, body.light-mode .sk-wide { background: rgba(15,23,42,.05); border-color: rgba(15,23,42,.08); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.cms-error { grid-column: 1 / -1; text-align: center; padding: 28px 16px; color: var(--text-muted); }
+@media (prefers-reduced-motion: reduce) { .img-wait::after { animation: none; } }
+

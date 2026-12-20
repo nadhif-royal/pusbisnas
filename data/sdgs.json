@@ -1,0 +1,142 @@
+{
+  "disclaimer": "Ikon SDGs adalah milik Perserikatan Bangsa-Bangsa. Pusbisnas tidak berafiliasi dengan PBB dan penggunaan ikon tidak menyiratkan dukungan PBB. Kontribusi yang dinyatakan di sini bersifat dukungan, bukan klaim bahwa target tercapai.",
+  "goals": [
+    {
+      "n": 4, "color": "#C5192D", "group": "core", "name": "Pendidikan Berkualitas",
+      "blurb": "Membekali pemuda dengan keterampilan bisnis yang bisa dipakai, bukan hanya teori.",
+      "source": "https://sdgs.un.org/goals/goal4",
+      "targets": [
+        {
+          "code": "4.4", "short": "Keterampilan untuk kerja dan wirausaha",
+          "ringkasan": "Meningkatkan jumlah pemuda dan orang dewasa yang memiliki keterampilan relevan, termasuk teknis dan kejuruan, untuk pekerjaan, pekerjaan layak, dan kewirausahaan (target 2030).",
+          "relevansi": [
+            "Kompetisi BMC dan business plan melatih peserta menyusun model bisnis, analisis pasar, proyeksi keuangan, dan penyampaian gagasan secara tertulis.",
+            "Setiap karya yang memenuhi syarat menerima lembar evaluasi dari dewan juri sehingga peserta tahu bagian mana yang perlu diperbaiki.",
+            "NBPC 2027 menyediakan starter kit berupa template proposal dan proyeksi keuangan untuk peserta."
+          ],
+          "bukti": [["Rubrik penilaian ada di guidebook tiap kompetisi", "/#ongoing-competitions"], ["Profil Dewan Juri", "/juri/"]],
+          "batas": "Kami belum melakukan studi lanjutan terhadap alumni, jadi dampak jangka panjang pada pekerjaan belum terukur."
+        },
+        {
+          "code": "4.7", "short": "Pendidikan untuk pembangunan berkelanjutan",
+          "ringkasan": "Memastikan semua pembelajar memperoleh pengetahuan dan keterampilan untuk mendorong pembangunan berkelanjutan, antara lain lewat pendidikan pembangunan berkelanjutan dan gaya hidup berkelanjutan (target 2030).",
+          "relevansi": [
+            "NBPC 2027 memiliki pilar Green Business dan Social Enterprise yang mengarahkan peserta merancang bisnis dengan dampak lingkungan dan sosial.",
+            "Rubrik NBPC 2027 memberi bobot pada skalabilitas dan dampak, sehingga dampak menjadi bagian dari penilaian, bukan tambahan."
+          ],
+          "bukti": [["Daftar kompetisi dan guidebook", "/competitions.html"]],
+          "batas": "Kontribusi kami terbatas pada pengetahuan peserta lewat kompetisi. Kami bukan penyelenggara kurikulum formal."
+        }
+      ]
+    },
+    {
+      "n": 8, "color": "#A21942", "group": "core", "name": "Pekerjaan Layak dan Pertumbuhan Ekonomi",
+      "blurb": "Menyediakan wadah nasional bagi wirausaha muda untuk menguji gagasan dan membangun portofolio.",
+      "note": "Kami tidak mengklaim target makro seperti 8.1 (pertumbuhan ekonomi per kapita). Itu di luar jangkauan satu penyelenggara kompetisi.",
+      "source": "https://sdgs.un.org/goals/goal8",
+      "targets": [
+        {
+          "code": "8.2", "short": "Inovasi dan peningkatan teknologi",
+          "ringkasan": "Mencapai produktivitas ekonomi yang lebih tinggi melalui diversifikasi, peningkatan teknologi, dan inovasi, termasuk fokus pada sektor bernilai tambah tinggi.",
+          "relevansi": [
+            "Inovasi dan keunggulan kompetitif masuk rubrik penilaian (NBPC 2027 bobot 20%, IEF 2026 bobot 15%).",
+            "NBPC 2027 memiliki pilar seperti Tech/AI, ekonomi kreatif, edutech, dan fintech yang mendorong gagasan berbasis teknologi dan diversifikasi usaha.",
+            "Tersedia penghargaan khusus Best Innovation."
+          ],
+          "bukti": [["Daftar kompetisi dan rubrik", "/competitions.html"]],
+          "batas": "Kontribusi berada di level gagasan tahap awal. Kami tidak mengukur apakah bisnis peserta benar-benar berjalan."
+        },
+        {
+          "code": "8.3", "short": "Kewirausahaan, kreativitas, dan UMKM",
+          "ringkasan": "Mendorong kebijakan pembangunan yang mendukung kegiatan produktif, penciptaan kerja layak, kewirausahaan, kreativitas, dan inovasi, serta pertumbuhan UMKM, termasuk lewat akses layanan keuangan.",
+          "relevansi": [
+            "Pusbisnas menjadi wadah nasional bagi calon wirausaha muda lintas daerah dan lintas jenjang untuk menguji gagasan bisnis.",
+            "Kelayakan finansial adalah komponen penilaian dengan bobot besar (30% di kedua kompetisi). NBPC 2027 juga menyediakan penghargaan Best Financial Projection dan template proyeksi keuangan.",
+            "Peserta berasal dari ratusan institusi pendidikan, dari SMA/SMK/MA sampai perguruan tinggi."
+          ],
+          "bukti": [["Institusi asal peserta", "/#institutional"], ["Kompetisi aktif", "/#ongoing-competitions"]],
+          "batas": "Target ini ditujukan kepada pembuat kebijakan. Kontribusi kami pada sisi kapasitas dan budaya wirausaha muda. Kami tidak menyediakan pembiayaan."
+        },
+        {
+          "code": "8.5", "short": "Kerja layak, termasuk bagi anak muda",
+          "ringkasan": "Mencapai lapangan kerja penuh dan produktif serta pekerjaan layak bagi semua perempuan dan laki-laki, termasuk anak muda dan penyandang disabilitas, serta upah yang setara untuk pekerjaan bernilai sama (target 2030).",
+          "relevansi": [
+            "Peserta menerima kredensial digital yang dapat diperiksa keasliannya oleh siapa saja, sehingga prestasi mereka dapat ditunjukkan kepada kampus atau pemberi kerja.",
+            "Kompetisi terbuka untuk pelajar, mahasiswa, lulusan baru, dan masyarakat umum, dengan batas usia yang tercantum di guidebook."
+          ],
+          "bukti": [["Portal verifikasi kredensial", "/verify/"]],
+          "batas": "Kami tidak menempatkan peserta ke pekerjaan. Kontribusi pada kesiapan kerja bersifat tidak langsung."
+        }
+      ]
+    },
+    {
+      "n": 17, "color": "#19486A", "group": "core", "name": "Kemitraan untuk Mencapai Tujuan",
+      "blurb": "Menghubungkan kampus, komunitas, media, dan sponsor dalam satu ekosistem kompetisi.",
+      "source": "https://sdgs.un.org/goals/goal17",
+      "targets": [
+        {
+          "code": "17.17", "short": "Kemitraan publik, swasta, dan masyarakat sipil",
+          "ringkasan": "Mendorong dan memajukan kemitraan yang efektif antara pemerintah, pemerintah dengan swasta, dan masyarakat sipil, dengan memanfaatkan pengalaman dan strategi sumber daya kemitraan yang ada.",
+          "relevansi": [
+            "Event dijalankan bersama kampus, inkubator bisnis (misalnya SetSail BizAccel, President University), komunitas, dan media partner.",
+            "IEF 2026 diselenggarakan bersama Muda Berdaya Indonesia.",
+            "SDG 4 dan SDG 17 termasuk SDGs yang menjadi acuan pelaporan IKU 7 perguruan tinggi, sehingga kolaborasi event dapat membantu kampus mendokumentasikan keterlibatannya."
+          ],
+          "bukti": [["Pengakuan institusi", "/#institutional"], ["Media partner", "/media-partner/"]],
+          "batas": "Kemitraan kami berskala event dan komunitas, bukan program pemerintah. Pengakuan IKU akhirnya mengikuti kebijakan masing-masing institusi."
+        }
+      ]
+    },
+    {
+      "n": 9, "color": "#F36D25", "group": "tema", "name": "Industri, Inovasi, dan Infrastruktur",
+      "blurb": "Lewat pilar Tech/AI dan Fintech pada NBPC 2027.",
+      "source": "https://sdgs.un.org/goals/goal9",
+      "targets": [
+        {
+          "code": "9.5", "short": "Inovasi dan kapabilitas teknologi",
+          "ringkasan": "Memperkuat riset ilmiah dan meningkatkan kapabilitas teknologi sektor industri, mendorong inovasi, serta menambah jumlah pekerja riset dan pengembangan dan belanja riset (target 2030).",
+          "relevansi": [
+            "Pilar Tech/AI dan Fintech pada NBPC 2027 menampung gagasan produk dan layanan berbasis teknologi dari peserta muda.",
+            "Penghargaan Best Innovation memberi sorotan pada gagasan yang paling baru."
+          ],
+          "bukti": [["Daftar kompetisi", "/competitions.html"]],
+          "batas": "Ini jalur tema. Kami tidak menyelenggarakan riset dan pengembangan, dan kontribusi nyata bergantung pada gagasan yang diajukan peserta."
+        }
+      ]
+    },
+    {
+      "n": 12, "color": "#BF8B2E", "group": "tema", "name": "Konsumsi dan Produksi yang Bertanggung Jawab",
+      "blurb": "Lewat pilar Green Business pada NBPC 2027.",
+      "source": "https://sdgs.un.org/goals/goal12",
+      "targets": [
+        {
+          "code": "12.5", "short": "Pengurangan sampah dan ekonomi sirkular",
+          "ringkasan": "Secara substansial mengurangi timbulan sampah melalui pencegahan, pengurangan, daur ulang, dan penggunaan kembali (target 2030).",
+          "relevansi": [
+            "Pilar Green Business pada NBPC 2027 mengundang rencana bisnis yang mengurangi limbah atau memakai prinsip ekonomi sirkular.",
+            "Dampak lingkungan menjadi bagian dari nilai gagasan yang dinilai juri pada aspek skalabilitas dan dampak."
+          ],
+          "bukti": [["Daftar kompetisi", "/competitions.html"]],
+          "batas": "Ini jalur tema. Kami tidak mengukur penurunan sampah, dan kontribusi bergantung pada bisnis yang dirancang peserta."
+        }
+      ]
+    },
+    {
+      "n": 13, "color": "#3F7E44", "group": "tema", "name": "Penanganan Perubahan Iklim",
+      "blurb": "Lewat pilar Green Business pada NBPC 2027.",
+      "source": "https://sdgs.un.org/goals/goal13",
+      "targets": [
+        {
+          "code": "13.3", "short": "Pendidikan dan kesadaran iklim",
+          "ringkasan": "Memperbaiki pendidikan, peningkatan kesadaran, serta kapasitas manusia dan institusi dalam mitigasi, adaptasi, pengurangan dampak, dan peringatan dini perubahan iklim.",
+          "relevansi": [
+            "Kompetisi menjadi ruang belajar bagi peserta untuk merancang bisnis dengan manfaat iklim, misalnya efisiensi energi atau pengurangan emisi.",
+            "Juri memberi catatan evaluasi tertulis yang membantu peserta memperkuat sisi dampak gagasannya."
+          ],
+          "bukti": [["Profil Dewan Juri", "/juri/"]],
+          "batas": "Ini jalur tema. Kontribusi pada kapasitas dan kesadaran peserta, bukan pada pengurangan emisi yang terukur."
+        }
+      ]
+    }
+  ]
+}

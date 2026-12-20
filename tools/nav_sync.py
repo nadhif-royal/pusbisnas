@@ -10,17 +10,26 @@ import re, sys, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-# (file, id target skip link). Halaman baru cukup ditambahkan di sini.
+# (file, tautan skip link, memakai CMS Firebase?). Halaman baru cukup ditambahkan di sini.
+# Skip link harus path absolut karena sebagian halaman memakai <base href="/">.
 PAGES = [
-    ('index.html', 'home'),
-    ('competitions.html', 'main'),
-    ('juri/index.html', 'main'),
-    ('verify/index.html', 'main'),
-    ('layanan/index.html', 'main'),
-    ('media-partner/index.html', 'main'),
-    ('riwayat/index.html', 'main'),
-    ('faq/index.html', 'main'),
+    ('index.html', '/#home', True),
+    ('competitions.html', '/competitions.html#main', True),
+    ('juri/index.html', '/juri/#main', False),
+    ('verify/index.html', '/verify/#main', False),
+    ('layanan/index.html', '/layanan/#main', True),
+    ('media-partner/index.html', '/media-partner/#main', False),
+    ('riwayat/index.html', '/riwayat/#main', True),
+    ('faq/index.html', '/faq/#main', False),
 ]
+
+SPEC = ('<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},'
+        '{"not":{"href_matches":"/admin-*"}}]},"eagerness":"moderate"}]}</script>')
+HINT_CMS = ('<link rel="preconnect" href="https://www.gstatic.com" crossorigin>\n'
+            '<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js">\n'
+            '<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js">')
+HSTART, HEND = '<!-- HINTS:START -->', '<!-- HINTS:END -->'
+FA = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'
 
 CARET = '<svg class="snav-caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 SUN = '<svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
@@ -52,7 +61,7 @@ def esc(s):
 
 def build(skip):
     out = []
-    out.append('<a class="skip-link" href="#%s">Lewati ke konten</a>' % skip)
+    out.append('<a class="skip-link" href="%s">Lewati ke konten</a>' % skip)
     out.append('<header class="site-nav" id="site-nav">')
     out.append('  <div class="snav-inner">')
     out.append('    <a class="snav-brand" href="/" aria-label="Pusbisnas, ke beranda"><img src="/assets/logo-pusbisnas-96.webp" width="96" height="96" alt="Pusbisnas"></a>')
@@ -90,7 +99,7 @@ START, END = '<!-- NAV:START -->', '<!-- NAV:END -->'
 
 def main():
     changed = 0
-    for rel, skip in PAGES:
+    for rel, skip, cms in PAGES:
         p = ROOT / rel
         if not p.exists():
             print('lewati (belum ada):', rel)
@@ -108,6 +117,15 @@ def main():
                     break
             else:
                 sys.exit('navbar lama tidak ditemukan di ' + rel)
+        # petunjuk performa di <head>: preconnect/modulepreload Firebase (halaman ber-CMS) + speculation rules
+        hints = HSTART + '\n' + (HINT_CMS + '\n' if cms else '') + SPEC + '\n' + HEND
+        if HSTART in text:
+            text = re.sub(re.escape(HSTART) + '.*?' + re.escape(HEND), lambda m: hints, text, flags=re.S)
+        else:
+            text = text.replace('</head>', hints + '\n</head>', 1)
+        # Font Awesome dimuat non-blocking (ikon muncul setelah CSS tiba, teks tidak menunggu)
+        fa_tag = re.compile(r'(?<!<noscript>)<link rel="stylesheet" href="(https://cdnjs\.cloudflare\.com/ajax/libs/font-awesome/[^"]+)">')
+        text = fa_tag.sub(lambda m: '<link rel="stylesheet" href="%s" media="print" onload="this.media=\'all\'">\n<noscript><link rel="stylesheet" href="%s"></noscript>' % (m.group(1), m.group(1)), text)
         # stylesheet nav.css wajib ada di <head>
         if 'href="/css/nav.css' not in text:
             text = text.replace('</head>', '<link rel="stylesheet" href="/css/nav.css">\n</head>', 1)

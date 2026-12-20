@@ -20,14 +20,21 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 <link rel="stylesheet" href="/css/nav.css">
+<!-- HINTS:START -->
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/admin-*"}}]},"eagerness":"moderate"}]}</script>
+<!-- HINTS:END -->
 </head>
 <body class="luxury-dark">
 
 <!-- NAV:START -->
-<a class="skip-link" href="#main">Lewati ke konten</a>
+<a class="skip-link" href="/competitions.html#main">Lewati ke konten</a>
 <header class="site-nav" id="site-nav">
   <div class="snav-inner">
     <a class="snav-brand" href="/" aria-label="Pusbisnas, ke beranda"><img src="/assets/logo-pusbisnas-96.webp" width="96" height="96" alt="Pusbisnas"></a>
@@ -69,7 +76,7 @@
         <div class="container">
             <div class="section-heading" data-aos="fade-up">
                 <span class="subtitle-gold" style="margin-bottom: 10px;">Pilih Passion Kamu</span>
-                <h2 class="title-serif">Ongoing Competitions</h2>
+                <h1 class="title-serif">Ongoing Competitions</h1>
                 <div class="gold-line"></div>
             </div>
 
@@ -90,6 +97,10 @@
 
             <div class="poster-grid" id="kompetisi-dinamis">
                 <!-- Data card lomba akan dimunculkan secara otomatis oleh Firebase di sini -->
+                <div class="sk-card img-wait" aria-hidden="true"></div>
+                <div class="sk-card img-wait" aria-hidden="true"></div>
+                <div class="sk-card img-wait" aria-hidden="true"></div>
+                <span class="sr-only" role="status">Memuat data kompetisi</span>
             </div>
         </div>
 

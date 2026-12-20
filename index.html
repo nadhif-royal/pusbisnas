@@ -19,20 +19,28 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/institutional.css">
     <link rel="stylesheet" href="css/home-extras.css">
+    <link rel="stylesheet" href="css/pages.css">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 <link rel="stylesheet" href="/css/nav.css">
+<!-- HINTS:START -->
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/admin-*"}}]},"eagerness":"moderate"}]}</script>
+<!-- HINTS:END -->
 </head>
 <body class="luxury-dark">
 
 <!-- NAV:START -->
-<a class="skip-link" href="#home">Lewati ke konten</a>
+<a class="skip-link" href="/#home">Lewati ke konten</a>
 <header class="site-nav" id="site-nav">
   <div class="snav-inner">
     <a class="snav-brand" href="/" aria-label="Pusbisnas, ke beranda"><img src="/assets/logo-pusbisnas-96.webp" width="96" height="96" alt="Pusbisnas"></a>
@@ -258,119 +266,191 @@
         </div>
     </section>
 
-    <!-- SERVICES / SPECIALIZATION SECTION -->
-    <section id="services" class="services-section">
+    <!-- SDGS:START (dibangkitkan oleh tools/build_sdgs.py dari data/sdgs.json; jangan edit manual) -->
+    <section id="sdgs" class="sdg-section" aria-labelledby="sdg-title">
         <div class="container">
-            <div class="section-heading" data-aos="fade-up">
-                <span class="subtitle-gold" style="margin-bottom: 10px;">Fokus & Keahlian</span>
-                <h2 class="title-serif">Spesialisasi Kami</h2>
-                <p class="project-desc" id="teks-layanan-desc" style="max-width: 700px; margin: 15px auto 0;">Menyediakan ekosistem terintegrasi yang dirancang khusus untuk mengakselerasi potensi talenta muda dan menyukseskan penyelenggaraan kompetisi bisnis Anda.</p>
+            <div class="sdg-head">
+                <span class="subtitle-gold">Selaras dengan SDGs</span>
+                <h2 id="sdg-title" class="title-serif">Target SDGs yang Benar-Benar Kami Dukung</h2>
+                <p>Kami memilih target yang dekat dengan kegiatan kami, lengkap dengan batas klaimnya. Pilih kode target untuk melihat relevansi dan buktinya.</p>
             </div>
-            
-            <div class="services-grid">
-                <!-- Card 1 -->
-                <div class="service-card" data-aos="fade-up" data-aos-duration="800">
-                    <div class="service-icon"><i class="fas fa-trophy"></i></div>
-                    <h3 class="service-title">Manajemen Kompetisi</h3>
-                    <p class="service-desc">Penyelenggaraan dan pengelolaan ajang Business Plan, BMC, hingga Business Case bertaraf nasional dengan standar profesional. Partner terbaik untuk eksekusi event bisnis skala nasional di bawah legalitas resmi.</p>
-                </div>
-                <!-- Card 2 -->
-                <div class="service-card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
-                    <div class="service-icon"><i class="fas fa-bullhorn"></i></div>
-                    <h3 class="service-title">Amplifikasi & Eksposur</h3>
-                    <p class="service-desc">Memaksimalkan visibilitas event Anda melalui strategi promosi terarah yang menjangkau ribuan mahasiswa di seluruh Indonesia.</p>
-                </div>
-                <!-- Card 3 -->
-                <div class="service-card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
-                    <div class="service-icon"><i class="fas fa-lightbulb"></i></div>
-                    <h3 class="service-title">Inkubator Bisnis</h3>
-                    <p class="service-desc">Wadah eksklusif untuk memvalidasi inovasi mentah menjadi arsitektur bisnis yang logis, taktis, dan siap diuji di pasar nyata.</p>
-                </div>
-                <!-- Card 4 -->
-                <div class="service-card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
-                    <div class="service-icon"><i class="fas fa-chalkboard-user"></i></div>
-                    <h3 class="service-title">Mentoring Intensif</h3>
-                    <p class="service-desc">Bimbingan komprehensif dari praktisi berpengalaman untuk mempersiapkan peserta (siswa & mahasiswa) dalam menghadapi persaingan industri tingkat tinggi.</p>
-                </div>
-                <!-- Card 5 -->
-                <div class="service-card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
-                    <div class="service-icon"><i class="fas fa-gavel"></i></div>
-                    <h3 class="service-title">Dewan Juri Profesional</h3>
-                    <p class="service-desc">Menghadirkan panel juri objektif dan berpengalaman dari kalangan praktisi industri untuk menjamin standar kualitas penilaian.</p>
-                </div>
-                <!-- Card 6 -->
-                <div class="service-card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="500">
-                    <div class="service-icon"><i class="fas fa-user-tie"></i></div>
-                    <h3 class="service-title">Pelatih & Mentor Ahli</h3>
-                    <p class="service-desc">Pendampingan eksklusif oleh pakar industri dan akademisi berprestasi yang siap memandu perumusan strategi bisnis secara terarah.</p>
-                </div>
-                <!-- Card 7 -->
-                <div class="service-card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="600">
-                    <div class="service-icon"><i class="fas fa-chart-pie"></i></div>
-                    <h3 class="service-title">Strategi Pemasaran</h3>
-                    <p class="service-desc">Merancang kampanye pemasaran yang berdampak tinggi guna mendominasi pasar dan meningkatkan penetrasi audiens secara efektif.</p>
-                </div>
-                <!-- Card 8 -->
-                <div class="service-card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="700">
-                    <div class="service-icon"><i class="fas fa-microphone-alt"></i></div>
-                    <h3 class="service-title">Teknik Pitching</h3>
-                    <p class="service-desc">Membekali talenta dengan kemampuan komunikasi publik untuk menyampaikan presentasi bisnis yang persuasif dan bermental pemenang.</p>
-                </div>
+            <h3 class="sdg-group-title">Kontribusi langsung dari kegiatan Pusbisnas</h3>
+            <div class="sdg-grid sdg-core">
+            <article class="sdg-card" style="--sdg:#C5192D">
+              <div class="sdg-card-top">
+                <img src="assets/sdg/sdg-4.webp" width="72" height="72" alt="" loading="lazy" decoding="async">
+                <div><span class="sdg-no">SDG 4</span><h4>Pendidikan Berkualitas</h4></div>
+              </div>
+              <p class="sdg-blurb">Membekali pemuda dengan keterampilan bisnis yang bisa dipakai, bukan hanya teori.</p>
+              <ul class="sdg-chips">
+                <li><button type="button" class="sdg-chip" data-sdg="4.4" aria-haspopup="dialog" aria-label="Target 4.4: Keterampilan untuk kerja dan wirausaha. Buka detail"><b>4.4</b><span>Keterampilan untuk kerja dan wirausaha</span></button></li>
+                <li><button type="button" class="sdg-chip" data-sdg="4.7" aria-haspopup="dialog" aria-label="Target 4.7: Pendidikan untuk pembangunan berkelanjutan. Buka detail"><b>4.7</b><span>Pendidikan untuk pembangunan berkelanjutan</span></button></li>
+              </ul>
+            </article>
+            <article class="sdg-card" style="--sdg:#A21942">
+              <div class="sdg-card-top">
+                <img src="assets/sdg/sdg-8.webp" width="72" height="72" alt="" loading="lazy" decoding="async">
+                <div><span class="sdg-no">SDG 8</span><h4>Pekerjaan Layak dan Pertumbuhan Ekonomi</h4></div>
+              </div>
+              <p class="sdg-blurb">Menyediakan wadah nasional bagi wirausaha muda untuk menguji gagasan dan membangun portofolio.</p>
+              <ul class="sdg-chips">
+                <li><button type="button" class="sdg-chip" data-sdg="8.2" aria-haspopup="dialog" aria-label="Target 8.2: Inovasi dan peningkatan teknologi. Buka detail"><b>8.2</b><span>Inovasi dan peningkatan teknologi</span></button></li>
+                <li><button type="button" class="sdg-chip" data-sdg="8.3" aria-haspopup="dialog" aria-label="Target 8.3: Kewirausahaan, kreativitas, dan UMKM. Buka detail"><b>8.3</b><span>Kewirausahaan, kreativitas, dan UMKM</span></button></li>
+                <li><button type="button" class="sdg-chip" data-sdg="8.5" aria-haspopup="dialog" aria-label="Target 8.5: Kerja layak, termasuk bagi anak muda. Buka detail"><b>8.5</b><span>Kerja layak, termasuk bagi anak muda</span></button></li>
+              </ul>
+              <p class="sdg-note">Kami tidak mengklaim target makro seperti 8.1 (pertumbuhan ekonomi per kapita). Itu di luar jangkauan satu penyelenggara kompetisi.</p>
+            </article>
+            <article class="sdg-card" style="--sdg:#19486A">
+              <div class="sdg-card-top">
+                <img src="assets/sdg/sdg-17.webp" width="72" height="72" alt="" loading="lazy" decoding="async">
+                <div><span class="sdg-no">SDG 17</span><h4>Kemitraan untuk Mencapai Tujuan</h4></div>
+              </div>
+              <p class="sdg-blurb">Menghubungkan kampus, komunitas, media, dan sponsor dalam satu ekosistem kompetisi.</p>
+              <ul class="sdg-chips">
+                <li><button type="button" class="sdg-chip" data-sdg="17.17" aria-haspopup="dialog" aria-label="Target 17.17: Kemitraan publik, swasta, dan masyarakat sipil. Buka detail"><b>17.17</b><span>Kemitraan publik, swasta, dan masyarakat sipil</span></button></li>
+              </ul>
+            </article>
             </div>
+            <h3 class="sdg-group-title">Jalur tema kompetisi <small>(bergantung pada gagasan yang diajukan peserta)</small></h3>
+            <div class="sdg-grid sdg-tema">
+            <article class="sdg-card sdg-card-theme" style="--sdg:#F36D25">
+              <div class="sdg-card-top">
+                <img src="assets/sdg/sdg-9.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
+                <div><span class="sdg-no">SDG 9</span><h4>Industri, Inovasi, dan Infrastruktur</h4></div>
+              </div>
+              <p class="sdg-blurb">Lewat pilar Tech/AI dan Fintech pada NBPC 2027.</p>
+              <ul class="sdg-chips">
+                <li><button type="button" class="sdg-chip" data-sdg="9.5" aria-haspopup="dialog" aria-label="Target 9.5: Inovasi dan kapabilitas teknologi. Buka detail"><b>9.5</b><span>Inovasi dan kapabilitas teknologi</span></button></li>
+              </ul>
+            </article>
+            <article class="sdg-card sdg-card-theme" style="--sdg:#BF8B2E">
+              <div class="sdg-card-top">
+                <img src="assets/sdg/sdg-12.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
+                <div><span class="sdg-no">SDG 12</span><h4>Konsumsi dan Produksi yang Bertanggung Jawab</h4></div>
+              </div>
+              <p class="sdg-blurb">Lewat pilar Green Business pada NBPC 2027.</p>
+              <ul class="sdg-chips">
+                <li><button type="button" class="sdg-chip" data-sdg="12.5" aria-haspopup="dialog" aria-label="Target 12.5: Pengurangan sampah dan ekonomi sirkular. Buka detail"><b>12.5</b><span>Pengurangan sampah dan ekonomi sirkular</span></button></li>
+              </ul>
+            </article>
+            <article class="sdg-card sdg-card-theme" style="--sdg:#3F7E44">
+              <div class="sdg-card-top">
+                <img src="assets/sdg/sdg-13.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
+                <div><span class="sdg-no">SDG 13</span><h4>Penanganan Perubahan Iklim</h4></div>
+              </div>
+              <p class="sdg-blurb">Lewat pilar Green Business pada NBPC 2027.</p>
+              <ul class="sdg-chips">
+                <li><button type="button" class="sdg-chip" data-sdg="13.3" aria-haspopup="dialog" aria-label="Target 13.3: Pendidikan dan kesadaran iklim. Buka detail"><b>13.3</b><span>Pendidikan dan kesadaran iklim</span></button></li>
+              </ul>
+            </article>
+            </div>
+            <p class="sdg-disclaimer">Ikon SDGs adalah milik Perserikatan Bangsa-Bangsa. Pusbisnas tidak berafiliasi dengan PBB dan penggunaan ikon tidak menyiratkan dukungan PBB. Kontribusi yang dinyatakan di sini bersifat dukungan, bukan klaim bahwa target tercapai.</p>
         </div>
+        <dialog id="sdg-dialog" class="sdg-dialog" aria-labelledby="sdg-dlg-title">
+            <button type="button" class="sdg-close" aria-label="Tutup detail">&times;</button>
+            <div class="sdg-dlg-body" id="sdg-dlg-body"></div>
+        </dialog>
+        <template id="tpl-sdg-4-4">
+          <header class="sdg-dlg-head" style="--sdg:#C5192D">
+            <img src="assets/sdg/sdg-4.webp" width="64" height="64" alt="">
+            <div><p class="sdg-dlg-kicker">Target 4.4 &middot; SDG 4, Pendidikan Berkualitas</p><h3 id="sdg-dlg-title">Keterampilan untuk kerja dan wirausaha</h3></div>
+          </header>
+          <section><h4>Ringkasan target</h4><p>Meningkatkan jumlah pemuda dan orang dewasa yang memiliki keterampilan relevan, termasuk teknis dan kejuruan, untuk pekerjaan, pekerjaan layak, dan kewirausahaan (target 2030).</p></section>
+          <section><h4>Relevansi di Pusbisnas</h4><ul><li>Kompetisi BMC dan business plan melatih peserta menyusun model bisnis, analisis pasar, proyeksi keuangan, dan penyampaian gagasan secara tertulis.</li><li>Setiap karya yang memenuhi syarat menerima lembar evaluasi dari dewan juri sehingga peserta tahu bagian mana yang perlu diperbaiki.</li><li>NBPC 2027 menyediakan starter kit berupa template proposal dan proyeksi keuangan untuk peserta.</li></ul></section>
+          <section><h4>Bukti yang dapat diperiksa</h4><ul class="sdg-links"><li><a href="/#ongoing-competitions">Rubrik penilaian ada di guidebook tiap kompetisi</a></li><li><a href="/juri/">Profil Dewan Juri</a></li></ul></section>
+          <section class="sdg-limit"><h4>Batas klaim</h4><p>Kami belum melakukan studi lanjutan terhadap alumni, jadi dampak jangka panjang pada pekerjaan belum terukur.</p></section>
+          <p class="sdg-src"><a href="https://sdgs.un.org/goals/goal4" target="_blank" rel="noopener noreferrer">Teks resmi target di sdgs.un.org</a></p>
+        </template>
+        <template id="tpl-sdg-4-7">
+          <header class="sdg-dlg-head" style="--sdg:#C5192D">
+            <img src="assets/sdg/sdg-4.webp" width="64" height="64" alt="">
+            <div><p class="sdg-dlg-kicker">Target 4.7 &middot; SDG 4, Pendidikan Berkualitas</p><h3 id="sdg-dlg-title">Pendidikan untuk pembangunan berkelanjutan</h3></div>
+          </header>
+          <section><h4>Ringkasan target</h4><p>Memastikan semua pembelajar memperoleh pengetahuan dan keterampilan untuk mendorong pembangunan berkelanjutan, antara lain lewat pendidikan pembangunan berkelanjutan dan gaya hidup berkelanjutan (target 2030).</p></section>
+          <section><h4>Relevansi di Pusbisnas</h4><ul><li>NBPC 2027 memiliki pilar Green Business dan Social Enterprise yang mengarahkan peserta merancang bisnis dengan dampak lingkungan dan sosial.</li><li>Rubrik NBPC 2027 memberi bobot pada skalabilitas dan dampak, sehingga dampak menjadi bagian dari penilaian, bukan tambahan.</li></ul></section>
+          <section><h4>Bukti yang dapat diperiksa</h4><ul class="sdg-links"><li><a href="/competitions.html">Daftar kompetisi dan guidebook</a></li></ul></section>
+          <section class="sdg-limit"><h4>Batas klaim</h4><p>Kontribusi kami terbatas pada pengetahuan peserta lewat kompetisi. Kami bukan penyelenggara kurikulum formal.</p></section>
+          <p class="sdg-src"><a href="https://sdgs.un.org/goals/goal4" target="_blank" rel="noopener noreferrer">Teks resmi target di sdgs.un.org</a></p>
+        </template>
+        <template id="tpl-sdg-8-2">
+          <header class="sdg-dlg-head" style="--sdg:#A21942">
+            <img src="assets/sdg/sdg-8.webp" width="64" height="64" alt="">
+            <div><p class="sdg-dlg-kicker">Target 8.2 &middot; SDG 8, Pekerjaan Layak dan Pertumbuhan Ekonomi</p><h3 id="sdg-dlg-title">Inovasi dan peningkatan teknologi</h3></div>
+          </header>
+          <section><h4>Ringkasan target</h4><p>Mencapai produktivitas ekonomi yang lebih tinggi melalui diversifikasi, peningkatan teknologi, dan inovasi, termasuk fokus pada sektor bernilai tambah tinggi.</p></section>
+          <section><h4>Relevansi di Pusbisnas</h4><ul><li>Inovasi dan keunggulan kompetitif masuk rubrik penilaian (NBPC 2027 bobot 20%, IEF 2026 bobot 15%).</li><li>NBPC 2027 memiliki pilar seperti Tech/AI, ekonomi kreatif, edutech, dan fintech yang mendorong gagasan berbasis teknologi dan diversifikasi usaha.</li><li>Tersedia penghargaan khusus Best Innovation.</li></ul></section>
+          <section><h4>Bukti yang dapat diperiksa</h4><ul class="sdg-links"><li><a href="/competitions.html">Daftar kompetisi dan rubrik</a></li></ul></section>
+          <section class="sdg-limit"><h4>Batas klaim</h4><p>Kontribusi berada di level gagasan tahap awal. Kami tidak mengukur apakah bisnis peserta benar-benar berjalan.</p></section>
+          <p class="sdg-src"><a href="https://sdgs.un.org/goals/goal8" target="_blank" rel="noopener noreferrer">Teks resmi target di sdgs.un.org</a></p>
+        </template>
+        <template id="tpl-sdg-8-3">
+          <header class="sdg-dlg-head" style="--sdg:#A21942">
+            <img src="assets/sdg/sdg-8.webp" width="64" height="64" alt="">
+            <div><p class="sdg-dlg-kicker">Target 8.3 &middot; SDG 8, Pekerjaan Layak dan Pertumbuhan Ekonomi</p><h3 id="sdg-dlg-title">Kewirausahaan, kreativitas, dan UMKM</h3></div>
+          </header>
+          <section><h4>Ringkasan target</h4><p>Mendorong kebijakan pembangunan yang mendukung kegiatan produktif, penciptaan kerja layak, kewirausahaan, kreativitas, dan inovasi, serta pertumbuhan UMKM, termasuk lewat akses layanan keuangan.</p></section>
+          <section><h4>Relevansi di Pusbisnas</h4><ul><li>Pusbisnas menjadi wadah nasional bagi calon wirausaha muda lintas daerah dan lintas jenjang untuk menguji gagasan bisnis.</li><li>Kelayakan finansial adalah komponen penilaian dengan bobot besar (30% di kedua kompetisi). NBPC 2027 juga menyediakan penghargaan Best Financial Projection dan template proyeksi keuangan.</li><li>Peserta berasal dari ratusan institusi pendidikan, dari SMA/SMK/MA sampai perguruan tinggi.</li></ul></section>
+          <section><h4>Bukti yang dapat diperiksa</h4><ul class="sdg-links"><li><a href="/#institutional">Institusi asal peserta</a></li><li><a href="/#ongoing-competitions">Kompetisi aktif</a></li></ul></section>
+          <section class="sdg-limit"><h4>Batas klaim</h4><p>Target ini ditujukan kepada pembuat kebijakan. Kontribusi kami pada sisi kapasitas dan budaya wirausaha muda. Kami tidak menyediakan pembiayaan.</p></section>
+          <p class="sdg-src"><a href="https://sdgs.un.org/goals/goal8" target="_blank" rel="noopener noreferrer">Teks resmi target di sdgs.un.org</a></p>
+        </template>
+        <template id="tpl-sdg-8-5">
+          <header class="sdg-dlg-head" style="--sdg:#A21942">
+            <img src="assets/sdg/sdg-8.webp" width="64" height="64" alt="">
+            <div><p class="sdg-dlg-kicker">Target 8.5 &middot; SDG 8, Pekerjaan Layak dan Pertumbuhan Ekonomi</p><h3 id="sdg-dlg-title">Kerja layak, termasuk bagi anak muda</h3></div>
+          </header>
+          <section><h4>Ringkasan target</h4><p>Mencapai lapangan kerja penuh dan produktif serta pekerjaan layak bagi semua perempuan dan laki-laki, termasuk anak muda dan penyandang disabilitas, serta upah yang setara untuk pekerjaan bernilai sama (target 2030).</p></section>
+          <section><h4>Relevansi di Pusbisnas</h4><ul><li>Peserta menerima kredensial digital yang dapat diperiksa keasliannya oleh siapa saja, sehingga prestasi mereka dapat ditunjukkan kepada kampus atau pemberi kerja.</li><li>Kompetisi terbuka untuk pelajar, mahasiswa, lulusan baru, dan masyarakat umum, dengan batas usia yang tercantum di guidebook.</li></ul></section>
+          <section><h4>Bukti yang dapat diperiksa</h4><ul class="sdg-links"><li><a href="/verify/">Portal verifikasi kredensial</a></li></ul></section>
+          <section class="sdg-limit"><h4>Batas klaim</h4><p>Kami tidak menempatkan peserta ke pekerjaan. Kontribusi pada kesiapan kerja bersifat tidak langsung.</p></section>
+          <p class="sdg-src"><a href="https://sdgs.un.org/goals/goal8" target="_blank" rel="noopener noreferrer">Teks resmi target di sdgs.un.org</a></p>
+        </template>
+        <template id="tpl-sdg-17-17">
+          <header class="sdg-dlg-head" style="--sdg:#19486A">
+            <img src="assets/sdg/sdg-17.webp" width="64" height="64" alt="">
+            <div><p class="sdg-dlg-kicker">Target 17.17 &middot; SDG 17, Kemitraan untuk Mencapai Tujuan</p><h3 id="sdg-dlg-title">Kemitraan publik, swasta, dan masyarakat sipil</h3></div>
+          </header>
+          <section><h4>Ringkasan target</h4><p>Mendorong dan memajukan kemitraan yang efektif antara pemerintah, pemerintah dengan swasta, dan masyarakat sipil, dengan memanfaatkan pengalaman dan strategi sumber daya kemitraan yang ada.</p></section>
+          <section><h4>Relevansi di Pusbisnas</h4><ul><li>Event dijalankan bersama kampus, inkubator bisnis (misalnya SetSail BizAccel, President University), komunitas, dan media partner.</li><li>IEF 2026 diselenggarakan bersama Muda Berdaya Indonesia.</li><li>SDG 4 dan SDG 17 termasuk SDGs yang menjadi acuan pelaporan IKU 7 perguruan tinggi, sehingga kolaborasi event dapat membantu kampus mendokumentasikan keterlibatannya.</li></ul></section>
+          <section><h4>Bukti yang dapat diperiksa</h4><ul class="sdg-links"><li><a href="/#institutional">Pengakuan institusi</a></li><li><a href="/media-partner/">Media partner</a></li></ul></section>
+          <section class="sdg-limit"><h4>Batas klaim</h4><p>Kemitraan kami berskala event dan komunitas, bukan program pemerintah. Pengakuan IKU akhirnya mengikuti kebijakan masing-masing institusi.</p></section>
+          <p class="sdg-src"><a href="https://sdgs.un.org/goals/goal17" target="_blank" rel="noopener noreferrer">Teks resmi target di sdgs.un.org</a></p>
+        </template>
+        <template id="tpl-sdg-9-5">
+          <header class="sdg-dlg-head" style="--sdg:#F36D25">
+            <img src="assets/sdg/sdg-9.webp" width="64" height="64" alt="">
+            <div><p class="sdg-dlg-kicker">Target 9.5 &middot; SDG 9, Industri, Inovasi, dan Infrastruktur</p><h3 id="sdg-dlg-title">Inovasi dan kapabilitas teknologi</h3></div>
+          </header>
+          <section><h4>Ringkasan target</h4><p>Memperkuat riset ilmiah dan meningkatkan kapabilitas teknologi sektor industri, mendorong inovasi, serta menambah jumlah pekerja riset dan pengembangan dan belanja riset (target 2030).</p></section>
+          <section><h4>Relevansi di Pusbisnas</h4><ul><li>Pilar Tech/AI dan Fintech pada NBPC 2027 menampung gagasan produk dan layanan berbasis teknologi dari peserta muda.</li><li>Penghargaan Best Innovation memberi sorotan pada gagasan yang paling baru.</li></ul></section>
+          <section><h4>Bukti yang dapat diperiksa</h4><ul class="sdg-links"><li><a href="/competitions.html">Daftar kompetisi</a></li></ul></section>
+          <section class="sdg-limit"><h4>Batas klaim</h4><p>Ini jalur tema. Kami tidak menyelenggarakan riset dan pengembangan, dan kontribusi nyata bergantung pada gagasan yang diajukan peserta.</p></section>
+          <p class="sdg-src"><a href="https://sdgs.un.org/goals/goal9" target="_blank" rel="noopener noreferrer">Teks resmi target di sdgs.un.org</a></p>
+        </template>
+        <template id="tpl-sdg-12-5">
+          <header class="sdg-dlg-head" style="--sdg:#BF8B2E">
+            <img src="assets/sdg/sdg-12.webp" width="64" height="64" alt="">
+            <div><p class="sdg-dlg-kicker">Target 12.5 &middot; SDG 12, Konsumsi dan Produksi yang Bertanggung Jawab</p><h3 id="sdg-dlg-title">Pengurangan sampah dan ekonomi sirkular</h3></div>
+          </header>
+          <section><h4>Ringkasan target</h4><p>Secara substansial mengurangi timbulan sampah melalui pencegahan, pengurangan, daur ulang, dan penggunaan kembali (target 2030).</p></section>
+          <section><h4>Relevansi di Pusbisnas</h4><ul><li>Pilar Green Business pada NBPC 2027 mengundang rencana bisnis yang mengurangi limbah atau memakai prinsip ekonomi sirkular.</li><li>Dampak lingkungan menjadi bagian dari nilai gagasan yang dinilai juri pada aspek skalabilitas dan dampak.</li></ul></section>
+          <section><h4>Bukti yang dapat diperiksa</h4><ul class="sdg-links"><li><a href="/competitions.html">Daftar kompetisi</a></li></ul></section>
+          <section class="sdg-limit"><h4>Batas klaim</h4><p>Ini jalur tema. Kami tidak mengukur penurunan sampah, dan kontribusi bergantung pada bisnis yang dirancang peserta.</p></section>
+          <p class="sdg-src"><a href="https://sdgs.un.org/goals/goal12" target="_blank" rel="noopener noreferrer">Teks resmi target di sdgs.un.org</a></p>
+        </template>
+        <template id="tpl-sdg-13-3">
+          <header class="sdg-dlg-head" style="--sdg:#3F7E44">
+            <img src="assets/sdg/sdg-13.webp" width="64" height="64" alt="">
+            <div><p class="sdg-dlg-kicker">Target 13.3 &middot; SDG 13, Penanganan Perubahan Iklim</p><h3 id="sdg-dlg-title">Pendidikan dan kesadaran iklim</h3></div>
+          </header>
+          <section><h4>Ringkasan target</h4><p>Memperbaiki pendidikan, peningkatan kesadaran, serta kapasitas manusia dan institusi dalam mitigasi, adaptasi, pengurangan dampak, dan peringatan dini perubahan iklim.</p></section>
+          <section><h4>Relevansi di Pusbisnas</h4><ul><li>Kompetisi menjadi ruang belajar bagi peserta untuk merancang bisnis dengan manfaat iklim, misalnya efisiensi energi atau pengurangan emisi.</li><li>Juri memberi catatan evaluasi tertulis yang membantu peserta memperkuat sisi dampak gagasannya.</li></ul></section>
+          <section><h4>Bukti yang dapat diperiksa</h4><ul class="sdg-links"><li><a href="/juri/">Profil Dewan Juri</a></li></ul></section>
+          <section class="sdg-limit"><h4>Batas klaim</h4><p>Ini jalur tema. Kontribusi pada kapasitas dan kesadaran peserta, bukan pada pengurangan emisi yang terukur.</p></section>
+          <p class="sdg-src"><a href="https://sdgs.un.org/goals/goal13" target="_blank" rel="noopener noreferrer">Teks resmi target di sdgs.un.org</a></p>
+        </template>
     </section>
-
-    <!-- ========================================== -->
-    <!-- STRIP DEWAN JURI (data/judges.json)        -->
-    <!-- ========================================== -->
-    <section id="juri-home" class="jh-section" aria-labelledby="jh-title" hidden>
-        <div class="container">
-            <div class="jh-head">
-                <span class="subtitle-gold">Dewan Juri</span>
-                <h2 id="jh-title">Dinilai oleh Juri yang Profilnya Terbuka</h2>
-                <p>Profil juri kami publikasikan agar proses penilaian bisa ditelusuri. Juri IEF 2026 diumumkan bertahap lewat Judges Reveal.</p>
-            </div>
-            <div class="jh-grid" id="jh-grid"></div>
-            <div class="jh-cta"><a href="/juri/">Lihat Seluruh Dewan Juri</a></div>
-        </div>
-    </section>
-
-    <!-- ========================================== -->
-    <!-- SECTION KEMITRAAN / MEDIA PARTNER          -->
-    <!-- ========================================== -->
-    <section id="media-partner" class="mp-section">
-        <div class="container">
-            <div class="premium-card project-card mp-card" data-aos="fade-up" data-aos-duration="1000">
-
-                <!-- Kiri: Teks & Tombol -->
-                <div class="mp-text">
-                    <span class="subtitle-gold">
-                        <i class="fas fa-handshake"></i> Mari Berkolaborasi
-                    </span>
-                    <h2 class="title-serif mp-title">
-                        Official Media Partner <br><span class="text-gradient-gold">Pusbisnas</span>
-                    </h2>
-                    <p class="project-desc mp-desc">
-                        Mendukung ekosistem inovasi dan bisnis, Pusbisnas membuka kesempatan kolaborasi untuk event kompetisi dan edukasi wirausaha Anda. Tersedia <strong>Paket Free (Jalur Reguler)</strong> untuk mutual engagement dan <strong>Paket Berbayar (Jalur VIP)</strong> untuk fleksibilitas publikasi premium tanpa syarat.
-                    </p>
-                    <div class="mp-cta">
-                        <a href="https://s.id/pusbisnas-medpart" target="_blank" rel="noopener noreferrer" class="btn-gold-solid">
-                            <i class="fas fa-file-pdf"></i> Lihat Pricelist &amp; Panduan
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Kanan: QR Code Box -->
-                <div class="mp-qr">
-                    <div class="mp-qr-box">
-                        <img src="assets/QR Code Medpart.png" alt="QR Code Pricelist Media Partner" width="150" height="150" loading="lazy">
-                    </div>
-                    <p><i class="fas fa-qrcode"></i> Scan QR Code ini untuk akses cepat via smartphone</p>
-                </div>
-
-            </div>
-        </div>
-    </section>
+    <!-- SDGS:END -->
 
     <!-- INSTITUTIONAL RECOGNITION (data: data/institutional-highlights.json) -->
     <section id="institutional" class="inst-section">
@@ -424,6 +504,10 @@
 
             <div class="poster-grid" id="kompetisi-dinamis">
                 <!-- Data card lomba akan dimunculkan secara otomatis oleh Firebase di sini -->
+                <div class="sk-card img-wait" aria-hidden="true"></div>
+                <div class="sk-card img-wait" aria-hidden="true"></div>
+                <div class="sk-card img-wait" aria-hidden="true"></div>
+                <span class="sr-only" role="status">Memuat data kompetisi</span>
             </div>
 
             <div style="text-align: center; margin-top: 50px;" data-aos="fade-up">
@@ -452,20 +536,22 @@
         </script>
     </section>
 
-    <!-- ARCHIVE SECTION -->
-    <section id="projects" class="project-section" style="padding-top: 40px;">
+    <div class="more-link-wrap" style="padding: 0 0 50px;">
+        <a class="more-link" href="/riwayat/">Lihat Riwayat Event Kolaborasi</a>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- STRIP DEWAN JURI (data/judges.json)        -->
+    <!-- ========================================== -->
+    <section id="juri-home" class="jh-section" aria-labelledby="jh-title" hidden>
         <div class="container">
-            <div class="section-heading" data-aos="fade-up">
-                <span class="subtitle-gold" style="margin-bottom: 10px;">Arsip Program</span>
-                <h2 class="title-serif">Riwayat Event Kolaborasi</h2>
-                <div class="gold-line"></div>
+            <div class="jh-head">
+                <span class="subtitle-gold">Dewan Juri</span>
+                <h2 id="jh-title">Dinilai oleh Juri yang Profilnya Terbuka</h2>
+                <p>Profil juri kami publikasikan agar proses penilaian bisa ditelusuri. Juri IEF 2026 diumumkan bertahap lewat Judges Reveal.</p>
             </div>
-
-            <!-- KANDANG ARSIP DINAMIS -->
-            <div id="arsip-dinamis">
-                <!-- Data Arsip Event akan dimunculkan secara otomatis oleh Firebase di sini -->
-            </div>
-
+            <div class="jh-grid" id="jh-grid"></div>
+            <div class="jh-cta"><a href="/juri/">Lihat Seluruh Dewan Juri</a></div>
         </div>
     </section>
 
@@ -485,6 +571,34 @@
         </div>
     </section>
 
+    <section id="jelajahi" class="explore-section" aria-labelledby="exp-title">
+        <div class="container">
+            <h2 class="explore-title" id="exp-title">Jelajahi Lebih Jauh</h2>
+            <ul class="explore-grid">
+                <li><a href="/layanan/"><strong>Layanan</strong><span>Spesialisasi dan layanan Pusbisnas</span></a></li>
+                <li><a href="/media-partner/"><strong>Media Partner</strong><span>Kolaborasi publikasi event</span></a></li>
+                <li><a href="/riwayat/"><strong>Riwayat Kolaborasi</strong><span>Arsip event yang sudah berjalan</span></a></li>
+                <li><a href="/verify/"><strong>Verifikasi Kredensial</strong><span>Periksa keaslian sertifikat dan SK</span></a></li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="faq-preview" class="faq-section" aria-labelledby="faqp-title">
+        <div class="container faq-wrap">
+            <div class="section-heading">
+                <span class="subtitle-gold" style="margin-bottom: 10px;">Pusat Bantuan</span>
+                <h2 class="title-serif" id="faqp-title">Pertanyaan Populer</h2>
+                <div class="gold-line"></div>
+            </div>
+            <details class="faq-item"><summary>Di mana saya mendaftar?</summary><div class="faq-a"><p>Lewat tombol pendaftaran pada kartu kompetisi di <a href="/#ongoing-competitions">Kompetisi Aktif</a>. Gunakan hanya tautan yang tercantum di website dan akun Instagram resmi <a href="https://www.instagram.com/pusbisnas/" target="_blank" rel="noopener noreferrer">@pusbisnas</a>.</p></div></details>
+            <details class="faq-item"><summary>Berapa biaya pendaftaran dan bagaimana cara membayar?</summary><div class="faq-a"><p>Biaya berbeda untuk tiap kompetisi dan tiap batch, dan selalu tercantum di guidebook serta kartu kompetisi. Bayar hanya melalui kanal yang tercantum di sana. Jika ada akun yang mengatasnamakan Pusbisnas meminta pembayaran lewat pesan pribadi, konfirmasi dulu ke kontak resmi kami.</p></div></details>
+            <details class="faq-item"><summary>Apakah ada voting berbayar atau gelar yang bisa dibeli?</summary><div class="faq-a"><p>Tidak. Pusbisnas tidak menjalankan voting berbayar dan tidak menjual gelar atau peringkat. Hasil ditentukan oleh penilaian juri atas karya peserta.</p></div></details>
+            <details class="faq-item"><summary>Bagaimana cara memeriksa keaslian kredensial?</summary><div class="faq-a"><p>Buka halaman <a href="/verify/">Verifikasi</a>, lalu masukkan ID kredensial yang tercantum pada sertifikat atau SK, misalnya dengan format <strong>IEF26-GOLD-XXXXXX</strong>.</p></div></details>
+            <details class="faq-item"><summary>Bagaimana cara berkolaborasi sebagai media partner?</summary><div class="faq-a"><p>Pusbisnas membuka kolaborasi publikasi untuk event kompetisi dan edukasi wirausaha. Rincian paket ada di <a href="/media-partner/">halaman Media Partner</a> beserta pricelist dan panduannya.</p></div></details>
+            <div class="more-link-wrap"><a class="more-link" href="/faq/">Lihat Semua FAQ</a></div>
+        </div>
+    </section>
+
     <footer id="contact" class="footer-premium">
         <div class="container">
             <div class="footer-grid">
@@ -498,9 +612,13 @@
                 <div class="footer-links" data-aos="fade-up" data-aos-delay="200">
                     <h4 class="title-serif text-gold">Navigasi</h4>
                     <ul class="nav-list">
-                        <li><a href="#home">Beranda</a></li>
-                        <li><a href="#about">Tentang Kami</a></li>
-                        <li><a href="#projects">Event Kolaborasi</a></li>
+                        <li><a href="/">Beranda</a></li>
+                        <li><a href="/#about">Tentang Kami</a></li>
+                        <li><a href="/layanan/">Layanan</a></li>
+                        <li><a href="/media-partner/">Media Partner</a></li>
+                        <li><a href="/riwayat/">Riwayat Kolaborasi</a></li>
+                        <li><a href="/faq/">FAQ</a></li>
+                        <li><a href="/juri/">Dewan Juri</a></li>
                         <li><a href="/verify/">Verifikasi Kredensial</a></li>
                     </ul>
                 </div>
@@ -509,7 +627,7 @@
                     <h4 class="title-serif text-gold">Hubungi Kami</h4>
                     <ul class="contact-list">
                         <li>
-                            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=pusatbisnisnasional@gmail.com" target="_blank" rel="noopener noreferrer" class="contact-link">
+                            <a href="mailto:pusatbisnisnasional@gmail.com" class="contact-link">
                                 <div class="contact-icon"><i class="fas fa-envelope"></i></div>
                                 <span id="teks-email">pusatbisnisnasional@gmail.com</span>
                             </a>
@@ -542,7 +660,7 @@
                 </div>
                 
                 <div class="footer-social-mini">
-                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=pusatbisnisnasional@gmail.com" target="_blank" rel="noopener noreferrer"><i class="fas fa-envelope"></i></a>
+                    <a href="mailto:pusatbisnisnasional@gmail.com"><i class="fas fa-envelope"></i></a>
                     <a href="https://www.instagram.com/pusbisnas/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
@@ -554,6 +672,8 @@
     <script src="js/institutional.js"></script>
     <script src="js/archive-more.js"></script>
     <script src="js/juri-home.js" defer></script>
+    <script src="js/sdgs.js" defer></script>
+    <script>(function(){var m={"#services":"/layanan/","#media-partner":"/media-partner/","#projects":"/riwayat/"},t=m[location.hash];if(t)location.replace(t);})();</script>
 
     <!-- ============================================== -->
     <!-- SCRIPT FIREBASE UNTUK CMS PUSBISNAS -->

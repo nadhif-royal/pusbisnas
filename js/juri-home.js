@@ -18,12 +18,14 @@
         var a = el('article', 'jh-card');
         var src = localPath(j.foto);
         if (src) {
+            var ph = el('div', 'jh-photo img-wait');
             var img = document.createElement('img');
             img.src = src;
             img.alt = 'Foto ' + (j.nama || 'juri');
             img.width = 600; img.height = 750;
-            img.loading = 'lazy'; img.decoding = 'async';
-            var ph = el('div', 'jh-photo');
+            img.decoding = 'async';
+            img.addEventListener('load', function () { ph.classList.add('is-loaded'); });
+            img.addEventListener('error', function () { ph.classList.add('is-loaded'); });
             ph.appendChild(img);
             a.appendChild(ph);
         }

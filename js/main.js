@@ -38,16 +38,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 const countersInArea = entry.target.querySelectorAll('.counter');
                 
                 countersInArea.forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+                    const inc = target / speed;
+                    let count = 0;
+                    const fmt = (n) => n.toLocaleString('id-ID');
                     const updateCount = () => {
-                        const target = +counter.getAttribute('data-target');
-                        const count = +counter.innerText;
-                        const inc = target / speed;
-
                         if (count < target) {
-                            counter.innerText = Math.ceil(count + inc);
+                            count = Math.min(target, Math.ceil(count + inc));
+                            counter.innerText = fmt(count);
                             setTimeout(updateCount, 15);
                         } else {
-                            counter.innerText = target;
+                            counter.innerText = fmt(target);
                         }
                     };
                     updateCount();

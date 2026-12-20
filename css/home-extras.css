@@ -103,7 +103,7 @@ body.light-mode .vc-section { background: none; }
 .jh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 380px)); gap: 22px; justify-content: center; }
 .jh-card { display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; background: var(--glass-bg); border: 1px solid var(--glass-border); transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
 .jh-card:hover, .jh-card:focus-within { transform: translateY(-4px); border-color: var(--gold-main); box-shadow: 0 14px 34px rgba(200, 157, 40, .14); }
-.jh-photo { overflow: hidden; background: #fff; }
+.jh-photo { overflow: hidden; background: rgba(148,163,184,.14); aspect-ratio: 1 / 1; }
 .jh-card img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: top; transition: transform .6s ease; }
 .jh-card:hover img, .jh-card:focus-within img { transform: scale(1.03); }
 .jh-body { padding: 20px 22px 24px; }

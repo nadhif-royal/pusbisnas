@@ -6,6 +6,17 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/fireba
 import { getFirestore, doc, getDoc, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
 import { sortOngoing, sortArsip } from "./ongoing-order.js";
 
+// Cache lokal (stale-while-revalidate): kunjungan berikutnya langsung menampilkan data terakhir,
+// lalu diperbarui senyap begitu data Firestore tiba.
+const CACHE_PREFIX = "pusbisnas_cms_v1_";
+function cacheGet(key) {
+    try { const v = localStorage.getItem(CACHE_PREFIX + key); return v ? JSON.parse(v) : null; } catch (e) { return null; }
+}
+function cacheSet(key, value) {
+    try { localStorage.setItem(CACHE_PREFIX + key, JSON.stringify(value)); } catch (e) { /* kuota penuh / mode privat */ }
+}
+const fmtNum = (n) => (typeof n === "number" && isFinite(n)) ? n.toLocaleString("id-ID") : n;
+
 const firebaseConfig = {
     apiKey: "AIzaSyARWa3rTSLxoaLBqYT09URuHuUyhH0SkJE",
     authDomain: "pusbisnas-cms.firebaseapp.com",
@@ -82,25 +93,17 @@ async function loadOngoingCompetitions() {
 
     if (gridKontainer && modalKontainer) {
         try {
-            const querySnapshot = await getDocs(collection(db, "ongoing_competitions"));
-            gridKontainer.innerHTML = ""; 
-            modalKontainer.innerHTML = ""; 
+            const renderOngoing = (ongoingData) => {
+            const gridParts = [];
+            const modalParts = [];
 
-            // Tarik data ke dalam Array agar bisa kita urutkan secara manual (Client-Side)
-            let ongoingData = [];
-            querySnapshot.forEach(doc => ongoingData.push({ id: doc.id, ...doc.data() }));
-
-            // SORTING LOGIC: urutan manual dari admin dulu, sisanya Buka -> Segera Hadir -> Ditutup -> Berakhir.
-            // Aturan ada di js/ongoing-order.js (dipakai juga oleh preview di dashboard admin).
-            ongoingData = sortOngoing(ongoingData);
-
-            ongoingData.forEach((data) => {
+            ongoingData.forEach((data, idx) => {
                 // 1. RAKIT HTML KARTU LOMBA
                 const cardHTML = `
                 <div class="poster-card" data-aos="fade-up" data-aos-duration="800">
-                    <div class="poster-img-wrapper">
+                    <div class="poster-img-wrapper img-wait">
                         <div class="status-tag-img">${data.status || ''}</div>
-                        <img src="${data.image_url || ''}" alt="Poster ${data.title || ''}" class="poster-img">
+                        <img src="${data.image_url || ''}" alt="Poster ${data.title || ''}" class="poster-img" decoding="async" ${idx < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} onload="this.parentNode.classList.add('is-loaded')" onerror="this.style.visibility='hidden';this.parentNode.classList.add('is-loaded')">
                     </div>
                     <div class="poster-content">
                         <span class="tag" style="font-size: 0.75rem; margin-bottom: 10px; display: inline-block;">${data.tag || ''}</span>
@@ -113,7 +116,7 @@ async function loadOngoingCompetitions() {
                     </div>
                 </div>
                 `;
-                gridKontainer.innerHTML += cardHTML;
+                gridParts.push(cardHTML);
 
                 // 2. RAKIT HTML POP-UP MODAL
                 if (data.modal_title) {
@@ -121,8 +124,8 @@ async function loadOngoingCompetitions() {
                     let logosHTML = '';
                     if (data.modal_logo1 || data.modal_logo2) {
                         logosHTML = `<div class="modal-header-logos">`;
-                        if (data.modal_logo1) logosHTML += `<img src="${data.modal_logo1}" alt="Logo 1">`;
-                        if (data.modal_logo2) logosHTML += `<img src="${data.modal_logo2}" alt="Logo 2">`;
+                        if (data.modal_logo1) logosHTML += `<img src="${data.modal_logo1}" alt="Logo 1" loading="lazy" decoding="async" onerror="this.remove()">`;
+                        if (data.modal_logo2) logosHTML += `<img src="${data.modal_logo2}" alt="Logo 2" loading="lazy" decoding="async" onerror="this.remove()">`;
                         logosHTML += `</div>`;
                     }
 
@@ -139,7 +142,7 @@ async function loadOngoingCompetitions() {
                             <div class="modal-body">
                                 <div class="modal-split">
                                     <div class="modal-left">
-                                        <img src="${data.image_url}" alt="Poster ${data.modal_title}">
+                                        <img src="${data.image_url}" alt="Poster ${data.modal_title}" loading="lazy" decoding="async">
                                     </div>
                                     <div class="modal-right">
                                         <div class="modal-section">
@@ -184,12 +187,29 @@ async function loadOngoingCompetitions() {
                         </div>
                     </div>
                     `;
-                    modalKontainer.innerHTML += modalHTML;
+                    modalParts.push(modalHTML);
                 }
             });
+            gridKontainer.innerHTML = gridParts.join("");
+            modalKontainer.innerHTML = modalParts.join("");
+            };
+
+            // 1) tampilkan cache terakhir dulu (jika ada), 2) ambil data terbaru dan perbarui bila berbeda
+            const cached = cacheGet("ongoing");
+            if (cached) renderOngoing(cached);
+
+            const querySnapshot = await getDocs(collection(db, "ongoing_competitions"));
+            let ongoingData = [];
+            querySnapshot.forEach(doc => ongoingData.push({ id: doc.id, ...doc.data() }));
+            // SORTING LOGIC: urutan manual dari admin dulu, sisanya Buka -> Segera Hadir -> Ditutup -> Berakhir.
+            // Aturan ada di js/ongoing-order.js (dipakai juga oleh preview di dashboard admin).
+            ongoingData = sortOngoing(ongoingData);
+            if (!cached || JSON.stringify(cached) !== JSON.stringify(ongoingData)) renderOngoing(ongoingData);
+            cacheSet("ongoing", ongoingData);
             console.log("CMS: Data 'Ongoing Competitions' diurutkan berdasarkan Status!");
         } catch (error) {
             console.error("Gagal menarik data Ongoing:", error);
+            if (!gridKontainer.querySelector(".poster-card")) gridKontainer.innerHTML = '<p class="cms-error">Data kompetisi belum bisa dimuat. Periksa koneksi, lalu muat ulang halaman.</p>';
         }
     }
 }
@@ -204,16 +224,8 @@ async function loadArchivedProjects() {
         try {
             // BUG FIX: Kita cabut fungsi orderBy dari server untuk menghindari Bug Mixed Data Types.
             // Kita tarik mentah, lalu kita konversi dan urutkan di dalam memori browser!
-            const querySnapshot = await getDocs(collection(db, "completed_projects"));
-            
-            arsipKontainer.innerHTML = ""; 
-            
-            let arsipData = [];
-            querySnapshot.forEach(doc => arsipData.push({ id: doc.id, ...doc.data() }));
-
-            // SORTING LOGIC: order terkecil di atas (aturan di js/ongoing-order.js, dikelola lewat panel Atur Urutan di admin).
-            arsipData = sortArsip(arsipData);
-
+            const renderArsip = (arsipData) => {
+            const arsipParts = [];
             arsipData.forEach((data) => {
                 const hasStats = data.stat1_num || data.stat2_num;
                 
@@ -232,8 +244,8 @@ async function loadArchivedProjects() {
                     <div class="project-grid" ${gridStyle}>
                         <div class="project-brand" data-aos="fade-right" data-aos-delay="200" ${brandMargin}>
                             <div class="logo-box-light project-logos" ${centerStyle}>
-                                ${data.logo1_url ? `<img src="${data.logo1_url}" alt="Logo" class="project-logo">` : ''}
-                                ${data.logo2_url ? `<img src="${data.logo2_url}" alt="Logo" class="project-logo">` : ''}
+                                ${data.logo1_url ? `<img src="${data.logo1_url}" alt="Logo" class="project-logo" loading="lazy" decoding="async" onerror="this.remove()">` : ''}
+                                ${data.logo2_url ? `<img src="${data.logo2_url}" alt="Logo" class="project-logo" loading="lazy" decoding="async" onerror="this.remove()">` : ''}
                             </div>
                             
                             <h3 class="title-serif text-muted-gold">${data.title || ''}</h3>
@@ -258,8 +270,9 @@ async function loadArchivedProjects() {
                     </div>
                 </div>
                 `;
-                arsipKontainer.innerHTML += arsipHTML;
+                arsipParts.push(arsipHTML);
             });
+            arsipKontainer.innerHTML = arsipParts.join("");
 
             // SULAP 2: Mesin Animasi Angka Berbasis Scroll (Intersection Observer)
             const triggerAreas = arsipKontainer.querySelectorAll('.counter-trigger-area');
@@ -278,10 +291,10 @@ async function loadArchivedProjects() {
                             const updateCounter = () => {
                                 currentCount += increment;
                                 if (currentCount < target) {
-                                    counter.innerText = Math.ceil(currentCount);
+                                    counter.innerText = fmtNum(Math.ceil(currentCount));
                                     setTimeout(updateCounter, 16);
                                 } else {
-                                    counter.innerText = target;
+                                    counter.innerText = fmtNum(target);
                                 }
                             };
                             updateCounter();
@@ -295,9 +308,23 @@ async function loadArchivedProjects() {
                 firebaseObserver.observe(area);
             });
 
+            };
+
+            const cachedArsip = cacheGet("arsip");
+            if (cachedArsip) renderArsip(cachedArsip);
+
+            const querySnapshot = await getDocs(collection(db, "completed_projects"));
+            let arsipData = [];
+            querySnapshot.forEach(doc => arsipData.push({ id: doc.id, ...doc.data() }));
+            // SORTING LOGIC: order terkecil di atas (aturan di js/ongoing-order.js, dikelola lewat panel Atur Urutan di admin).
+            arsipData = sortArsip(arsipData);
+            if (!cachedArsip || JSON.stringify(cachedArsip) !== JSON.stringify(arsipData)) renderArsip(arsipData);
+            cacheSet("arsip", arsipData);
+
             console.log("CMS: Bug Urutan Arsip Berhasil Diperbaiki (Client-Side Sorting)!");
         } catch (error) {
             console.error("Gagal menarik data Arsip Event:", error);
+            if (!arsipKontainer.querySelector(".completed-card")) arsipKontainer.innerHTML = '<p class="cms-error">Arsip belum bisa dimuat. Periksa koneksi, lalu muat ulang halaman.</p>';
         }
     }
 }

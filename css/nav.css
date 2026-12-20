@@ -63,3 +63,6 @@ html.light .snav-theme .i-moon, body.light-mode .snav-theme .i-moon { display: b
 }
 @media (min-width: 992px) { .snav-tools { display: flex; align-items: center; } }
 @media (prefers-reduced-motion: reduce) { .site-nav *, .skip-link { transition: none !important; } }
+
+/* tautan anchor tidak tertutup navbar tetap */
+html { scroll-padding-top: 84px; }
