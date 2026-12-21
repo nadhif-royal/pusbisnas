@@ -27,6 +27,21 @@ MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli",
           "Agustus", "September", "Oktober", "November", "Desember"]
 
 
+ACCENTS = {"gold": "#E5C365", "silver": "#C0C0C0", "bronze": "#CD7F32",
+           "special": "#10B981", "participant": "#60A5FA"}
+
+# Tombol dan dialog kartu bagikan. Tombol tersembunyi sampai js/share-card.js aktif.
+SHARE_UI = """<button class="btn ghost" type="button" id="share-open" hidden><svg viewBox="0 0 24 24" aria-hidden="true" class="ic-line"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 16-5-5-8 8"/></svg>Buat kartu bagikan</button>
+        <dialog id="share-dialog" aria-labelledby="share-title">
+          <div class="share-head"><h2 id="share-title">Kartu bagikan</h2><button class="share-x" type="button" data-close aria-label="Tutup">&times;</button></div>
+          <div class="share-formats" role="group" aria-label="Format kartu"><button type="button" class="tab active" data-format="feed" aria-pressed="true">Feed 4:5</button><button type="button" class="tab" data-format="story" aria-pressed="false">Story 9:16</button></div>
+          <div class="share-preview"><canvas id="share-canvas" width="1080" height="1350" aria-label="Pratinjau kartu bagikan"></canvas></div>
+          <p class="share-note">Kartu dibuat di perangkat Anda. Tidak ada data yang dikirim ke server.</p>
+          <div class="share-actions"><button class="btn solid" type="button" id="share-download">Unduh kartu</button><button class="btn ghost" type="button" id="share-native" hidden>Bagikan</button><button class="btn ghost" type="button" id="share-caption">Salin caption</button></div>
+          <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+        </dialog>"""
+
+
 def fail(msg):
     sys.exit("GAGAL: " + msg)
 
@@ -176,6 +191,17 @@ def render(cfg, row, tier, badge, shown):
     items = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in details if v and k not in hidden)
     robots = "" if cfg["tiers"][tier]["public_directory"] else '<meta name="robots" content="noindex">'
 
+    tags = " ".join(cfg.get("share_hashtags", [])[:5])
+    verb = "menjadi" if tier == "participant" else "meraih"
+    caption = (f"Senang mengabarkan: saya {verb} {award} di {cfg['label']} oleh {cfg['issuer']}. "
+               f"Kredensial resmi bisa dicek di {url} {tags}").strip()
+    share_attrs = (f'data-share-id="{e(cid)}" data-share-name="{e(row["nama_lengkap"])}" '
+                   f'data-share-award="{e(award)}" data-share-event="{e(cfg["label"])}" '
+                   f'data-share-url="{e(url)}" data-share-badge="{e(shown or "")}" '
+                   f'data-share-accent="{ACCENTS[tier]}" data-share-caption="{e(caption)}"')
+    share_ui = SHARE_UI if shown else ""
+    share_js = '\n<script src="/js/share-card.js" defer></script>' if shown else ""
+
     collab = (f", berkolaborasi dengan {e(cfg['collaborator'])}"
               if cfg.get("collaborator") else "")
 
@@ -205,7 +231,7 @@ def render(cfg, row, tier, badge, shown):
   <a class="toplink" href="/verify/">Direktori kredensial</a>
 </header>
 <main class="wrap">
-  <article class="credential tier-{e(tier)}">
+  <article class="credential tier-{e(tier)}" {share_attrs}>
     <div class="credential-art">{image}</div>
     <div class="credential-body">
       <p class="status">Kredensial resmi terverifikasi</p>
@@ -217,12 +243,13 @@ def render(cfg, row, tier, badge, shown):
         <a class="btn solid" href="{e(linkedin)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic-fill"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>Add to LinkedIn Profile</a>
         {download}
         <button class="btn ghost" type="button" data-copy="{e(url)}"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic-line"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Salin tautan</button>
+        {share_ui}
       </div>
     </div>
   </article>
   <p class="issuer">Diterbitkan oleh {e(cfg['issuer'])} (NIB {e(cfg['nib'])}){collab}.</p>
 </main>
-<script src="/js/verify.js"></script>
+<script src="/js/verify.js"></script>{share_js}
 </body>
 </html>
 """
