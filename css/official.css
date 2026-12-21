@@ -1,0 +1,10 @@
+/* Penanda event resmi Pusbisnas (Ongoing) dan dua laci Arsip */
+.poster-card { position: relative; }
+.poster-card.is-official { border: 2px solid var(--gold-main); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold-main) 18%, transparent), 0 14px 34px rgba(200, 157, 40, .18); }
+.official-pin { position: absolute; z-index: 3; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: .72rem; font-weight: 700; letter-spacing: .04em; color: #1a1405; background: linear-gradient(135deg, #e8c766, #c89d28); box-shadow: 0 4px 12px rgba(0,0,0,.3); }
+.official-pin i { transform: rotate(35deg); }
+.arsip-group-head { margin: 36px 0 18px; padding-left: 14px; border-left: 4px solid var(--gold-main); }
+.arsip-group-head:first-child { margin-top: 0; }
+.arsip-group-head h3 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.5rem; color: var(--text-main); }
+.arsip-group-head h3 i { color: var(--gold-main); margin-right: 8px; font-size: 1.1rem; }
+.arsip-group-head p { margin: 4px 0 0; font-size: .9rem; color: var(--text-muted); }

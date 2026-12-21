@@ -112,3 +112,6 @@ body.light-mode .faq-contact a { color: var(--gold-ink, #8a6a12); }
 #faq-preview, .institutions-section, #juri-home { content-visibility: auto; contain-intrinsic-size: auto 600px; }
 
 #sdg-title, .sdg-head h2 { text-wrap: balance; }
+
+.vc-highlight { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; font-size: .85rem; line-height: 1.5; color: var(--text-main); background: color-mix(in srgb, var(--gold-main) 12%, transparent); border: 1px solid color-mix(in srgb, var(--gold-main) 45%, transparent); }
+.vc-highlight i { color: var(--gold-main); margin-right: 6px; }

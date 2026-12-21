@@ -100,7 +100,8 @@ async function loadOngoingCompetitions() {
             ongoingData.forEach((data, idx) => {
                 // 1. RAKIT HTML KARTU LOMBA
                 const cardHTML = `
-                <div class="poster-card" data-aos="fade-up" data-aos-duration="800">
+                <div class="poster-card${data.kemitraan === 'official' ? ' is-official' : ''}" data-aos="fade-up" data-aos-duration="800">
+                    ${data.kemitraan === 'official' ? '<div class="official-pin" title="Diselenggarakan atau dinaungi Pusbisnas"><i class="fas fa-thumbtack" aria-hidden="true"></i> Official Pusbisnas</div>' : ''}
                     <div class="poster-img-wrapper img-wait">
                         <div class="status-tag-img">${data.status || ''}</div>
                         <img src="${data.image_url || ''}" alt="Poster ${data.title || ''}" class="poster-img" decoding="async" ${idx < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} onload="this.parentNode.classList.add('is-loaded')" onerror="this.style.visibility='hidden';this.parentNode.classList.add('is-loaded')">
@@ -226,7 +227,19 @@ async function loadArchivedProjects() {
             // Kita tarik mentah, lalu kita konversi dan urutkan di dalam memori browser!
             const renderArsip = (arsipData) => {
             const arsipParts = [];
-            arsipData.forEach((data) => {
+            // Dua laci: Diselenggarakan Pusbisnas dulu, lalu Media Partner (urutan di dalam laci tetap mengikuti urutan admin)
+            const isOff = (d) => d.kemitraan === 'official';
+            const offList = arsipData.filter(isOff);
+            const medList = arsipData.filter((d) => !isOff(d));
+            const heading = (icon, title, note) => `<div class="arsip-group-head"><h3><i class="${icon}" aria-hidden="true"></i> ${title}</h3><p>${note}</p></div>`;
+            const ordered = [];
+            if (offList.length) ordered.push({ head: heading('fas fa-thumbtack', 'Diselenggarakan Pusbisnas', 'Event yang diselenggarakan atau dinaungi langsung oleh Pusbisnas.') });
+            offList.forEach((d) => ordered.push({ d }));
+            if (medList.length) ordered.push({ head: heading('fas fa-bullhorn', 'Media Partner', 'Event pihak lain yang kami bantu publikasikan.') });
+            medList.forEach((d) => ordered.push({ d }));
+            ordered.forEach((it) => {
+                if (it.head) { arsipParts.push(it.head); return; }
+                const data = it.d;
                 const hasStats = data.stat1_num || data.stat2_num;
                 
                 const gridStyle = hasStats ? "" : `style="grid-template-columns: 1fr; text-align: center;"`;
