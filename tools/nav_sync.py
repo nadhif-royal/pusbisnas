@@ -21,6 +21,7 @@ PAGES = [
     ('media-partner/index.html', '/media-partner/#main', False),
     ('riwayat/index.html', '/riwayat/#main', True),
     ('faq/index.html', '/faq/#main', False),
+    ('nbpc/index.html', '/nbpc/#main', False),
 ]
 
 SPEC = ('<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},'

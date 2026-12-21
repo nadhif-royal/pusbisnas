@@ -140,6 +140,7 @@ window.editData = async (id, collectionType) => {
             // Isi Field Umum (Berlaku untuk Ongoing & Arsip)
             document.getElementById("input-title").value = data.title || "";
             document.getElementById("input-kemitraan").value = data.kemitraan === "official" ? "official" : "medpart";
+            document.getElementById("input-halaman-url").value = data.halaman_url || "";
             document.getElementById("input-modal-theme").value = data.modal_theme || data.desc || "";
             
             // Isi Instagram jika ada
@@ -240,6 +241,7 @@ if (adminForm) {
             let newData = {
                 title: titleValue,
                 kemitraan: document.getElementById("input-kemitraan").value === "official" ? "official" : "medpart",
+                halaman_url: (document.getElementById("input-halaman-url").value || "").trim(),
                 ig1_handle: ig1Handle,
                 ig1_url: ig1Url,
                 ig2_handle: ig2Handle,

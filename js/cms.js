@@ -114,6 +114,7 @@ async function loadOngoingCompetitions() {
                             <span><i class="fas fa-users"></i> ${data.team_type || ''}</span>
                         </div>
                         <button class="btn-detail-card" onclick="openModal('${data.modal_target}')">Lihat Detail <i class="fas fa-arrow-right"></i></button>
+                        ${data.kemitraan === 'official' && /^\/[a-z0-9][a-z0-9\-\/]*$/i.test(data.halaman_url || '') ? `<a class="btn-official-page" href="${data.halaman_url}">Halaman Resmi Kompetisi <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>` : ''}
                     </div>
                 </div>
                 `;

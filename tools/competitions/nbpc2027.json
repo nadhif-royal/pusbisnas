@@ -1,0 +1,73 @@
+{
+  "slug": "nbpc",
+  "published": false,
+  "draft_note": "Draf dari guidebook revisi 14 Des 2026. Cocokkan dengan guidebook final sebelum published=true.",
+  "title": "National Business Plan Competition (NBPC) 2027",
+  "short": "NBPC 2027",
+  "kicker": "Kompetisi Resmi Pusbisnas",
+  "tagline": "Akselerasi Rencana Bisnis Inovatif, Aplikatif, dan Berkelanjutan Menuju Ekosistem Wirausaha Masa Depan Indonesia",
+  "summary": "Kompetisi rencana bisnis nasional untuk pelajar, mahasiswa, dan umum. Satu kategori terbuka, penilaian berbasis rubrik, dan kredensial digital yang bisa diverifikasi.",
+  "deadline": "2027-02-16T23:59:00+07:00",
+  "deadline_label": "Batas pengumpulan karya",
+  "status": "Segera hadir",
+  "ctas": [
+    {"label": "Daftar Sekarang", "href": "https://s.id/PusbisnasNBPC-Pendaftaran", "primary": true},
+    {"label": "Hubungi Panitia", "href": "https://wa.me/628881869180"},
+    {"label": "Ikuti Pengumuman", "href": "https://www.instagram.com/pusbisnas/"}
+  ],
+  "facts": [["Usia", "15 sampai 30 tahun"], ["Tim", "Individu atau 2 sampai 5 orang"], ["Format", "Online, kirim karya"], ["Biaya", "Mulai Rp30.000"]],
+  "eligibility": [
+    ["Pelajar", "SMA/SMK/MA sederajat."],
+    ["Mahasiswa", "D3, D4, S1, dan S2."],
+    ["Umum", "Gap year, fresh graduate, dan masyarakat umum."]
+  ],
+  "rules": [
+    "Satu kategori nasional terbuka (Umum) untuk semua peserta.",
+    "Maksimal 3 proposal berbeda per peserta, masing-masing didaftarkan dan dibayar terpisah.",
+    "Pengumpulan karya penuh secara online, tanpa pitching final.",
+    "Wajib mengikuti @pusbisnas, menyukai dan membagikan poster ke story Instagram dengan menandai akun.",
+    "Karya boleh pernah berkompetisi selama belum pernah juara 1 sampai 3 di kompetisi sejenis tingkat nasional atau internasional, kecuali sudah dikembangkan signifikan.",
+    "AI boleh dipakai untuk riset, brainstorming, dan penyuntingan bahasa."
+  ],
+  "timeline": [
+    ["Gelombang 1 (Early Bird, kuota terbatas)", "4 sampai 17 Januari 2027"],
+    ["Gelombang 2 (Normal)", "18 sampai 31 Januari 2027"],
+    ["Gelombang 3 (Late Bird)", "1 sampai 14 Februari 2027"],
+    ["Perpanjangan pendaftaran", "15 sampai 16 Februari 2027"],
+    ["Batas pengumpulan karya", "16 Februari 2027, 23.59 WIB"],
+    ["Penjurian", "17 sampai 22 Februari 2027"],
+    ["Pengumuman pemenang dan kredensial", "24 Februari 2027"]
+  ],
+  "fees_head": ["Gelombang", "Individu", "Tim"],
+  "fees": [
+    ["Early Bird", "Rp30.000", "Rp35.000"],
+    ["Normal", "Rp40.000", "Rp45.000"],
+    ["Late Bird dan Perpanjangan", "Rp50.000", "Rp55.000"]
+  ],
+  "fees_note": "Biaya per proposal dan tidak dapat dikembalikan, kecuali force majeure. Hadiah uang tunai bersumber dari sponsor, donatur, atau anggaran internal, bukan dari biaya pendaftaran.",
+  "awards": [
+    ["Juara 1 sampai 3", "Uang tunai, e-sertifikat, SK, dan badge Gold."],
+    ["Harapan 1 sampai 3", "E-sertifikat, SK, dan badge Silver."],
+    ["Top 10, 20, dan 30 Finalist", "E-sertifikat dan badge Bronze."],
+    ["Penghargaan khusus", "Best High School, Best of Sub-Theme, Best Innovation, Best Financial Projection, dan Best Proposal Design (badge Special)."]
+  ],
+  "benefits_title": "Untuk semua peserta yang mengirim karya valid",
+  "benefits": [
+    "E-sertifikat dengan ID kredensial unik",
+    "Badge Verified Participant yang bisa ditambahkan ke LinkedIn",
+    "Starter kit: template proposal dan proyeksi keuangan",
+    "Lembar evaluasi dari dewan juri",
+    "Daftar validasi peserta nasional",
+    "Invoice pembayaran"
+  ],
+  "rubric": [["Logika bisnis dan kelayakan finansial", 30], ["Kesesuaian masalah, solusi, dan pasar", 25], ["Inovasi dan keunggulan", 20], ["Skalabilitas dan dampak", 15], ["Struktur dan visual", 10]],
+  "subthemes": ["Teknologi dan AI", "Ekonomi kreatif, pariwisata, dan hiburan", "Agri dan F&B", "Edutech", "Kesehatan dan kebugaran", "Bisnis hijau", "Fintech", "Ritel dan rantai pasok", "Social enterprise", "Lainnya (tidak berhak Best of Sub-Theme)"],
+  "faq": [
+    ["Apakah ada presentasi final?", "Tidak. Penilaian sepenuhnya berdasarkan dokumen proposal yang dikirim."],
+    ["Berapa proposal yang boleh saya kirim?", "Maksimal 3 proposal berbeda. Setiap proposal didaftarkan dan dibayar sendiri."],
+    ["Bagaimana cara memeriksa keaslian sertifikat?", "Masukkan ID kredensial di pusbisnas.com/verify. Setiap e-sertifikat memiliki ID unik."],
+    ["Siapa yang bisa dihubungi jika ada kendala?", "Hubungi panitia lewat WhatsApp (chat saja) atau email pusatbisnisnasional@gmail.com."]
+  ],
+  "transparency": "Diselenggarakan oleh Pusat Bisnis Nasional (NIB 0401260002686). Kredensial peserta dan pemenang dapat diperiksa publik di pusbisnas.com/verify.",
+  "contact": {"wa": "+62 888-1869-180", "email": "pusatbisnisnasional@gmail.com", "ig": "@pusbisnas"}
+}

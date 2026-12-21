@@ -37,3 +37,8 @@ body.light-mode .cta-pair-alt:hover { color: #0B1121; }
 .mp-qr-alt { margin: 8px 0 0; font-size: .82rem; }
 .mp-qr-alt a { color: var(--gold-light, #e5c365); text-decoration: underline; text-underline-offset: 2px; }
 body.light-mode .mp-qr-alt a { color: #8a6a12; }
+
+/* Tombol ke halaman kompetisi sendiri (hanya kartu Official) */
+.btn-official-page { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; min-height: 46px; padding: 0 18px; border-radius: 12px; background: linear-gradient(135deg, #e8c766, #c89d28); color: #1a1405; font-weight: 700; font-size: .9rem; text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; }
+.btn-official-page:hover, .btn-official-page:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(200, 157, 40, .35); }
+.btn-official-page i { font-size: .8rem; }
