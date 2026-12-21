@@ -79,3 +79,17 @@ html.light .sfoot a:hover, body.light-mode .sfoot a:hover, html.light .sfoot a:f
 .sfoot-bottom { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .07); font-size: .8rem; }
 html.light .sfoot-bottom, body.light-mode .sfoot-bottom { border-top-color: rgba(11, 17, 33, .08); }
 @media (max-width: 600px) { .sfoot-bottom { justify-content: center; text-align: center; } .snav-cta { min-height: 44px; } }
+
+/* Polesan gerak: transisi halaman, ganti tema, bayangan navbar, umpan balik tekan */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: 180ms ease-out both vt-out; }
+  ::view-transition-new(root) { animation: 260ms ease-out both vt-in; }
+  @keyframes vt-out { to { opacity: 0; } }
+  @keyframes vt-in { from { opacity: 0; } }
+  html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after { transition: background-color .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease, fill .35s ease !important; }
+  .btn-gold-outline:active, .btn-gold-solid:active, .btn-detail-card:active, .btn-official-page:active, .kp-btn:active, .cta-pair a:active, .archive-btn:active, .btn:active, .snav-cta:active { transform: scale(.97) !important; transition-duration: .08s !important; }
+  .site-nav { transition: box-shadow .3s ease, background-color .3s ease; }
+}
+.site-nav.is-scrolled { box-shadow: 0 8px 28px rgba(0, 0, 0, .35); }
+html.light .site-nav.is-scrolled, body.light-mode .site-nav.is-scrolled { box-shadow: 0 8px 24px rgba(11, 17, 33, .12); }

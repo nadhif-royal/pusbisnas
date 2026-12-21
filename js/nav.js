@@ -84,8 +84,19 @@
     if (themeBtn) themeBtn.addEventListener('click', function () {
         var next = root.classList.contains('light') ? 'dark' : 'light';
         try { localStorage.setItem(KEY, next); } catch (e) { /* mode privat */ }
+        // transisi warna seragam selama ganti tema (kelas dilepas lagi supaya hover biasa tidak terpengaruh)
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            root.classList.add('theme-anim');
+            clearTimeout(window.__themeAnim);
+            window.__themeAnim = setTimeout(function () { root.classList.remove('theme-anim'); }, 450);
+        }
         applyTheme(next);
     });
+
+    // bayangan navbar saat halaman digulir
+    var lastY = -1;
+    function onScroll() { var y = window.scrollY > 8; if (y !== lastY) { lastY = y; nav.classList.toggle('is-scrolled', y); } }
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
     // penanda halaman aktif (href tanpa hash yang cocok dengan path saat ini)
     var path = location.pathname.replace(/index\.html$/, '').replace(/\/+$/, '') || '/';

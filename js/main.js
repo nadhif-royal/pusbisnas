@@ -1,6 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
 
     /* --- 1. Inisialisasi AOS (Animate On Scroll) --- */
+    // jeda bertahap untuk kartu yang sudah ber-AOS di dalam grid (hanya mengisi yang belum punya delay)
+    document.querySelectorAll('.vc-grid, .explore-grid, .sdg-grid, #kompetisi-dinamis').forEach(function (g) {
+        Array.prototype.forEach.call(g.children, function (el, i) {
+            if (el.hasAttribute('data-aos') && !el.hasAttribute('data-aos-delay')) el.setAttribute('data-aos-delay', String((i % 4) * 90));
+        });
+    });
+
     AOS.init({
         once: true,       // Animasi berjalan 1 kali
         offset: 80,       // Mulai animasi 80px sebelum masuk viewport
