@@ -20,3 +20,14 @@ body.light-mode .cta-pair-alt { color: var(--gold-ink, #8a6a12); }
 body.light-mode .cta-pair-alt:hover { color: #0B1121; }
 @media (max-width: 520px) { .cta-pair a { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .cta-pair a { transition: none; } .cta-pair a:hover { transform: none; } }
+
+/* Kartu Value Creation: baris teks dan highlight dibagi lewat subgrid supaya kotak highlight kartu bersebelahan sama tinggi dan sejajar */
+@supports (grid-template-rows: subgrid) {
+  .vc-grid { row-gap: 0; }
+  .vc-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 12px; margin-bottom: 24px; }
+  .vc-card:nth-last-child(-n+2) { margin-bottom: 0; }
+  .vc-card .vc-highlight { margin: 0; align-self: stretch; }
+}
+@media (max-width: 768px) {
+  @supports (grid-template-rows: subgrid) { .vc-card:nth-last-child(2) { margin-bottom: 24px; } }
+}
