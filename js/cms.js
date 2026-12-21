@@ -233,7 +233,7 @@ async function loadArchivedProjects() {
             const medList = arsipData.filter((d) => !isOff(d));
             const heading = (icon, title, note) => `<div class="arsip-group-head"><h3><i class="${icon}" aria-hidden="true"></i> ${title}</h3><p>${note}</p></div>`;
             const ordered = [];
-            if (offList.length) ordered.push({ head: heading('fas fa-thumbtack', 'Diselenggarakan &amp; Kerja Sama Resmi', 'Event yang diselenggarakan, dinaungi, atau dijalankan lewat kerja sama resmi dengan Pusbisnas.') });
+            if (offList.length) ordered.push({ head: heading('fas fa-thumbtack', 'Diselenggarakan, Dinaungi, &amp; Kerja Sama Resmi', 'Event yang diselenggarakan, dinaungi, atau dijalankan lewat kerja sama resmi dengan Pusbisnas.') });
             offList.forEach((d) => ordered.push({ d }));
             if (medList.length) ordered.push({ head: heading('fas fa-bullhorn', 'Media Partner', 'Event pihak lain yang kami bantu publikasikan.') });
             medList.forEach((d) => ordered.push({ d }));
