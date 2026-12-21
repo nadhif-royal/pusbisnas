@@ -1,12 +1,11 @@
-// "Riwayat Event Kolaborasi": tampilkan 3 event teratas, sisanya muncul setelah tombol diklik.
+// "Riwayat Event Kolaborasi": tampilkan 5 event teratas per laci, sisanya muncul setelah tombol diklik.
 // Kartu dirender js/cms.js dari Firestore; file ini hanya mengamati hasilnya dan TIDAK mengubah cms.js.
 // Kartu yang disembunyikan memakai display:none, jadi counter angka dan animasi AOS di dalamnya baru jalan saat dibuka.
 (function () {
     'use strict';
-    var MIN_VISIBLE = 3;
-    var box = document.getElementById('arsip-dinamis');
+    var VISIBLE = 5;
+    var box = document.getElementById("arsip-dinamis");
     if (!box) return;
-    var expanded = false;
     var scheduled = false;
     var NS = 'http://www.w3.org/2000/svg';
 
@@ -57,79 +56,58 @@
         if (window.AOS && typeof window.AOS.refreshHard === 'function') window.AOS.refreshHard();
     }
 
-    function heads() { return [].slice.call(box.children).filter(function (n) { return n.classList.contains('arsip-group-head'); }); }
-    // Jumlah kartu yang tampil: minimal 3, dan semua event di laci pertama (Official) selalu tampil
-    function visibleCount(list) {
-        var first = box.querySelector('.arsip-group-head');
-        var second = first ? heads()[1] : null;
-        var n = 0;
-        if (second) { list.forEach(function (c) { if (c.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING) n++; }); }
-        return Math.max(MIN_VISIBLE, n);
-    }
-    // Judul laci disembunyikan bila semua kartu di bawahnya tersembunyi
-    function syncHeads() {
-        heads().forEach(function (h) {
-            var n = h.nextElementSibling, any = false;
-            while (n && !n.classList.contains('arsip-group-head')) { if (n.classList.contains('project-card') && !n.classList.contains('is-archive-hidden')) any = true; n = n.nextElementSibling; }
-            h.classList.toggle('is-archive-hidden', !any);
-        });
-    }
+    function kids() { return [].slice.call(box.children); }
 
-    function cards() { return [].slice.call(box.children).filter(function (n) { return n.classList.contains('project-card'); }); }
+    // Kelompokkan anak #arsip-dinamis per laci: tiap judul laci (.arsip-group-head) memulai kelompok baru.
+    // Tanpa judul laci, semua kartu dianggap satu kelompok.
+    function groups() {
+        var out = [], cur = { head: null, cards: [] };
+        kids().forEach(function (n) {
+            if (n.classList.contains('arsip-group-head')) {
+                if (cur.head || cur.cards.length) out.push(cur);
+                cur = { head: n, cards: [] };
+            } else if (n.classList.contains('project-card')) cur.cards.push(n);
+        });
+        if (cur.head || cur.cards.length) out.push(cur);
+        return out;
+    }
+    function keyOf(g) { return g.head ? g.head.textContent.trim() : '_'; }
+    var open = {};
 
     function apply() {
         scheduled = false;
-        var list = cards();
-        var more = box.querySelector('.archive-more');
-        var less = box.querySelector('.archive-less');
-        var VISIBLE = visibleCount(list);
-        if (list.length <= VISIBLE) { if (more) more.remove(); if (less) less.remove(); syncHeads(); return; }
-
-        var hidden = list.slice(VISIBLE);
-        if (!expanded) {
-            var changed = false;
-            hidden.forEach(function (c) { if (!c.classList.contains('is-archive-hidden')) { stash(c); c.classList.add('is-archive-hidden'); changed = true; } });
-            if (changed) refreshAOS();
-            if (less) less.remove();
-            if (!more) {
-                more = document.createElement('div');
+        mo.disconnect();
+        [].slice.call(box.querySelectorAll('.archive-more, .archive-less')).forEach(function (n) { n.remove(); });
+        var changed = false;
+        groups().forEach(function (g) {
+            var key = keyOf(g);
+            if (g.cards.length <= VISIBLE) { g.cards.forEach(function (c) { if (c.classList.contains('is-archive-hidden')) { unstash(c); c.classList.remove('is-archive-hidden'); changed = true; } }); return; }
+            var hidden = g.cards.slice(VISIBLE);
+            if (open[key]) {
+                g.cards.forEach(function (c) { if (c.classList.contains('is-archive-hidden')) { unstash(c); c.classList.remove('is-archive-hidden'); changed = true; } });
+                var less = document.createElement('div');
+                less.className = 'archive-less';
+                less.appendChild(button('Tampilkan Lebih Sedikit', true, function () { open[key] = false; apply(); refreshAOS(); if (g.head) g.head.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+                g.cards[g.cards.length - 1].after(less);
+            } else {
+                hidden.forEach(function (c) { if (!c.classList.contains('is-archive-hidden')) { stash(c); c.classList.add('is-archive-hidden'); changed = true; } });
+                var more = document.createElement('div');
                 more.className = 'archive-more';
-                more.appendChild(button('Lihat ' + hidden.length + ' Event Lainnya', false, expand));
-                list[VISIBLE - 1].after(more);
+                more.appendChild(button('Lihat ' + hidden.length + ' Event Lainnya', false, function () { open[key] = true; apply(); refreshAOS(); }));
+                g.cards[VISIBLE - 1].after(more);
             }
-        }
-        syncHeads();
+        });
+        if (changed) refreshAOS();
+        observe();
     }
 
-    function expand() {
-        expanded = true;
-        var list = cards();
-        var more = box.querySelector('.archive-more');
-        if (more) more.remove();
-        list.forEach(function (c) { unstash(c); c.classList.remove('is-archive-hidden'); });
-        syncHeads();
-        refreshAOS();
-        var less = document.createElement('div');
-        less.className = 'archive-less';
-        less.appendChild(button('Tampilkan Lebih Sedikit', true, collapse));
-        box.appendChild(less);
-    }
-
-    function collapse() {
-        expanded = false;
-        var less = box.querySelector('.archive-less');
-        if (less) less.remove();
-        apply();
-        refreshAOS();
-        var sec = document.getElementById('projects');
-        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    new MutationObserver(function () {
+    var mo = new MutationObserver(function () {
         if (scheduled) return;
         scheduled = true;
         requestAnimationFrame(apply);
-    }).observe(box, { childList: true });
+    });
+    function observe() { mo.observe(box, { childList: true }); }
+    observe();
     apply();
     // Gambar/font yang selesai dimuat belakangan juga mengubah tinggi halaman
     window.addEventListener('load', refreshAOS);
