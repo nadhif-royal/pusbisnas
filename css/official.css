@@ -8,3 +8,15 @@
 .arsip-group-head h3 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.5rem; color: var(--text-main); }
 .arsip-group-head h3 i { color: var(--gold-main); margin-right: 8px; font-size: 1.1rem; }
 .arsip-group-head p { margin: 4px 0 0; font-size: .9rem; color: var(--text-muted); }
+
+/* Pasangan tombol di bawah Ongoing Competitions */
+.cta-pair { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 50px 0 10px; }
+.cta-pair a { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 30px; border-radius: 50px; font-weight: 600; font-size: .98rem; text-decoration: none; transition: transform .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease; }
+.cta-pair-main { background: linear-gradient(135deg, #e8c766, #c89d28); color: #1a1405; border: 1px solid transparent; }
+.cta-pair-alt { background: transparent; color: var(--gold-light); border: 1px solid var(--gold-main); }
+.cta-pair a:hover, .cta-pair a:focus-visible { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(200, 157, 40, .28); }
+.cta-pair-alt:hover, .cta-pair-alt:focus-visible { background: var(--gold-main); color: #0B1121; }
+body.light-mode .cta-pair-alt { color: var(--gold-ink, #8a6a12); }
+body.light-mode .cta-pair-alt:hover { color: #0B1121; }
+@media (max-width: 520px) { .cta-pair a { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .cta-pair a { transition: none; } .cta-pair a:hover { transform: none; } }

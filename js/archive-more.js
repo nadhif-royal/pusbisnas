@@ -3,7 +3,7 @@
 // Kartu yang disembunyikan memakai display:none, jadi counter angka dan animasi AOS di dalamnya baru jalan saat dibuka.
 (function () {
     'use strict';
-    var VISIBLE = 3;
+    var MIN_VISIBLE = 3;
     var box = document.getElementById('arsip-dinamis');
     if (!box) return;
     var expanded = false;
@@ -57,6 +57,24 @@
         if (window.AOS && typeof window.AOS.refreshHard === 'function') window.AOS.refreshHard();
     }
 
+    function heads() { return [].slice.call(box.children).filter(function (n) { return n.classList.contains('arsip-group-head'); }); }
+    // Jumlah kartu yang tampil: minimal 3, dan semua event di laci pertama (Official) selalu tampil
+    function visibleCount(list) {
+        var first = box.querySelector('.arsip-group-head');
+        var second = first ? heads()[1] : null;
+        var n = 0;
+        if (second) { list.forEach(function (c) { if (c.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING) n++; }); }
+        return Math.max(MIN_VISIBLE, n);
+    }
+    // Judul laci disembunyikan bila semua kartu di bawahnya tersembunyi
+    function syncHeads() {
+        heads().forEach(function (h) {
+            var n = h.nextElementSibling, any = false;
+            while (n && !n.classList.contains('arsip-group-head')) { if (n.classList.contains('project-card') && !n.classList.contains('is-archive-hidden')) any = true; n = n.nextElementSibling; }
+            h.classList.toggle('is-archive-hidden', !any);
+        });
+    }
+
     function cards() { return [].slice.call(box.children).filter(function (n) { return n.classList.contains('project-card'); }); }
 
     function apply() {
@@ -64,7 +82,8 @@
         var list = cards();
         var more = box.querySelector('.archive-more');
         var less = box.querySelector('.archive-less');
-        if (list.length <= VISIBLE) { if (more) more.remove(); if (less) less.remove(); return; }
+        var VISIBLE = visibleCount(list);
+        if (list.length <= VISIBLE) { if (more) more.remove(); if (less) less.remove(); syncHeads(); return; }
 
         var hidden = list.slice(VISIBLE);
         if (!expanded) {
@@ -79,6 +98,7 @@
                 list[VISIBLE - 1].after(more);
             }
         }
+        syncHeads();
     }
 
     function expand() {
@@ -86,7 +106,8 @@
         var list = cards();
         var more = box.querySelector('.archive-more');
         if (more) more.remove();
-        list.slice(VISIBLE).forEach(function (c) { unstash(c); c.classList.remove('is-archive-hidden'); });
+        list.forEach(function (c) { unstash(c); c.classList.remove('is-archive-hidden'); });
+        syncHeads();
         refreshAOS();
         var less = document.createElement('div');
         less.className = 'archive-less';
