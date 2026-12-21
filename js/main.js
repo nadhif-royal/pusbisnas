@@ -481,3 +481,21 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+// Reveal ringan untuk bagian yang tidak memakai AOS (Value Creation, Jelajahi): aman bila JS/Observer gagal
+(function () {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var groups = ['.vc-head', '.vc-grid', '.explore-grid'];
+    var targets = [];
+    document.querySelectorAll(groups.join(',')).forEach(function (g) {
+        var kids = g.matches('.vc-head') ? g.children : g.children;
+        Array.prototype.forEach.call(kids, function (el, i) { el.style.setProperty('--rv-d', (i % 4) * 90 + 'ms'); targets.push(el); });
+    });
+    if (!targets.length) return;
+    var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('rv-in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    targets.forEach(function (el) { el.classList.add('rv'); io.observe(el); });
+    // pengaman: jika karena sebab apa pun belum tampil dalam 4 detik, tampilkan semua
+    setTimeout(function () { targets.forEach(function (el) { el.classList.add('rv-in'); }); }, 4000);
+})();

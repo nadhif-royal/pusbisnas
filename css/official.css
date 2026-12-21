@@ -42,3 +42,9 @@ body.light-mode .mp-qr-alt a { color: #8a6a12; }
 .btn-official-page { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; min-height: 46px; padding: 0 18px; border-radius: 12px; background: linear-gradient(135deg, #e8c766, #c89d28); color: #1a1405; font-weight: 700; font-size: .9rem; text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; }
 .btn-official-page:hover, .btn-official-page:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(200, 157, 40, .35); }
 .btn-official-page i { font-size: .8rem; }
+
+/* Reveal ringan (tanpa AOS): elemen tetap terlihat bila JS atau IntersectionObserver tidak ada */
+@media (prefers-reduced-motion: no-preference) {
+  .rv { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.22, 1, .36, 1), transform .7s cubic-bezier(.22, 1, .36, 1); transition-delay: var(--rv-d, 0ms); will-change: opacity, transform; }
+  .rv.rv-in { opacity: 1; transform: none; will-change: auto; }
+}

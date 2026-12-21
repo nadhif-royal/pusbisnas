@@ -729,3 +729,10 @@ body.light-mode .sk-card, body.light-mode .sk-wide { background: rgba(15,23,42,.
 .cms-error { grid-column: 1 / -1; text-align: center; padding: 28px 16px; color: var(--text-muted); }
 @media (prefers-reduced-motion: reduce) { .img-wait::after { animation: none; } }
 
+
+/* Perbaikan mode terang: section Ongoing, tombol detail, lencana NIB */
+body.light-mode .ongoing-section { background: linear-gradient(to bottom, var(--navy-bg), #E9EEF5); }
+body.light-mode .btn-detail-card { color: #8a6a12; border-color: var(--gold-main); }
+body.light-mode .btn-detail-card:hover { color: #0B1121; }
+body.light-mode .nib-verified-container { background: rgba(59, 130, 246, .08); border-color: rgba(59, 130, 246, .45); }
+body.light-mode .nib-text { color: #1e3a8a; }
