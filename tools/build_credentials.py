@@ -165,7 +165,7 @@ def render(cfg, row, tier, badge, shown):
     image = (f'<img class="badge-img" src="{e(shown)}" width="680" height="680" decoding="async" '
              f'fetchpriority="high" alt="Badge {e(cfg["tiers"][tier]["label"])}">'
              if badge else f'<div class="badge-fallback">{e(cfg["tiers"][tier]["label"])}</div>')
-    download = (f'<a class="btn ghost" href="{e(badge)}" download="{e(cid)}{Path(badge).suffix}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4L11 12.200V3zM5 18h14v2H5v-2z"/></svg>Unduh badge</a>'
+    download = (f'<a class="btn ghost" href="{e(badge)}" download="{e(cid)}{Path(badge).suffix}"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic-line"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Unduh badge</a>'
                 if badge else "")
     details = [("Nama tim", row["nama_tim"]), ("Instansi", row["instansi"]),
                ("Judul karya", row.get("judul_karya", "")),
@@ -214,9 +214,9 @@ def render(cfg, row, tier, badge, shown):
       <p class="event">{e(cfg['full_name'])}</p>
       <dl>{items}</dl>
       <div class="actions">
-        <a class="btn solid" href="{e(linkedin)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm7 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5z"/></svg>Add to LinkedIn Profile</a>
+        <a class="btn solid" href="{e(linkedin)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic-fill"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>Add to LinkedIn Profile</a>
         {download}
-        <button class="btn ghost" type="button" data-copy="{e(url)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 0 1.4 1.4l3.5-3.5a3 3 0 0 0-4.2-4.2L9.9 8.5l1.4 1.4 1.4-1.4a1 1 0 0 1 1.4 1.4l-3.5 3.5zM13.4 10.6a1 1 0 0 0-1.4-1.4l-3.5 3.5a3 3 0 0 0 4.2 4.2l1.9-1.9-1.4-1.4-1.4 1.4a1 1 0 0 1-1.4-1.4l3-3z"/></svg>Salin tautan</button>
+        <button class="btn ghost" type="button" data-copy="{e(url)}"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic-line"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Salin tautan</button>
       </div>
     </div>
   </article>

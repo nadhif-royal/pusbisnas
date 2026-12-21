@@ -57,12 +57,25 @@ html.light .snav-theme .i-moon, body.light-mode .snav-theme .i-moon { display: b
   .snav-sub { position: static; min-width: 0; margin: 2px 0 6px 10px; padding: 4px 0 4px 10px; border: 0; border-left: 2px solid var(--sn-line); border-radius: 0; box-shadow: none; background: none; opacity: 1; visibility: visible; transform: none; display: none; }
   .snav-dd.is-open > .snav-sub { display: block; }
   .snav-sub a { padding: 12px; font-size: .95rem; }
-  .snav-cta { margin: 10px 0 0; min-height: 48px; width: 100%; }
-  .snav-list > li.snav-tools { display: flex; justify-content: flex-start; padding: 10px 6px 0; }
-  .snav-theme { margin-left: 0; }
+  .snav-list > li.snav-tools { display: grid; grid-template-columns: minmax(0, 1fr) 48px; gap: 10px; align-items: center; padding: 14px 0 0; }
+  .snav-cta { margin: 0; min-height: 48px; width: 100%; }
+  .snav-theme { margin: 0; width: 48px; height: 48px; }
 }
 @media (min-width: 992px) { .snav-tools { display: flex; align-items: center; } }
 @media (prefers-reduced-motion: reduce) { .site-nav *, .skip-link { transition: none !important; } }
 
 /* tautan anchor tidak tertutup navbar tetap */
 html { scroll-padding-top: 84px; }
+
+/* Footer seragam subhalaman (dibangkitkan oleh tools/nav_sync.py) */
+.sfoot { margin-top: 40px; padding: 36px 16px 28px; border-top: 1px solid rgba(200, 157, 40, .25); font-family: 'Poppins', system-ui, sans-serif; color: #aab3c5; background: transparent; }
+html.light .sfoot, body.light-mode .sfoot { color: #4b5563; border-top-color: rgba(11, 17, 33, .12); }
+.sfoot-in { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.sfoot-links, .sfoot-contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 8px; }
+.sfoot a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; color: inherit; text-decoration: none; font-size: .9rem; border-radius: 10px; transition: color .2s ease, background .2s ease; }
+.sfoot a:hover, .sfoot a:focus-visible { color: #e5c365; background: rgba(200, 157, 40, .1); }
+html.light .sfoot a:hover, body.light-mode .sfoot a:hover, html.light .sfoot a:focus-visible, body.light-mode .sfoot a:focus-visible { color: #8a6a12; }
+.sfoot svg { width: 18px; height: 18px; flex: 0 0 auto; }
+.sfoot-bottom { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .07); font-size: .8rem; }
+html.light .sfoot-bottom, body.light-mode .sfoot-bottom { border-top-color: rgba(11, 17, 33, .08); }
+@media (max-width: 600px) { .sfoot-bottom { justify-content: center; text-align: center; } .snav-cta { min-height: 44px; } }

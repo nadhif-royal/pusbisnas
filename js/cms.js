@@ -103,10 +103,10 @@ async function loadOngoingCompetitions() {
                 <div class="poster-card${data.kemitraan === 'official' ? ' is-official' : ''}" data-aos="fade-up" data-aos-duration="800">
                     ${data.kemitraan === 'official' ? '<div class="official-pin" title="Diselenggarakan atau dinaungi Pusbisnas"><i class="fas fa-thumbtack" aria-hidden="true"></i> Official Pusbisnas</div>' : ''}
                     <div class="poster-img-wrapper img-wait">
-                        <div class="status-tag-img">${data.status || ''}</div>
                         <img src="${data.image_url || ''}" alt="Poster ${data.title || ''}" class="poster-img" decoding="async" ${idx < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} onload="this.parentNode.classList.add('is-loaded')" onerror="this.style.visibility='hidden';this.parentNode.classList.add('is-loaded')">
                     </div>
                     <div class="poster-content">
+                        ${data.status ? `<span class="status-pill">${data.status}</span>` : ''}
                         <span class="tag" style="font-size: 0.75rem; margin-bottom: 10px; display: inline-block;">${data.tag || ''}</span>
                         <h3 class="poster-title">${data.title || ''}</h3>
                         <div class="poster-meta">
@@ -257,8 +257,8 @@ async function loadArchivedProjects() {
                     <div class="project-grid" ${gridStyle}>
                         <div class="project-brand" data-aos="fade-right" data-aos-delay="200" ${brandMargin}>
                             <div class="logo-box-light project-logos" ${centerStyle}>
-                                ${data.logo1_url ? `<img src="${data.logo1_url}" alt="Logo" class="project-logo" loading="lazy" decoding="async" onerror="this.remove()">` : ''}
-                                ${data.logo2_url ? `<img src="${data.logo2_url}" alt="Logo" class="project-logo" loading="lazy" decoding="async" onerror="this.remove()">` : ''}
+                                ${data.logo1_url ? `<img src="${data.logo1_url}" alt="Logo ${data.title || 'event'}" class="project-logo" loading="lazy" decoding="async" onerror="this.remove()">` : ''}
+                                ${data.logo2_url ? `<img src="${data.logo2_url}" alt="Logo ${data.title || 'event'}" class="project-logo" loading="lazy" decoding="async" onerror="this.remove()">` : ''}
                             </div>
                             
                             <h3 class="title-serif text-muted-gold">${data.title || ''}</h3>

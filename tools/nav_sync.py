@@ -97,6 +97,29 @@ OLD = [
 START, END = '<!-- NAV:START -->', '<!-- NAV:END -->'
 
 
+FSTART, FEND = '<!-- FOOT:START -->', '<!-- FOOT:END -->'
+FOOT_LINKS = [('Beranda', '/'), ('Layanan', '/layanan/'), ('Media Partner', '/media-partner/'), ('Riwayat Kolaborasi', '/riwayat/'),
+              ('FAQ', '/faq/'), ('Dewan Juri', '/juri/'), ('Verifikasi Kredensial', '/verify/')]
+SV = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">%s</svg>'
+ICON_MAIL = SV % '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'
+ICON_IG = SV % '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>'
+ICON_LI = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>'
+ICON_WA = SV % '<path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9c.3 2.5 2.5 4.7 6 5.5l1-1.5-2-1-1 .8c-.8-.4-1.6-1.2-2-2l.8-1-1-2z"/>'
+
+
+def foot():
+    links = ''.join('<a href="%s">%s</a>' % (h, t) for t, h in [(a, b) for a, b in FOOT_LINKS])
+    return (FSTART + '\n<footer class="sfoot">\n  <div class="sfoot-in">\n    <nav class="sfoot-links" aria-label="Tautan footer">' + links + '</nav>\n'
+            '    <div class="sfoot-contact">\n'
+            '      <a href="mailto:pusatbisnisnasional@gmail.com">' + ICON_MAIL + '<span>pusatbisnisnasional@gmail.com</span></a>\n'
+            '      <a href="https://www.instagram.com/pusbisnas/" target="_blank" rel="noopener noreferrer">' + ICON_IG + '<span>@pusbisnas</span></a>\n'
+            '      <a href="https://www.linkedin.com/company/pusat-bisnis-nasional/" target="_blank" rel="noopener noreferrer">' + ICON_LI + '<span>LinkedIn</span></a>\n'
+            '      <a href="https://wa.me/628881869180" target="_blank" rel="noopener noreferrer">' + ICON_WA + '<span>0888 1869180</span></a>\n'
+            '    </div>\n'
+            '    <div class="sfoot-bottom"><span>&copy; 2026 Pusat Bisnis Nasional. All Rights Reserved.</span><span>NIB 0401260002686</span></div>\n'
+            '  </div>\n</footer>\n' + FEND)
+
+
 def main():
     changed = 0
     for rel, skip, cms in PAGES:
@@ -117,6 +140,17 @@ def main():
                     break
             else:
                 sys.exit('navbar lama tidak ditemukan di ' + rel)
+        # footer seragam untuk semua subhalaman (beranda punya footer lengkap sendiri)
+        if rel != 'index.html':
+            fb = foot()
+            if FSTART in text:
+                text = re.sub(re.escape(FSTART) + '.*?' + re.escape(FEND), lambda m: fb, text, flags=re.S)
+            else:
+                old = re.search(r'[ \t]*<footer class="(?:footer-premium|foot)">.*?</footer>', text, re.S)
+                if old:
+                    text = text[:old.start()] + fb + text[old.end():]
+                else:
+                    text = text.replace('</main>', '</main>\n' + fb, 1)
         # petunjuk performa di <head>: preconnect/modulepreload Firebase (halaman ber-CMS) + speculation rules
         hints = HSTART + '\n' + (HINT_CMS + '\n' if cms else '') + SPEC + '\n' + HEND
         if HSTART in text:

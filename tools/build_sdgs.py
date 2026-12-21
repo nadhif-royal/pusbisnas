@@ -27,13 +27,12 @@ def card(g, theme):
     for t in g['targets']:
         o.append('    <li><button type="button" class="sdg-chip" data-sdg="%s" aria-haspopup="dialog" aria-label="Target %s: %s. Buka detail"><b>%s</b><span>%s</span></button></li>' % (t['code'], t['code'], e(t['short']), t['code'], e(t['short'])))
     o.append('  </ul>')
-    if g.get('note'):
-        o.append('  <p class="sdg-note">%s</p>' % e(g['note']))
     o.append('</article>')
     return '\n'.join('            ' + l for l in o)
 
 
 def template(g, t):
+    note = g.get('note')
     o = []
     o.append('<template id="%s">' % tid(t['code']))
     o.append('  <header class="sdg-dlg-head" style="--sdg:%s">' % g['color'])
@@ -43,7 +42,7 @@ def template(g, t):
     o.append('  <section><h4>Ringkasan target</h4><p>%s</p></section>' % e(t['ringkasan']))
     o.append('  <section><h4>Relevansi di Pusbisnas</h4><ul>%s</ul></section>' % ''.join('<li>%s</li>' % e(x) for x in t['relevansi']))
     o.append('  <section><h4>Bukti yang dapat diperiksa</h4><ul class="sdg-links">%s</ul></section>' % ''.join('<li><a href="%s">%s</a></li>' % (e(h), e(l)) for l, h in t['bukti']))
-    o.append('  <section class="sdg-limit"><h4>Batas klaim</h4><p>%s</p></section>' % e(t['batas']))
+    o.append('  <section class="sdg-limit"><h4>Batas klaim</h4><p>%s</p></section>' % e(t['batas'] + ((' ' + note) if note else '')))
     o.append('  <p class="sdg-src"><a href="%s" target="_blank" rel="noopener noreferrer">Teks resmi target di sdgs.un.org</a></p>' % e(g['source']))
     o.append('</template>')
     return '\n'.join('        ' + l for l in o)

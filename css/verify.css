@@ -18,7 +18,10 @@ h1, h2 { font-family: 'Playfair Display', Georgia, serif; line-height: 1.25; col
 .wrap { max-width: 1040px; min-height: 70vh; margin: 0 auto; padding: 32px 16px 56px; }
 
 .btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 44px; padding: 10px 22px; border-radius: 50px; border: 1px solid var(--gold); font: 600 .9rem Poppins, system-ui, sans-serif; text-decoration: none; cursor: pointer; transition: transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease, filter .2s ease; }
-.btn svg { width: 18px; height: 18px; flex: 0 0 auto; fill: currentColor; }
+.btn svg { width: 18px; height: 18px; flex: 0 0 auto; }
+.btn svg.ic-fill { fill: currentColor; }
+.btn svg.ic-line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cards .empty, .cards .empty p { text-wrap: balance; }
 .btn.solid { background: linear-gradient(135deg, var(--gold), #E5C365); color: var(--on-gold); }
 .btn.ghost { background: transparent; color: var(--gold-light); }
 .btn:hover, .btn:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(200, 157, 40, .28); }
@@ -58,7 +61,8 @@ dd { font-weight: 500; overflow-wrap: anywhere; }
 .lookup input::placeholder { text-transform: none; }
 .lookup .btn { min-height: 48px; }
 .lookup-hint { margin-top: 12px; font-size: .82rem; }
-.lookup-msg { min-height: 1.6em; margin-top: 6px; font-size: .9rem; }
+.lookup-msg { min-height: 1.6em; margin-top: 6px; font-size: .92rem; font-weight: 500; color: #f0b429; }
+html.light .lookup-msg { color: #b45309; }
 #directory h2 { margin-bottom: 4px; }
 .filters { display: grid; grid-template-columns: 1.45fr 1fr 1.25fr; gap: 10px; margin: 16px 0; }
 .filters select, .filters input { width: 100%; text-overflow: ellipsis; padding-right: 36px; }

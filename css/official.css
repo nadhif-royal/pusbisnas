@@ -31,3 +31,9 @@ body.light-mode .cta-pair-alt:hover { color: #0B1121; }
 @media (max-width: 768px) {
   @supports (grid-template-rows: subgrid) { .vc-card:nth-last-child(2) { margin-bottom: 24px; } }
 }
+
+/* Status kompetisi di luar gambar poster */
+.status-pill { align-self: flex-start; display: inline-flex; align-items: center; margin-bottom: 12px; padding: 5px 14px; border-radius: 999px; background: rgba(200, 157, 40, .95); color: #000; font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.mp-qr-alt { margin: 8px 0 0; font-size: .82rem; }
+.mp-qr-alt a { color: var(--gold-light, #e5c365); text-decoration: underline; text-underline-offset: 2px; }
+body.light-mode .mp-qr-alt a { color: #8a6a12; }
