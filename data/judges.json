@@ -1,28 +1,49 @@
 [
- {
-  "nama": "Bintang Afrilia Deviana Lubis, S.M., CDMAI., CPS",
-  "jabatan": "CEO PT Bintang Utama Group",
-  "foto": "/assets/judges/ief2026-bintang-foto.webp",
-  "instagram": "https://www.instagram.com/bintangg_lubis/",
-  "linkedin": "https://www.linkedin.com/in/bintanglubis/",
-  "reveal_instagram": "https://www.instagram.com/p/DhK1xYkNZW5/",
-  "reveal_linkedin": "https://lnkd.in/p/gYpbRQar",
-  "event": [
-   "IEF 2026: National BMC Competition"
-  ],
-  "profil": [
-   "Judge of 650+ International & National Business Competitions",
-   "Mahasiswa Double Degree Hukum & Manajemen",
-   "1st Winner Pitching Podomoro University Business Plan",
-   "1st Winner JGU University Business Plan",
-   "1st Winner Ma Chung University Business Plan",
-   "2nd Winner ARESTA Business Plan",
-   "2nd Runner Up Indonesia Student Company Competition"
-  ],
-  "slide": [
-   "/assets/judges/ief2026-kakbintang-judgesrevealslide2.webp",
-   "/assets/judges/ief2026-kakbintang-judgesrevealslide1.webp"
-  ],
-  "reveal_at": "2026-12-19T00:01:00+07:00"
- }
+  {
+    "nama": "Bintang Afrilia Deviana Lubis, S.M., CDMAI., CPS",
+    "jabatan": "CEO PT Bintang Utama Group",
+    "foto": "/assets/judges/ief2026-bintang-foto.webp",
+    "instagram": "https://www.instagram.com/bintangg_lubis/",
+    "linkedin": "https://www.linkedin.com/in/bintanglubis/",
+    "reveal_instagram": "https://www.instagram.com/p/DhK1xYkNZW5/",
+    "reveal_linkedin": "https://lnkd.in/p/gYpbRQar",
+    "event": [
+      "IEF 2026: National BMC Competition"
+    ],
+    "profil": [
+      "Judge of 650+ International & National Business Competitions",
+      "Mahasiswa Double Degree Hukum & Manajemen",
+      "1st Winner Pitching Podomoro University Business Plan",
+      "1st Winner JGU University Business Plan",
+      "1st Winner Ma Chung University Business Plan",
+      "2nd Winner ARESTA Business Plan",
+      "2nd Runner Up Indonesia Student Company Competition"
+    ],
+    "slide": [
+      "/assets/judges/ief2026-kakbintang-judgesrevealslide2.webp",
+      "/assets/judges/ief2026-kakbintang-judgesrevealslide1.webp"
+    ],
+    "reveal_at": "2026-12-19T00:01:00+07:00"
+  },
+  {
+    "nama": "Ronald Justino",
+    "jabatan": "VP of Business & Operations at SHL (UK-Based Consulting Firm)",
+    "foto": "/assets/judges/sdgs2026-ronaldjustino-foto.webp",
+    "linkedin": "https://linkedin.com/in/ronaldjustino",
+    "reveal_instagram": "https://www.instagram.com/p/DdbUqGuk1MN/",
+    "event": [
+      "SDGs Canvas Indonesia 2026",
+      "SDGs Essay Indonesia 2026"
+    ],
+    "profil": [
+      "Ex-Leadership at Glints, Ruangguru, Traveloka, dan lainnya",
+      "Co-Founder of an Indonesian F&B Company",
+      "7x Champion & Finalist in National Business Competitions"
+    ],
+    "slide": [
+      "/assets/judges/sdgs2026-kakronaldslide1.webp",
+      "/assets/judges/sdgs2026-kakronaldslide2.webp"
+    ],
+    "reveal_at": "2026-09-18T00:01:00+07:00"
+  }
 ]
