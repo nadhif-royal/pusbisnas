@@ -192,13 +192,15 @@ def render(cfg, row, tier, badge, shown):
     robots = "" if cfg["tiers"][tier]["public_directory"] else '<meta name="robots" content="noindex">'
 
     tags = " ".join(cfg.get("share_hashtags", [])[:5])
-    verb = "menjadi" if tier == "participant" else "meraih"
-    caption = (f"Senang mengabarkan: saya {verb} {award} di {cfg['label']} oleh {cfg['issuer']}. "
-               f"Kredensial resmi bisa dicek di {url} {tags}").strip()
+    m = cfg.get("share_mentions", [])
+    thanks = (" dan ".join(m) if len(m) < 3 else ", ".join(m[:-1]) + " dan " + m[-1]) if m else cfg["issuer"]
+    caption = (f"Bangga menjadi bagian dari {cfg['full_name']} sebagai {award}!\n\n"
+               f"Terima kasih {thanks} atas ruang belajar dan kompetisinya. "
+               f"Kredensial resmi ini dapat diverifikasi di:\n{url}\n\n{tags}").strip()
     share_attrs = (f'data-share-id="{e(cid)}" data-share-name="{e(row["nama_lengkap"])}" '
                    f'data-share-award="{e(award)}" data-share-event="{e(cfg["label"])}" '
                    f'data-share-url="{e(url)}" data-share-badge="{e(shown or "")}" '
-                   f'data-share-accent="{ACCENTS[tier]}" data-share-caption="{e(caption)}"')
+                   f'data-share-accent="{ACCENTS[tier]}" data-share-caption="{e(caption).replace(chr(10), "&#10;")}"')
     share_ui = SHARE_UI if shown else ""
     share_js = '\n<script src="/js/share-card.js" defer></script>' if shown else ""
 

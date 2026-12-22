@@ -9,6 +9,7 @@
     function applyTheme(t) {
         var light = t === 'light';
         root.classList.toggle('light', light);
+        root.classList.toggle('pre-light', light);
         if (document.body) document.body.classList.toggle('light-mode', light);
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', light ? '#ffffff' : '#030B17');
@@ -47,7 +48,11 @@
         var btn = dd.querySelector('.snav-dd-btn');
         var links = [].slice.call(dd.querySelectorAll('.snav-sub a'));
         var timer;
-        btn.addEventListener('click', function () { var open = !dd.classList.contains('is-open'); closeAll(dd); setDD(dd, open); });
+        btn.addEventListener('click', function (e) {
+            // Mouse di desktop: dropdown sudah terbuka lewat hover, klik tidak boleh menutupnya (e.detail 0 = keyboard)
+            if (e.detail > 0 && desktopHover.matches && dd.classList.contains('is-open')) return;
+            var open = !dd.classList.contains('is-open'); closeAll(dd); setDD(dd, open);
+        });
         btn.addEventListener('keydown', function (e) {
             if (e.key === 'ArrowDown') { e.preventDefault(); closeAll(dd); setDD(dd, true); if (links[0]) links[0].focus(); }
         });

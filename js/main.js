@@ -499,3 +499,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // pengaman: jika karena sebab apa pun belum tampil dalam 4 detik, tampilkan semua
     setTimeout(function () { targets.forEach(function (el) { el.classList.add('rv-in'); }); }, 4000);
 })();
+
+/* Jeda marquee institusi saat di luar layar */
+(function () {
+    var sec = document.querySelector('.institutions-section');
+    if (!sec || !('IntersectionObserver' in window)) { if (sec) sec.classList.add('in-view'); return; }
+    new IntersectionObserver(function (es) {
+        es.forEach(function (e) { sec.classList.toggle('in-view', e.isIntersecting); });
+    }, { rootMargin: '120px 0px' }).observe(sec);
+})();

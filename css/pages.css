@@ -81,6 +81,7 @@ body.light-mode .faq-a a { color: var(--gold-ink, #8a6a12); }
 .faq-contact { margin-top: 36px; padding: 22px; border-radius: 16px; text-align: center; background: var(--glass-bg); border: 1px dashed var(--glass-border); color: var(--text-muted); }
 .faq-contact a { color: var(--gold-light); font-weight: 600; }
 body.light-mode .faq-contact a { color: var(--gold-ink, #8a6a12); }
+.faq-contact a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
 
 @media (max-width: 991px) { .sdg-core, .sdg-tema { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) {
@@ -115,3 +116,12 @@ body.light-mode .faq-contact a { color: var(--gold-ink, #8a6a12); }
 
 .vc-card .vc-highlight { margin: auto 0 0; padding: 10px 12px; border-radius: 10px; font-size: .85rem; line-height: 1.5; color: var(--text-main); background: color-mix(in srgb, var(--gold-main) 12%, transparent); border: 1px solid color-mix(in srgb, var(--gold-main) 45%, transparent); }
 .vc-highlight i { color: var(--gold-main); margin-right: 6px; }
+
+/* Tautan alternatif di kotak QR media partner */
+.mp-qr-alt { margin: 8px 0 0; font-size: .82rem; }
+.mp-qr-alt a { color: var(--gold-light, #e5c365); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+body.light-mode .mp-qr-alt a { color: #8a6a12; }
+
+/* Tautan di teks pengantar halaman */
+.intro-link { color: var(--gold-light); font-weight: 600; }
+body.light-mode .intro-link { color: #8a6a12; }

@@ -369,13 +369,13 @@ body.light-mode .impact-back p { color: #475569; }
 /* MARQUEE SECTION */
 .institutions-section { padding: 60px 0 100px; border-top: 1px solid var(--glass-border); background: linear-gradient(to bottom, var(--navy-bg), #020710); }
 .marquee-title { text-align: center; color: var(--text-muted); font-weight: 400; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 40px; font-size: 0.9rem; }
-.marquee-container { width: 100%; overflow: hidden; mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent); }
-.marquee-track { display: flex; width: max-content; gap: 40px; padding: 15px 0; }
+.marquee-container { width: 100%; overflow: hidden; contain: layout paint; mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent); }
+.marquee-track { display: flex; width: max-content; gap: 40px; padding: 15px 0; will-change: transform; backface-visibility: hidden; }
 .slow-marquee { animation: scrollLeft 265s linear infinite; }
 .track-reverse.slow-marquee { animation: scrollRight 265s linear infinite; }
 .marquee-track:hover { animation-play-state: paused; }
 
-.inst-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 12px 25px; border-radius: 50px; color: var(--text-main); font-size: 0.95rem; font-weight: 500; white-space: nowrap; transition: var(--transition-fast); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); cursor: pointer; }
+.inst-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 12px 25px; border-radius: 50px; color: var(--text-main); font-size: 0.95rem; font-weight: 500; white-space: nowrap; transition: var(--transition-fast); cursor: pointer; }
 .inst-item:hover { border-color: var(--gold-main); color: var(--gold-light); transform: translateY(-3px) scale(1.05); box-shadow: 0 5px 15px rgba(200,157,40,0.2); z-index: 10; }
 
 @keyframes scrollLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
@@ -736,3 +736,9 @@ body.light-mode .btn-detail-card { color: #8a6a12; border-color: var(--gold-main
 body.light-mode .btn-detail-card:hover { color: #0B1121; }
 body.light-mode .nib-verified-container { background: rgba(59, 130, 246, .08); border-color: rgba(59, 130, 246, .45); }
 body.light-mode .nib-text { color: #1e3a8a; }
+
+/* Marquee hanya bergerak saat terlihat di layar (hemat GPU/CPU) */
+.institutions-section:not(.in-view) .marquee-track { animation-play-state: paused; }
+
+/* Mode terang: teks emas gradien dibuat lebih gelap agar kontras di latar terang */
+body.light-mode .text-gradient-gold { background-image: linear-gradient(135deg, #7a5a08 0%, #a87f12 50%, #7a5a08 100%); }

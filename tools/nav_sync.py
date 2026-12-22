@@ -28,6 +28,7 @@ SPEC = ('<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_ma
         '{"not":{"href_matches":"/admin-*"}}]},"eagerness":"moderate"}]}</script>')
 # Vercel Web Analytics (tanpa cookie). Aktif setelah Analytics dinyalakan di dashboard Vercel; sebelum itu skrip hanya 404 tanpa efek.
 # Sengaja tidak dipasang di verify/<ID>/ agar tautan kredensial pribadi tidak tercatat.
+PRELIGHT = ("<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('pre-light')}catch(e){}</script>")
 ANALYTICS = ('<script>window.va=window.va||function(){(window.va.q=window.va.q||[]).push(arguments)};</script>\n'
              '<script defer src="/_vercel/insights/script.js"></script>')
 HINT_CMS = ('<link rel="preconnect" href="https://www.gstatic.com" crossorigin>\n'
@@ -157,7 +158,7 @@ def main():
                 else:
                     text = text.replace('</main>', '</main>\n' + fb, 1)
         # petunjuk performa di <head>: preconnect/modulepreload Firebase (halaman ber-CMS) + speculation rules
-        hints = HSTART + '\n' + (HINT_CMS + '\n' if cms else '') + SPEC + '\n' + ANALYTICS + '\n' + HEND
+        hints = HSTART + '\n' + PRELIGHT + '\n' + (HINT_CMS + '\n' if cms else '') + SPEC + '\n' + ANALYTICS + '\n' + HEND
         if HSTART in text:
             text = re.sub(re.escape(HSTART) + '.*?' + re.escape(HEND), lambda m: hints, text, flags=re.S)
         else:

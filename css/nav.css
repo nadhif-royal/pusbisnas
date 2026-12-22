@@ -29,7 +29,7 @@ html.light .site-nav, body.light-mode .site-nav {
 .snav-sub a small { color: var(--sn-muted); font-weight: 400; font-size: .76rem; line-height: 1.35; }
 .snav-sub a:hover { background: var(--sn-hover); color: var(--sn-gold); }
 .snav-sub a[aria-current="page"] { color: var(--sn-gold); }
-.snav-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; margin-left: 8px; padding: 0 18px; border: 1px solid var(--sn-gold-strong); border-radius: 50px; color: var(--sn-gold); font: 600 .85rem/1 'Poppins', system-ui, sans-serif; text-decoration: none; white-space: nowrap; transition: background .2s ease, color .2s ease; }
+.snav-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-left: 8px; padding: 0 18px; border: 1px solid var(--sn-gold-strong); border-radius: 50px; color: var(--sn-gold); font: 600 .85rem/1 'Poppins', system-ui, sans-serif; text-decoration: none; white-space: nowrap; transition: background .2s ease, color .2s ease; }
 .snav-cta:hover { background: var(--sn-gold-strong); color: #0b1121; }
 .snav-theme { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: 6px; border-radius: 50%; border: 1px solid var(--sn-line); background: transparent; color: var(--sn-gold); cursor: pointer; transition: background .2s ease, color .2s ease; }
 .snav-theme:hover { background: var(--sn-gold-strong); color: #0b1121; }
@@ -93,3 +93,6 @@ html.light .sfoot-bottom, body.light-mode .sfoot-bottom { border-top-color: rgba
 }
 .site-nav.is-scrolled { box-shadow: 0 8px 28px rgba(0, 0, 0, .35); }
 html.light .site-nav.is-scrolled, body.light-mode .site-nav.is-scrolled { box-shadow: 0 8px 24px rgba(11, 17, 33, .12); }
+
+/* Cegah kilatan gelap saat membuka halaman dalam mode terang (kelas dipasang skrip inline di <head>) */
+html.pre-light { background: #F4F7F9; color-scheme: light; }

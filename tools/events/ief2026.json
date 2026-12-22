@@ -103,5 +103,9 @@
     "#IEF2026",
     "#Pusbisnas",
     "#MudaBerdaya"
+  ],
+  "share_mentions": [
+    "@pusbisnas",
+    "@mudaberdayaindonesia"
   ]
 }

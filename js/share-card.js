@@ -217,6 +217,7 @@
             ctx.fillStyle = '#64748B';
             ctx.font = '400 22px Poppins, sans-serif';
             ctx.fillText('Diterbitkan oleh Pusat Bisnis Nasional  |  NIB 0401260002686', W / 2, py + ph + 46);
+            prepareBlob();
         });
     }
 
@@ -224,7 +225,16 @@
         return Promise.all([loadFonts(), loadQr()]).then(draw);
     }
 
+    // Blob disiapkan sesudah render supaya navigator.share() bisa dipanggil langsung saat diketuk
+    // (iOS Safari membatalkan share jika ada jeda asinkron setelah gestur pengguna).
+    var cachedBlob = null;
+    function prepareBlob() {
+        cachedBlob = null;
+        var tk = drawToken;
+        canvas.toBlob(function (b) { if (tk === drawToken) cachedBlob = b; }, 'image/png');
+    }
     function toBlob() {
+        if (cachedBlob) return Promise.resolve(cachedBlob);
         return new Promise(function (resolve) { canvas.toBlob(resolve, 'image/png'); });
     }
 
@@ -241,6 +251,7 @@
             current = b.getAttribute('data-format');
             dlg.querySelectorAll('[data-format]').forEach(function (x) {
                 x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+                x.classList.toggle('active', x === b);
             });
             render();
         });
@@ -264,14 +275,16 @@
     var shareBtn = document.getElementById('share-native');
     if (navigator.canShare && navigator.share) {
         shareBtn.hidden = false;
-        shareBtn.addEventListener('click', function () {
-            toBlob().then(function (blob) {
-                var file = new File([blob], data.id + '-' + current + '.png', { type: 'image/png' });
-                if (!navigator.canShare({ files: [file] })) { say('Perangkat ini belum mendukung bagikan langsung. Gunakan Unduh kartu.'); return; }
-                return navigator.share({ files: [file], text: data.caption }).catch(function (err) {
-                    if (err && err.name !== 'AbortError') say('Gagal membuka menu bagikan. Gunakan Unduh kartu.');
-                });
+        var doShare = function (blob) {
+            var file = new File([blob], data.id + '-' + current + '.png', { type: 'image/png' });
+            if (!navigator.canShare({ files: [file] })) { say('Perangkat ini belum mendukung bagikan langsung. Gunakan Unduh kartu.'); return; }
+            return navigator.share({ files: [file], text: data.caption }).catch(function (err) {
+                if (err && err.name !== 'AbortError') say('Gagal membuka menu bagikan. Gunakan Unduh kartu.');
             });
+        };
+        shareBtn.addEventListener('click', function () {
+            if (cachedBlob) { doShare(cachedBlob); return; }
+            toBlob().then(doShare);
         });
     }
 

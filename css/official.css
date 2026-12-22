@@ -34,9 +34,6 @@ body.light-mode .cta-pair-alt:hover { color: #0B1121; }
 
 /* Status kompetisi di luar gambar poster */
 .status-pill { align-self: flex-start; display: inline-flex; align-items: center; margin-bottom: 12px; padding: 5px 14px; border-radius: 999px; background: rgba(200, 157, 40, .95); color: #000; font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-.mp-qr-alt { margin: 8px 0 0; font-size: .82rem; }
-.mp-qr-alt a { color: var(--gold-light, #e5c365); text-decoration: underline; text-underline-offset: 2px; }
-body.light-mode .mp-qr-alt a { color: #8a6a12; }
 
 /* Tombol ke halaman kompetisi sendiri (hanya kartu Official) */
 .btn-official-page { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; min-height: 46px; padding: 0 18px; border-radius: 12px; background: linear-gradient(135deg, #e8c766, #c89d28); color: #1a1405; font-weight: 700; font-size: .9rem; text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; }
@@ -48,3 +45,6 @@ body.light-mode .mp-qr-alt a { color: #8a6a12; }
   .rv { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.22, 1, .36, 1), transform .7s cubic-bezier(.22, 1, .36, 1); transition-delay: var(--rv-d, 0ms); will-change: opacity, transform; }
   .rv.rv-in { opacity: 1; transform: none; will-change: auto; }
 }
+
+/* Pendaftaran ditutup: pill abu-abu agar beda dari status buka */
+.status-pill.is-closed { background: rgba(148, 163, 184, .95); color: #0b1121; }

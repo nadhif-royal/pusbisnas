@@ -6,6 +6,10 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/fireba
 import { getFirestore, doc, getDoc, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
 import { sortOngoing, sortArsip } from "./ongoing-order.js";
 
+// Path aset dari CMS kadang relatif (assets/...); jadikan absolut supaya benar dari subfolder seperti /riwayat/
+const asset = (u) => (u && !/^(?:[a-z][a-z0-9+.-]*:|\/|data:)/i.test(u)) ? '/' + u : (u || '');
+const statusClass = (s) => /tutup|berakhir|selesai|closed/i.test(s || '') ? ' is-closed' : '';
+
 // Cache lokal (stale-while-revalidate): kunjungan berikutnya langsung menampilkan data terakhir,
 // lalu diperbarui senyap begitu data Firestore tiba.
 const CACHE_PREFIX = "pusbisnas_cms_v1_";
@@ -103,10 +107,10 @@ async function loadOngoingCompetitions() {
                 <div class="poster-card${data.kemitraan === 'official' ? ' is-official' : ''}" data-aos="fade-up" data-aos-duration="800">
                     ${data.kemitraan === 'official' ? '<div class="official-pin" title="Diselenggarakan atau dinaungi Pusbisnas"><i class="fas fa-thumbtack" aria-hidden="true"></i> Official Pusbisnas</div>' : ''}
                     <div class="poster-img-wrapper img-wait">
-                        <img src="${data.image_url || ''}" alt="Poster ${data.title || ''}" class="poster-img" decoding="async" ${idx < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} onload="this.parentNode.classList.add('is-loaded')" onerror="this.style.visibility='hidden';this.parentNode.classList.add('is-loaded')">
+                        <img src="${asset(data.image_url)}" alt="Poster ${data.title || ''}" class="poster-img" decoding="async" ${idx < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} onload="this.parentNode.classList.add('is-loaded')" onerror="this.style.visibility='hidden';this.parentNode.classList.add('is-loaded')">
                     </div>
                     <div class="poster-content">
-                        ${data.status ? `<span class="status-pill">${data.status}</span>` : ''}
+                        ${data.status ? `<span class="status-pill${statusClass(data.status)}">${data.status}</span>` : ''}
                         <span class="tag" style="font-size: 0.75rem; margin-bottom: 10px; display: inline-block;">${data.tag || ''}</span>
                         <h3 class="poster-title">${data.title || ''}</h3>
                         <div class="poster-meta">
@@ -126,8 +130,8 @@ async function loadOngoingCompetitions() {
                     let logosHTML = '';
                     if (data.modal_logo1 || data.modal_logo2) {
                         logosHTML = `<div class="modal-header-logos">`;
-                        if (data.modal_logo1) logosHTML += `<img src="${data.modal_logo1}" alt="Logo 1" loading="lazy" decoding="async" onerror="this.remove()">`;
-                        if (data.modal_logo2) logosHTML += `<img src="${data.modal_logo2}" alt="Logo 2" loading="lazy" decoding="async" onerror="this.remove()">`;
+                        if (data.modal_logo1) logosHTML += `<img src="${asset(data.modal_logo1)}" alt="Logo 1" loading="lazy" decoding="async" onerror="this.remove()">`;
+                        if (data.modal_logo2) logosHTML += `<img src="${asset(data.modal_logo2)}" alt="Logo 2" loading="lazy" decoding="async" onerror="this.remove()">`;
                         logosHTML += `</div>`;
                     }
 
@@ -144,7 +148,7 @@ async function loadOngoingCompetitions() {
                             <div class="modal-body">
                                 <div class="modal-split">
                                     <div class="modal-left">
-                                        <img src="${data.image_url}" alt="Poster ${data.modal_title}" loading="lazy" decoding="async">
+                                        <img src="${asset(data.image_url)}" alt="Poster ${data.modal_title}" loading="lazy" decoding="async">
                                     </div>
                                     <div class="modal-right">
                                         <div class="modal-section">
@@ -258,8 +262,8 @@ async function loadArchivedProjects() {
                     <div class="project-grid" ${gridStyle}>
                         <div class="project-brand" data-aos="fade-right" data-aos-delay="200" ${brandMargin}>
                             <div class="logo-box-light project-logos" ${centerStyle}>
-                                ${data.logo1_url ? `<img src="${data.logo1_url}" alt="Logo ${data.title || 'event'}" class="project-logo" loading="lazy" decoding="async" onerror="this.remove()">` : ''}
-                                ${data.logo2_url ? `<img src="${data.logo2_url}" alt="Logo ${data.title || 'event'}" class="project-logo" loading="lazy" decoding="async" onerror="this.remove()">` : ''}
+                                ${data.logo1_url ? `<img src="${asset(data.logo1_url)}" alt="Logo ${data.title || 'event'}" class="project-logo" loading="lazy" decoding="async" onerror="this.remove()">` : ''}
+                                ${data.logo2_url ? `<img src="${asset(data.logo2_url)}" alt="Logo ${data.title || 'event'}" class="project-logo" loading="lazy" decoding="async" onerror="this.remove()">` : ''}
                             </div>
                             
                             <h3 class="title-serif text-muted-gold">${data.title || ''}</h3>
