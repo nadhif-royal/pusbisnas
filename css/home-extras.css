@@ -124,6 +124,7 @@ body.light-mode .jh-cta a:hover, body.light-mode .jh-cta a:focus-visible { color
 .mp-stat { padding: 14px 12px; border-radius: 14px; text-align: center; background: var(--glass-bg); border: 1px solid var(--glass-border); }
 .mp-stat strong { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 1.45rem; color: var(--gold-main); line-height: 1.2; }
 .mp-stat span { display: block; margin-top: 4px; font-size: .78rem; line-height: 1.35; color: var(--text-muted); }
+.mp-stats-title { margin: 18px 0 0; font-family: 'Poppins', sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-main); }
 .mp-stats-note { margin: 0 0 18px; font-size: .74rem; color: var(--text-muted); }
 body.light-mode .mp-stat { background: #fff; border-color: rgba(0,0,0,.1); box-shadow: 0 2px 10px rgba(0,0,0,.05); }
 body.light-mode .mp-stat strong { color: #9a7410; }
