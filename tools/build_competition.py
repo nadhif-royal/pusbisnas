@@ -64,7 +64,7 @@ def build(cfg):
     <meta property="og:url" content="%(url)s">
     <meta property="og:title" content="%(title)s">
     <meta property="og:description" content="%(desc)s">
-    <meta property="og:image" content="https://www.pusbisnas.com/assets/og-pusbisnas.jpg">
+    <meta property="og:image" content="https://www.pusbisnas.com/assets/%(og)s">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#0B1121">
     <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -90,7 +90,7 @@ def build(cfg):
 <script src="/js/kompetisi.js" defer></script>
 </body>
 </html>
-''' % dict(short=e(cfg['short']), title=e(cfg['title']), desc=e(cfg['summary']), url=url, robots=robots, ld=ld, banner=banner, anchors=anchors, body='\n'.join(sec))
+''' % dict(short=e(cfg['short']), title=e(cfg['title']), desc=e(cfg['summary']), og=cfg.get('og_image', 'og-pusbisnas.jpg'), url=url, robots=robots, ld=ld, banner=banner, anchors=anchors, body='\n'.join(sec))
 
 def main():
     name = sys.argv[1]
