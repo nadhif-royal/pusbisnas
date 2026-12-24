@@ -1,0 +1,78 @@
+{
+  "code": "iyec2027",
+  "prefix": "IYEC27",
+  "id_length": 4,
+  "label": "IYEC 2027: National Essay Competition",
+  "full_name": "Indonesia Youth Essay Competition (IYEC) 2027: National Essay Competition",
+  "issuer": "Pusat Bisnis Nasional",
+  "collaborator": "Muda Berdaya Indonesia dan Forum Bisnis Cendekia",
+  "nib": "0401260002686",
+  "issue_date": "2027-04-14",
+  "base_url": "https://www.pusbisnas.com",
+  "linkedin_organization_id": "",
+  "tiers": {
+    "platinum": {"code": "PLAT", "label": "Platinum", "public_directory": true},
+    "gold": {"code": "GOLD", "label": "Gold", "public_directory": true},
+    "silver": {"code": "SLVR", "label": "Silver", "public_directory": true},
+    "bronze": {"code": "BRNZ", "label": "Bronze", "public_directory": true},
+    "highschool": {"code": "HS", "label": "High School Distinction", "public_directory": true},
+    "special": {"code": "SPEC", "label": "Special Distinction", "public_directory": true},
+    "participant": {
+      "code": "PART",
+      "label": "Verified Participant",
+      "public_directory": false,
+      "hide_fields": ["Nama tim", "Instansi"]
+    }
+  },
+  "awards": {
+    "Juara 1": "platinum",
+    "Juara 2": "platinum",
+    "Juara 3": "platinum",
+    "Juara Harapan 1": "gold",
+    "Juara Harapan 2": "gold",
+    "Juara Harapan 3": "gold",
+    "Top 10 Finalist": "gold",
+    "Top 20 Finalist": "silver",
+    "Top 30 Finalist": "silver",
+    "Top 50 Finalist": "bronze",
+    "Best Paper Award": "special",
+    "Best High School Essay Award": "highschool",
+    "Best Innovation & Originality": "special",
+    "Best Research & Data Rigor": "special",
+    "Best Feasibility & Impact": "special",
+    "Best Policy & Strategic Insight": "special",
+    "Best Presentation & Systematic Layout": "special",
+    "Best Solo Writer": "special",
+    "Verified Participant": "participant"
+  },
+  "categories": {
+    "Nasional": ["umum", "nasional", "pelajar", "mahasiswa", "mahasiswa dan umum", "siswa"]
+  },
+  "per_category_awards": [],
+  "subtema_required": ["Best Paper Award"],
+  "rules": {
+    "one_team_per_category": [
+      "Juara 1", "Juara 2", "Juara 3",
+      "Juara Harapan 1", "Juara Harapan 2", "Juara Harapan 3"
+    ],
+    "one_team_per_subtema": ["Best Paper Award"],
+    "max_teams": {
+      "Best High School Essay Award": 10,
+      "Best Innovation & Originality": 3,
+      "Best Research & Data Rigor": 3,
+      "Best Feasibility & Impact": 3,
+      "Best Policy & Strategic Insight": 1,
+      "Best Presentation & Systematic Layout": 3,
+      "Best Solo Writer": 3
+    },
+    "no_overlap": [
+      [
+        ["Juara 1", "Juara 2", "Juara 3", "Juara Harapan 1", "Juara Harapan 2", "Juara Harapan 3"],
+        ["Best Paper Award"]
+      ]
+    ]
+  },
+  "accents": {"special": "#2DD4BF"},
+  "share_hashtags": ["#IYEC2027", "#Pusbisnas", "#MudaBerdaya"],
+  "share_mentions": ["@pusbisnas", "@mudaberdayaindonesia"]
+}
