@@ -1,0 +1,220 @@
+{
+ "slug": "iyec",
+ "published": false,
+ "draft_note": "Draf dari Guidebook IYEC 2027 final (Drive, diubah 21 Des 2026). Halaman ini noindex dan belum ditautkan dari navbar atau beranda sampai peluncuran 5 Januari 2027.",
+ "title": "Indonesia Youth Essay Competition (IYEC) 2027",
+ "short": "IYEC 2027",
+ "kicker": "Pusbisnas x Muda Berdaya Indonesia x Forum Bisnis Cendekia",
+ "tagline": "Navigasi Masa Depan: Pemikiran Kritis Pemuda sebagai Katalis Inovasi dan Transformasi Indonesia Berkelanjutan",
+ "summary": "Kompetisi esai nasional 100% daring untuk pelajar, mahasiswa, dan umum usia 15 sampai 27 tahun. Daftar dan kunci harga sekarang, kumpulkan naskah PDF sampai 4 April 2027, dan raih kredensial digital yang bisa diverifikasi.",
+ "deadline": "2027-01-31T23:59:00+07:00",
+ "deadline_label": "Early Bird ditutup dalam",
+ "status": "Segera dibuka",
+ "ctas": [
+  {
+   "label": "Daftar Sekarang",
+   "href": "https://s.id/IYEC2027-Pendaftaran",
+   "primary": true
+  },
+  {
+   "label": "Unduh Guidebook",
+   "href": "https://s.id/IYEC2027-Guidebook"
+  },
+  {
+   "label": "Template Esai",
+   "href": "https://s.id/IYEC2027-TemplateEsai"
+  }
+ ],
+ "facts": [
+  [
+   "Usia",
+   "15 sampai 27 tahun"
+  ],
+  [
+   "Tim",
+   "Individu atau 2 sampai 3 orang"
+  ],
+  [
+   "Format",
+   "100% daring, kirim naskah PDF"
+  ],
+  [
+   "Biaya",
+   "Mulai Rp15.000"
+  ]
+ ],
+ "eligibility": [
+  [
+   "Pelajar",
+   "Siswa aktif SMA/SMK/MA sederajat."
+  ],
+  [
+   "Mahasiswa",
+   "D3, D4, S1, dan S2."
+  ],
+  [
+   "Umum",
+   "Gap year, pemuda, dan masyarakat umum."
+  ]
+ ],
+ "rules": [
+  "Satu kategori nasional terbuka, ditambah penghargaan khusus 10x Best High School Essay bagi tim yang seluruh anggotanya siswa aktif.",
+  "Maksimal 3 karya berbeda per peserta, masing-masing didaftarkan dan dibayar terpisah.",
+  "Pengumpulan karya penuh secara daring, tanpa presentasi atau pitching final.",
+  "Wajib mengikuti @pusbisnas dan @mudaberdayaindonesia, serta menyukai dan mengunggah ulang poster resmi ke Instagram Story.",
+  "Karya boleh pernah dilombakan selama belum pernah juara 1 sampai 3 tingkat nasional atau internasional dan belum dipublikasikan di jurnal atau media terakreditasi."
+ ],
+ "timeline": [
+  [
+   "Gelombang 1 (Early Bird, kuota terbatas)",
+   "5 sampai 31 Januari 2027"
+  ],
+  [
+   "Gelombang 2 (Normal)",
+   "1 sampai 28 Februari 2027"
+  ],
+  [
+   "Gelombang 3 (Last Call)",
+   "1 sampai 21 Maret 2027"
+  ],
+  [
+   "Batas pengumpulan karya",
+   "4 April 2027, 23.59 WIB"
+  ],
+  [
+   "Penjurian independen",
+   "5 sampai 11 April 2027"
+  ],
+  [
+   "Pengumuman pemenang dan rilis kredensial",
+   "14 April 2027"
+  ]
+ ],
+ "fees_head": [
+  "Gelombang",
+  "Individu",
+  "Tim (2-3 orang)"
+ ],
+ "fees": [
+  [
+   "Gelombang 1 (Early Bird)",
+   "Rp15.000",
+   "Rp20.000"
+  ],
+  [
+   "Gelombang 2 (Normal)",
+   "Rp25.000",
+   "Rp25.000"
+  ],
+  [
+   "Gelombang 3 (Last Call)",
+   "Rp30.000",
+   "Rp30.000"
+  ]
+ ],
+ "fees_note": "Biaya per karya dan tidak dapat dikembalikan, kecuali force majeure. Pembayaran lewat QRIS merchant resmi Pusbisnas (NMID ID1026473984692). Hadiah uang tunai bersumber dari sponsor, donatur, dan anggaran internal penyelenggara, bukan dari biaya pendaftaran.",
+ "awards": [
+  [
+   "Juara 1, 2, dan 3 Nasional",
+   "Uang Pembinaan, e-sertifikat ber-NIB, SK pemenang, dan badge Platinum."
+  ],
+  [
+   "Juara Harapan 1 sampai 3 dan Top 10",
+   "E-sertifikat, SK pemenang atau finalis, dan badge Gold."
+  ],
+  [
+   "Top 20 dan Top 30 Finalist",
+   "E-sertifikat finalis dan badge Silver."
+  ],
+  [
+   "Top 50 Finalist",
+   "E-sertifikat finalis dan badge Bronze."
+  ],
+  [
+   "10x Best High School Essay",
+   "Khusus tim yang seluruh anggotanya siswa aktif SMA/SMK/MA (badge High School)."
+  ],
+  [
+   "12 Best Paper dan 6 Special Distinction",
+   "Satu karya terbaik per sub-tema utama, ditambah enam kategori Special Distinction (badge Special)."
+  ]
+ ],
+ "benefits_title": "Paket fasilitas dan bonus digital senilai Rp1.200.000++ untuk semua peserta valid (terpisah dari hadiah uang)",
+ "benefits": [
+  "E-sertifikat nasional ber-NIB dengan verifikasi web",
+  "Lembar evaluasi skor dan SK ber-QR untuk administrasi sekolah atau kampus",
+  "AI Academic and Research Prompt Library",
+  "Executive Design and Career Kit",
+  "Arsip esai juara dan bundel e-book pengembangan diri",
+  "Hak cipta naskah tetap milik peserta"
+ ],
+ "rubric": [
+  [
+   "Ketajaman analisis dan urgensi masalah",
+   20
+  ],
+  [
+   "Orisinalitas dan inovasi solusi",
+   20
+  ],
+  [
+   "Kelayakan implementasi dan dampak",
+   20
+  ],
+  [
+   "Struktur argumentasi dan kedalaman riset",
+   20
+  ],
+  [
+   "Tata tulis dan sistematika penyajian",
+   20
+  ]
+ ],
+ "subthemes": [
+  "Ekonomi Digital, Bisnis, UMKM dan Inklusi Keuangan",
+  "Teknologi Cerdas, AI dan Transformasi Digital Nasional",
+  "Kebijakan Publik, Hukum dan Tata Kelola Pemerintahan",
+  "Pendidikan Masa Depan, Literasi dan Talenta Muda",
+  "Kesehatan Masyarakat, Gizi dan Ketahanan Mental",
+  "Transisi Energi, Lingkungan dan Ekonomi Sirkular",
+  "Kedaulatan Pangan, Agroteknologi dan Kemaritiman",
+  "Infrastruktur Berkelanjutan, Smart City dan Mitigasi Bencana",
+  "Sains Terapan, Bioteknologi dan Eksplorasi Antariksa",
+  "Dinamika Geopolitik, Diplomasi dan Keamanan Global",
+  "Transformasi Sosial, Budaya, Media dan Pemberdayaan Komunitas",
+  "Pariwisata Berkelanjutan, Industri Kreatif dan Kearifan Lokal",
+  "Sub-Tema Lainnya (di luar Best Paper Award)"
+ ],
+ "faq": [
+  [
+   "Apakah ada presentasi final?",
+   "Tidak. IYEC 2027 sepenuhnya daring dan hanya menilai naskah PDF yang dikirim."
+  ],
+  [
+   "Kalau mendaftar Januari, kapan naskah dikumpulkan?",
+   "Pendaftaran mengunci harga gelombang. Naskah final dikumpulkan paling lambat 4 April 2027 pukul 23.59 WIB."
+  ],
+  [
+   "Berapa karya yang boleh dikirim?",
+   "Maksimal 3 karya berbeda per peserta. Setiap karya didaftarkan dan dibayar sendiri."
+  ],
+  [
+   "Siapa yang berhak atas Best High School Essay Award?",
+   "Tim yang seluruh anggotanya siswa aktif SMA/SMK/MA sederajat. Tim gabungan pelajar dan mahasiswa tetap bersaing di kategori nasional."
+  ],
+  [
+   "Bagaimana cara memeriksa keaslian sertifikat?",
+   "Masukkan ID kredensial di pusbisnas.com/verify. Setiap e-sertifikat memiliki ID unik."
+  ],
+  [
+   "Siapa yang bisa dihubungi jika ada kendala?",
+   "Hubungi panitia lewat WhatsApp (chat saja) atau email pusatbisnisnasional@gmail.com."
+  ]
+ ],
+ "transparency": "Diselenggarakan oleh Pusat Bisnis Nasional (NIB 0401260002686) bersama Muda Berdaya Indonesia dan Forum Bisnis Cendekia. Kredensial peserta dan pemenang dapat diperiksa publik di pusbisnas.com/verify.",
+ "contact": {
+  "wa": "+62 888-1869-180",
+  "email": "pusatbisnisnasional@gmail.com",
+  "ig": "@pusbisnas dan @mudaberdayaindonesia"
+ }
+}

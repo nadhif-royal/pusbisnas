@@ -22,6 +22,7 @@ PAGES = [
     ('riwayat/index.html', '/riwayat/#main', True),
     ('faq/index.html', '/faq/#main', False),
     ('nbpc/index.html', '/nbpc/#main', False),
+    ('iyec/index.html', '/iyec/#main', False),
 ]
 
 SPEC = ('<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},'
