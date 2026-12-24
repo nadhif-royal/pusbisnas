@@ -39,6 +39,17 @@
         "Instansi"
       ],
       "issue_date": "2026-12-22"
+    },
+    "appreciation": {
+      "code": "APRE",
+      "label": "Special Appreciation",
+      "public_directory": false,
+      "hide_fields": [
+        "Nama tim",
+        "Instansi"
+      ],
+      "issue_date": "2026-12-24",
+      "note": "Penghargaan khusus dari panitia. Bukan hasil penilaian resmi Dewan Juri."
     }
   },
   "awards": {
@@ -54,7 +65,8 @@
     "Best of Sub Theme": "special",
     "Best Innovation Award": "special",
     "Best Design Award": "special",
-    "Verified Participant": "participant"
+    "Verified Participant": "participant",
+    "Best Prototype & Digital Execution (Special Appreciation)": "appreciation"
   },
   "categories": {
     "Pelajar": [

@@ -32,7 +32,7 @@
     function openCredential(raw) {
         var id = raw.trim().toUpperCase();
         var msg = $('lookup-msg');
-        if (!/^[A-Z0-9]+-[A-Z]{4}-[A-Z0-9]{4,12}$/.test(id)) {
+        if (!/^[A-Z0-9]+-[A-Z]{2,4}-[A-Z0-9]{4,12}$/.test(id)) {
             msg.textContent = 'Format ID tidak dikenali. Contoh format: IEF26-PART-0001.';
             return;
         }

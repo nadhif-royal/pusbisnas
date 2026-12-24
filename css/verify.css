@@ -52,6 +52,10 @@ dd { font-weight: 500; overflow-wrap: anywhere; }
 .tier-bronze { --accent: #CD7F32; }
 .tier-special { --accent: #10B981; }
 .tier-participant { --accent: #60A5FA; }
+.tier-platinum { --accent: #E5E9F0; }
+.tier-appreciation { --accent: #C4B5FD; }
+.tier-note { margin: 0 0 14px; font-size: .88rem; color: var(--muted, #94a3b8); line-height: 1.5; }
+.tier-highschool { --accent: #6C9BFF; }
 
 .hero { text-align: center; margin-bottom: 44px; padding: 36px 20px 30px; border: 1px solid var(--line); border-radius: 20px; background: radial-gradient(ellipse at 50% 0%, rgba(200, 157, 40, .12), transparent 65%), var(--card); }
 .hero h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); }
@@ -99,6 +103,9 @@ html.light .tier-silver { --accent: #5b6472; }
 html.light .tier-bronze { --accent: #96561a; }
 html.light .tier-special { --accent: #0f7a55; }
 html.light .tier-participant { --accent: #1d5fb8; }
+html.light .tier-platinum { --accent: #475569; }
+html.light .tier-appreciation { --accent: #6d4fc2; }
+html.light .tier-highschool { --accent: #1d4ed8; }
 
 /* Kartu bagikan */
 #share-dialog { margin: auto; width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); color: var(--text); }
