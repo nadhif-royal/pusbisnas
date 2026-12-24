@@ -9,7 +9,7 @@
   "nib": "0401260002686",
   "issue_date": "2027-04-14",
   "base_url": "https://www.pusbisnas.com",
-  "linkedin_organization_id": "",
+  "linkedin_organization_id": "112457109",
   "tiers": {
     "platinum": {"code": "PLAT", "label": "Platinum", "public_directory": true},
     "gold": {"code": "GOLD", "label": "Gold", "public_directory": true},
