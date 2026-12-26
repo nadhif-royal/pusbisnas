@@ -1,1 +1,1362 @@
-[]
+[
+ {
+  "id": "IEF26-GOLD-S0003",
+  "nama": "Fredrich Gerrald Choekoerde",
+  "tim": "The Fantastic 3",
+  "instansi": "SMA Santa Theresia",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Juara 1",
+  "tier": "gold"
+ },
+ {
+  "id": "IEF26-GOLD-S0001",
+  "nama": "Nixon Elnathan Dermawan",
+  "tim": "The Fantastic 3",
+  "instansi": "SMAK 2 Penabur",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Juara 1",
+  "tier": "gold"
+ },
+ {
+  "id": "IEF26-GOLD-S0002",
+  "nama": "Xavian Dhanendra Pandya Putro",
+  "tim": "The Fantastic 3",
+  "instansi": "Kolese Kanisius",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Juara 1",
+  "tier": "gold"
+ },
+ {
+  "id": "IEF26-SILV-S0005",
+  "nama": "Effrein Nathanael Manadi",
+  "tim": "Centara",
+  "instansi": "SMA Citra Berkat Tangerang",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Juara 2",
+  "tier": "gold"
+ },
+ {
+  "id": "IEF26-SILV-S0004",
+  "nama": "Keisha Centa Putri",
+  "tim": "Centara",
+  "instansi": "SMA Citra Berkat Tangerang",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Juara 2",
+  "tier": "gold"
+ },
+ {
+  "id": "IEF26-BRON-S0008",
+  "nama": "Amirah Khansa",
+  "tim": "Panit Horeg",
+  "instansi": "SMAN 3 Sidoarjo",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Juara 3",
+  "tier": "gold"
+ },
+ {
+  "id": "IEF26-BRON-S0007",
+  "nama": "Bilal Nur Jabbaaru",
+  "tim": "Panit Horeg",
+  "instansi": "SMAN 3 Sidoarjo",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Juara 3",
+  "tier": "gold"
+ },
+ {
+  "id": "IEF26-BRON-S0006",
+  "nama": "Nisrina Nabila Al Hamidah",
+  "tim": "Panit Horeg",
+  "instansi": "SMAN 3 Sidoarjo",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Juara 3",
+  "tier": "gold"
+ },
+ {
+  "id": "IEF26-SPEC-S0010",
+  "nama": "Afra Naylah Arkana",
+  "tim": "AKSANTARA",
+  "instansi": "SMAN 3 Nunukan",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Juara Harapan 1",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-S0018",
+  "nama": "Aufa Khairunnisa Salsabila",
+  "tim": "DwiKarsa",
+  "instansi": "SMAN 1 Klaten",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Juara Harapan 1",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-S0013",
+  "nama": "Christyo Alviano",
+  "tim": "Garuda Goldenpreuner",
+  "instansi": "SMK Maitreyawira Batam",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Juara Harapan 1",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-S0014",
+  "nama": "Fiona Chandrianti",
+  "tim": "Garuda Goldenpreuner",
+  "instansi": "SMK Maitreyawira Batam",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Juara Harapan 1",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-S0011",
+  "nama": "Hafisya Kyranie",
+  "tim": "AKSANTARA",
+  "instansi": "SMAN 3 Nunukan",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Juara Harapan 1",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-S0012",
+  "nama": "Lutfi Dwi Putra",
+  "tim": "Pemuda Sintaks",
+  "instansi": "SMK Negeri 1 Surabaya",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Juara Harapan 1",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-S0015",
+  "nama": "Nelson Laurent",
+  "tim": "Garuda Goldenpreuner",
+  "instansi": "SMK Maitreyawira Batam",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Juara Harapan 1",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-S0016",
+  "nama": "Rakendra Caesar Ghifari Waworundeng",
+  "tim": "When yh?",
+  "instansi": "SMA Avicenna Jagakarsa",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Juara Harapan 1",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-S0019",
+  "nama": "Syafa Bunga Novitasari",
+  "tim": "Block Blast",
+  "instansi": "SMAN 3 Malang",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Juara Harapan 1",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-S0017",
+  "nama": "Thalita Aqila Nadif",
+  "tim": "DwiKarsa",
+  "instansi": "SMAN 1 Klaten",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Juara Harapan 1",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-S0009",
+  "nama": "Zahira Putri Rahmadani",
+  "tim": "AKSANTARA",
+  "instansi": "SMAN 3 Nunukan",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Juara Harapan 1",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-S0021",
+  "nama": "Gayatri Widya Kartika Dewi",
+  "tim": "Tim jos jis",
+  "instansi": "SMKN 1 Pungging",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Juara Harapan 2",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-S0020",
+  "nama": "Muhammad Irfan Febrianto",
+  "tim": "Tim jos jis",
+  "instansi": "SMKN 1 Pungging",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Juara Harapan 2",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-S0022",
+  "nama": "Almeera Firdausy Kinasih",
+  "tim": "Localicious",
+  "instansi": "SMAN 4 Semarang",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Juara Harapan 3",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-S0024",
+  "nama": "Fahraz Gustiana Erdi Nugraha",
+  "tim": "Mamah restu, kita mah hayu!",
+  "instansi": "SMAN 1 Ciamis",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Juara Harapan 3",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-S0023",
+  "nama": "Imanuela Ellena Beru Surbakti",
+  "tim": "Localicious",
+  "instansi": "SMAN 4 Semarang",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Juara Harapan 3",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-S0025",
+  "nama": "Malika Kilasa Alya",
+  "tim": "Mamah restu, kita mah hayu!",
+  "instansi": "SMAN 1 Ciamis",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Juara Harapan 3",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-S0027",
+  "nama": "Abdullah Afzaal Fawwaz Wahyudi",
+  "tim": "MAJU TAK GENTAR",
+  "instansi": "MA Unggulan Amanatul Ummah Program MBI",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0039",
+  "nama": "Agnetha Shiella Putri Firmansyah",
+  "tim": "One2Three",
+  "instansi": "SMK Telkom Malang",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0042",
+  "nama": "Akhdan Mahya Syafiq",
+  "tim": "TITUT ENERGY",
+  "instansi": "SMKS Cyber Media",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0032",
+  "nama": "Amanda Azka Mardhiyana",
+  "tim": "Chikuro Panularan",
+  "instansi": "SMA Negeri 3 Surakarta",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0049",
+  "nama": "Angela Zhang",
+  "tim": "#1 Larpers",
+  "instansi": "SMA Citra Berkat Tangerang",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0041",
+  "nama": "Asyifa Almira Shahada",
+  "tim": "One2Three",
+  "instansi": "SMK Telkom Malang",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0031",
+  "nama": "Ayduha Rahmah Nur Aini",
+  "tim": "Chikuro Panularan",
+  "instansi": "SMA Negeri 3 Surakarta",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0028",
+  "nama": "Bayu Firdaus",
+  "tim": "MAJU TAK GENTAR",
+  "instansi": "MA Unggulan Amanatul Ummah Program MBI",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0035",
+  "nama": "Berliana Nagita Octavia",
+  "tim": "TIM BISMILLAH SUKSES",
+  "instansi": "SMAN 11 Surabaya",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0038",
+  "nama": "Bertrand Nathanael Prasetyo",
+  "tim": "Beaver",
+  "instansi": "SMAK 1 PENABUR Jakarta",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0026",
+  "nama": "Danish Putra Ramadhiansyah",
+  "tim": "MAJU TAK GENTAR",
+  "instansi": "MA Unggulan Amanatul Ummah Program MBI",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0045",
+  "nama": "Faiz Dzikri Al Fajri",
+  "tim": "Nastan group",
+  "instansi": "MAN 2 Kota Bengkulu",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0034",
+  "nama": "Febriana Octa Amalia",
+  "tim": "TIM BISMILLAH SUKSES",
+  "instansi": "SMAN 11 Surabaya",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0030",
+  "nama": "I Ketut Gede Darma Artha Wisesa",
+  "tim": "TwoVenture",
+  "instansi": "SMA Negeri 7 Denpasar",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0029",
+  "nama": "Kadek Devi Purniasih",
+  "tim": "TwoVenture",
+  "instansi": "SMA Negeri 8 Denpasar",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0040",
+  "nama": "Khoirunnisa’ Azzahro",
+  "tim": "One2Three",
+  "instansi": "SMK Telkom Malang",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0048",
+  "nama": "Kimi Jehovah Jireh",
+  "tim": "#1 Larpers",
+  "instansi": "SMA Citra Berkat Tangerang",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0047",
+  "nama": "Muhammad Alif Ardiansyah",
+  "tim": "Nastan group",
+  "instansi": "MAN 2 Kota Bengkulu",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0036",
+  "nama": "Nafisa Almira Nursulistiyo",
+  "tim": "TIM BISMILLAH SUKSES",
+  "instansi": "SMAN 11 Surabaya",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0043",
+  "nama": "Nur Fadilah Rahma",
+  "tim": "Nur Fadilah Rahma",
+  "instansi": "SMK Muhammadiyah 1 Gresik",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0044",
+  "nama": "Nur Faizah",
+  "tim": "Nur Fadilah Rahma",
+  "instansi": "SMK Muhammadiyah 1 Gresik",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0050",
+  "nama": "Sabrina Apriliana Hutauruk",
+  "tim": "#1 Larpers",
+  "instansi": "SMA Citra Berkat Tangerang",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0037",
+  "nama": "Veera Lalita Chairil",
+  "tim": "Beaver",
+  "instansi": "SMAK 1 PENABUR Jakarta",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0033",
+  "nama": "Zephaniah Hansen Gerald Indargo",
+  "tim": "Chikuro Panularan",
+  "instansi": "SMA Negeri 3 Surakarta",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0046",
+  "nama": "Ziyad Zaini Assajad",
+  "tim": "Nastan group",
+  "instansi": "MAS Ummul Quro Al Islami",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0061",
+  "nama": "Adinda Ramadhani",
+  "tim": "ShiftPath",
+  "instansi": "SMK Telkom Malang",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0080",
+  "nama": "Ahmad Afham Billah Aftoni",
+  "tim": "Pal Sriadi",
+  "instansi": "MAN 2 Kota Malang",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0052",
+  "nama": "Allysa Febriana",
+  "tim": "NASCORA",
+  "instansi": "SMK Muhammadiyah 1 Gresik",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0067",
+  "nama": "Arkananta Wiratmaja",
+  "tim": "MIKAZUL",
+  "instansi": "SMA Progresif Bumi Shalawat",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0060",
+  "nama": "Cleosya Kapita Bilqist",
+  "tim": "ShiftPath",
+  "instansi": "SMK Telkom Malang",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0073",
+  "nama": "Darell Pratama Wijaya",
+  "tim": "ElCePe KSD",
+  "instansi": "SMAK 1 BPK PENABUR Bandung",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0056",
+  "nama": "Dwi Afrilia Rachma",
+  "tim": "CANGKRIUK",
+  "instansi": "SMK Muhammadiyah 1 Gresik",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0057",
+  "nama": "Dwi Ramadini",
+  "tim": "CANGKRIUK",
+  "instansi": "SMK Muhammadiyah 1 Gresik",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0055",
+  "nama": "Elva Listyowati",
+  "tim": "Green Creators",
+  "instansi": "SMK Muhammadiyah 1 Gresik",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0069",
+  "nama": "Hasby Wira Al Muflih",
+  "tim": "Bisnis Addict",
+  "instansi": "SMK Negeri 4 Bandung",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0051",
+  "nama": "Huriyah Ibtisamah Isyroq",
+  "tim": "NASCORA",
+  "instansi": "SMK Muhammadiyah 1 Gresik",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0078",
+  "nama": "Ilfana Nur Syabilla",
+  "tim": "Novus Eight",
+  "instansi": "SMA Negeri 5 Yogyakarta",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0077",
+  "nama": "Imasayu Nofa Adiandari",
+  "tim": "Lestari",
+  "instansi": "SMAN 2 Kuta",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0075",
+  "nama": "Kadek Octa Citra Dewi",
+  "tim": "Lestari",
+  "instansi": "SMAN 2 Kuta",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0071",
+  "nama": "Khaira Naura Khalishah",
+  "tim": "Bisnis Addict",
+  "instansi": "SMK Negeri 4 Bandung",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0053",
+  "nama": "Khumayraa' Tukhfatul Jannah",
+  "tim": "NASCORA",
+  "instansi": "SMK Muhammadiyah 1 Gresik",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0066",
+  "nama": "Mikail Akbar Cosentino Mahrus",
+  "tim": "MIKAZUL",
+  "instansi": "SMA Progresif Bumi Shalawat",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0065",
+  "nama": "Muhammad Abdillah Izzulhaq",
+  "tim": "MIKAZUL",
+  "instansi": "SMA Progresif Bumi Shalawat",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0079",
+  "nama": "Muhammad Bima Iltizam Katjasungkana",
+  "tim": "Pal Sriadi",
+  "instansi": "MAN 2 Kota Malang",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0070",
+  "nama": "Muhammad Khalifa Aisy Hafiy",
+  "tim": "Bisnis Addict",
+  "instansi": "SMK Negeri 4 Bandung",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0076",
+  "nama": "Ni Kadek Yulia Aruna Devika",
+  "tim": "Lestari",
+  "instansi": "SMAN 2 Kuta",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0072",
+  "nama": "Pricilla Anastasia Shinju",
+  "tim": "ElCePe KSD",
+  "instansi": "SMAK 1 BPK PENABUR Bandung",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0062",
+  "nama": "Puspita Catur Anggraini",
+  "tim": "Shinning",
+  "instansi": "SMAN 1 Kedamean",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0054",
+  "nama": "Putri Sonya Romadloni",
+  "tim": "Green Creators",
+  "instansi": "SMK Muhammadiyah 1 Gresik",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0059",
+  "nama": "Radine Dygtastya Rahmadhani",
+  "tim": "ShiftPath",
+  "instansi": "SMK Telkom Malang",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0074",
+  "nama": "Shane Nicholas Darmawan",
+  "tim": "ElCePe KSD",
+  "instansi": "SMAK 1 BPK PENABUR Bandung",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0064",
+  "nama": "Shila Aprilia Dewi",
+  "tim": "Shinning",
+  "instansi": "SMAN 1 Kedamean",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0063",
+  "nama": "Talita Qadriyah Zein",
+  "tim": "Shinning",
+  "instansi": "SMAN 1 Kedamean",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0058",
+  "nama": "Tri Novita Rohmah",
+  "tim": "CANGKRIUK",
+  "instansi": "SMK Muhammadiyah 1 Gresik",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0081",
+  "nama": "Tristan Rafa El Fatih",
+  "tim": "Pal Sriadi",
+  "instansi": "MAN 2 Kota Malang",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0068",
+  "nama": "Vincent Fernando Hartanto",
+  "tim": "Sehat Selalu",
+  "instansi": "SMA Pelita Cemerlang",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0102",
+  "nama": "Ahmad Fadlan Mirza Priyadhani",
+  "tim": "INSPIRE TEAM",
+  "instansi": "MAN 1 Kudus",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0112",
+  "nama": "Alicesya Pramesti Mirza Lubis",
+  "tim": "ApexTrio",
+  "instansi": "SMA Negeri 1 Jombang",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0098",
+  "nama": "Angelina Then",
+  "tim": "kerjAI",
+  "instansi": "SMK Maitreyawira Batam",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0106",
+  "nama": "Asyifa Syafina Naldo",
+  "tim": "Dede Hebat",
+  "instansi": "SMAI Dian Didaktika Cinere",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0084",
+  "nama": "Azarine Atalia Artanti",
+  "tim": "CAH TOEBAN",
+  "instansi": "MAN 1 Tuban",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0093",
+  "nama": "Baby Aurelia Bagotz Purda",
+  "tim": "The V1sionaries",
+  "instansi": "SMAK 1 PENABUR Jakarta",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0110",
+  "nama": "Belinda Tsuraya Zahira Hartanti",
+  "tim": "Lily of the valley",
+  "instansi": "SMA Negeri 13 Semarang",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0108",
+  "nama": "Britney Keisya Aqila Putri",
+  "tim": "Dede Hebat",
+  "instansi": "SMAI Dian Didaktika Cinere",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0109",
+  "nama": "Chika Aulia Wijayanti",
+  "tim": "Lily of the valley",
+  "instansi": "SMA Negeri 13 Semarang",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0085",
+  "nama": "Christela Helena ML Kolimo",
+  "tim": "KOLITAM",
+  "instansi": "SMA Unggul Del",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0090",
+  "nama": "Dadan Nawalludin",
+  "tim": "NEPLE SMART SYSTEM",
+  "instansi": "SMKN 1 Plered",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0105",
+  "nama": "Evelyn Clarence",
+  "tim": "subsidi",
+  "instansi": "SMK Maitreyawira Batam",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0092",
+  "nama": "Fabiola Jane Susanto",
+  "tim": "The V1sionaries",
+  "instansi": "SMAK 1 PENABUR Jakarta",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0089",
+  "nama": "Faris Arya Dirwas Rizqullah",
+  "tim": "NEPLE SMART SYSTEM",
+  "instansi": "SMKN 1 Plered",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0111",
+  "nama": "Farrell Miftachul Azzam",
+  "tim": "Lily of the valley",
+  "instansi": "SMA Negeri 13 Semarang",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0094",
+  "nama": "Felix Susanto Herdi",
+  "tim": "The V1sionaries",
+  "instansi": "SMAK 1 PENABUR Jakarta",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0088",
+  "nama": "Huda Marik Awalludin",
+  "tim": "NEPLE SMART SYSTEM",
+  "instansi": "SMKN 1 Plered",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0107",
+  "nama": "Iffah Amaliyah Putri",
+  "tim": "Dede Hebat",
+  "instansi": "SMAI Dian Didaktika Cinere",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0113",
+  "nama": "Kayla Rizky Amalya",
+  "tim": "ApexTrio",
+  "instansi": "SMA Negeri 1 Jombang",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0086",
+  "nama": "Melani Oktoberliana Simatupang",
+  "tim": "KOLITAM",
+  "instansi": "SMA Unggul Del",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0099",
+  "nama": "Michaela Angeline Ng",
+  "tim": "kerjAI",
+  "instansi": "SMK Maitreyawira Batam",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0101",
+  "nama": "Muhammad Nazih Furqon",
+  "tim": "INSPIRE TEAM",
+  "instansi": "MAN 1 Kudus",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0095",
+  "nama": "Nadia MetaLiza",
+  "tim": "Nadia MetaLiza",
+  "instansi": "SMK Muhammadiyah 1 Gresik",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0096",
+  "nama": "Nailatin Zakiya",
+  "tim": "Nadia MetaLiza",
+  "instansi": "SMK Muhammadiyah 1 Gresik",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0103",
+  "nama": "Rafa Fisabilillah Putra Adil",
+  "tim": "INSPIRE TEAM",
+  "instansi": "MAN 1 Kudus",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0114",
+  "nama": "Sabrina Dinda Kirana Ratri",
+  "tim": "ApexTrio",
+  "instansi": "SMA Negeri 1 Jombang",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0083",
+  "nama": "Saiyidatina Dewi Balqis",
+  "tim": "CAH TOEBAN",
+  "instansi": "MAN 1 Tuban",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0082",
+  "nama": "Savina An Najwa",
+  "tim": "CAH TOEBAN",
+  "instansi": "MAN 1 Tuban",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0087",
+  "nama": "Sergio Pramono Sidabalok",
+  "tim": "KOLITAM",
+  "instansi": "SMA Unggul Del",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0100",
+  "nama": "Shintya Julyana",
+  "tim": "kerjAI",
+  "instansi": "SMK Maitreyawira Batam",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0097",
+  "nama": "Silvia Nur Aulia",
+  "tim": "Nadia MetaLiza",
+  "instansi": "SMK Muhammadiyah 1 Gresik",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0104",
+  "nama": "Sydney Ethanael Santosa",
+  "tim": "subsidi",
+  "instansi": "SMK Maitreyawira Batam",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0091",
+  "nama": "Valencia Laurence Arifin",
+  "tim": "Valencia Laurence Arifin",
+  "instansi": "SMA Negeri 5 Surabaya",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-S0116",
+  "nama": "Afra Naylah Arkana",
+  "tim": "AKSANTARA",
+  "instansi": "SMAN 3 Nunukan",
+  "kategori": "Pelajar",
+  "subtema": "Social Enterprise",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-S0134",
+  "nama": "Ahmad Afham Billah Aftoni",
+  "tim": "Pal Sriadi",
+  "instansi": "MAN 2 Kota Malang",
+  "kategori": "Pelajar",
+  "subtema": "Fintech",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-S0124",
+  "nama": "Aufa Khairunnisa Salsabila",
+  "tim": "DwiKarsa",
+  "instansi": "SMAN 1 Klaten",
+  "kategori": "Pelajar",
+  "subtema": "Edutech",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-S0119",
+  "nama": "Christyo Alviano",
+  "tim": "Garuda Goldenpreuner",
+  "instansi": "SMK Maitreyawira Batam",
+  "kategori": "Pelajar",
+  "subtema": "Tech, Hardware & AI",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-S0120",
+  "nama": "Fiona Chandrianti",
+  "tim": "Garuda Goldenpreuner",
+  "instansi": "SMK Maitreyawira Batam",
+  "kategori": "Pelajar",
+  "subtema": "Tech, Hardware & AI",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-S0127",
+  "nama": "Gayatri Widya Kartika Dewi",
+  "tim": "Tim jos jis",
+  "instansi": "SMKN 1 Pungging",
+  "kategori": "Pelajar",
+  "subtema": "Healthcare & Wellness",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-S0117",
+  "nama": "Hafisya Kyranie",
+  "tim": "AKSANTARA",
+  "instansi": "SMAN 3 Nunukan",
+  "kategori": "Pelajar",
+  "subtema": "Social Enterprise",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-S0118",
+  "nama": "Lutfi Dwi Putra",
+  "tim": "Pemuda Sintaks",
+  "instansi": "SMK Negeri 1 Surabaya",
+  "kategori": "Pelajar",
+  "subtema": "Creative Economy & Tourism",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-S0133",
+  "nama": "Muhammad Bima Iltizam Katjasungkana",
+  "tim": "Pal Sriadi",
+  "instansi": "MAN 2 Kota Malang",
+  "kategori": "Pelajar",
+  "subtema": "Fintech",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-S0126",
+  "nama": "Muhammad Irfan Febrianto",
+  "tim": "Tim jos jis",
+  "instansi": "SMKN 1 Pungging",
+  "kategori": "Pelajar",
+  "subtema": "Healthcare & Wellness",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-S0121",
+  "nama": "Nelson Laurent",
+  "tim": "Garuda Goldenpreuner",
+  "instansi": "SMK Maitreyawira Batam",
+  "kategori": "Pelajar",
+  "subtema": "Tech, Hardware & AI",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-S0122",
+  "nama": "Rakendra Caesar Ghifari Waworundeng",
+  "tim": "When yh?",
+  "instansi": "SMA Avicenna Jagakarsa",
+  "kategori": "Pelajar",
+  "subtema": "AgriTech & F&B",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-S0125",
+  "nama": "Syafa Bunga Novitasari",
+  "tim": "Block Blast",
+  "instansi": "SMAN 3 Malang",
+  "kategori": "Pelajar",
+  "subtema": "Green Business & Sustainability",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-S0123",
+  "nama": "Thalita Aqila Nadif",
+  "tim": "DwiKarsa",
+  "instansi": "SMAN 1 Klaten",
+  "kategori": "Pelajar",
+  "subtema": "Edutech",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-S0135",
+  "nama": "Tristan Rafa El Fatih",
+  "tim": "Pal Sriadi",
+  "instansi": "MAN 2 Kota Malang",
+  "kategori": "Pelajar",
+  "subtema": "Fintech",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-S0136",
+  "nama": "Valencia Laurence Arifin",
+  "tim": "Valencia Laurence Arifin",
+  "instansi": "SMA Negeri 5 Surabaya",
+  "kategori": "Pelajar",
+  "subtema": "Retail & Supply Chain",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-S0115",
+  "nama": "Zahira Putri Rahmadani",
+  "tim": "AKSANTARA",
+  "instansi": "SMAN 3 Nunukan",
+  "kategori": "Pelajar",
+  "subtema": "Social Enterprise",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-S0131",
+  "nama": "Berliana Nagita Octavia",
+  "tim": "TIM BISMILLAH SUKSES",
+  "instansi": "SMAN 11 Surabaya",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Best Innovation Award",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-S0130",
+  "nama": "Febriana Octa Amalia",
+  "tim": "TIM BISMILLAH SUKSES",
+  "instansi": "SMAN 11 Surabaya",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Best Innovation Award",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-S0132",
+  "nama": "Nafisa Almira Nursulistiyo",
+  "tim": "TIM BISMILLAH SUKSES",
+  "instansi": "SMAN 11 Surabaya",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Best Innovation Award",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-S0128",
+  "nama": "Almeera Firdausy Kinasih",
+  "tim": "Localicious",
+  "instansi": "SMAN 4 Semarang",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Best Design Award",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-S0129",
+  "nama": "Imanuela Ellena Beru Surbakti",
+  "tim": "Localicious",
+  "instansi": "SMAN 4 Semarang",
+  "kategori": "Pelajar",
+  "subtema": "",
+  "predikat": "Best Design Award",
+  "tier": "special"
+ }
+]

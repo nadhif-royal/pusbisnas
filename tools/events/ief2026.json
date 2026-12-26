@@ -13,22 +13,26 @@
     "gold": {
       "code": "GOLD",
       "label": "Gold",
-      "public_directory": true
+      "public_directory": true,
+      "issue_date": "2026-12-26"
     },
     "silver": {
       "code": "SILV",
       "label": "Silver",
-      "public_directory": true
+      "public_directory": true,
+      "issue_date": "2026-12-26"
     },
     "bronze": {
       "code": "BRON",
       "label": "Bronze",
-      "public_directory": true
+      "public_directory": true,
+      "issue_date": "2026-12-26"
     },
     "special": {
       "code": "SPEC",
       "label": "Special Award",
-      "public_directory": true
+      "public_directory": true,
+      "issue_date": "2026-12-26"
     },
     "participant": {
       "code": "PART",
@@ -99,10 +103,7 @@
     "one_team_per_category": [
       "Juara 1",
       "Juara 2",
-      "Juara 3",
-      "Juara Harapan 1",
-      "Juara Harapan 2",
-      "Juara Harapan 3"
+      "Juara 3"
     ],
     "one_team_per_subtema": [
       "Best of Sub Theme"
