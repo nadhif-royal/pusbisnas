@@ -177,7 +177,11 @@ def render(cfg, row, tier, badge, shown):
     params.update(issueYear=year, issueMonth=month, certId=cid, certUrl=url)
     linkedin = "https://www.linkedin.com/profile/add?" + urlencode(params, quote_via=quote)
 
-    title = f"{row['nama_lengkap']}: {award}"
+    # Satu ID bisa dipegang lebih dari satu orang (kasus sertifikat susulan): pisahkan dengan " | " di CSV
+    names = [n.strip() for n in row["nama_lengkap"].split("|") if n.strip()]
+    names_plain = " & ".join(names)
+    names_html = "<br>".join(e(n) for n in names)
+    title = f"{names_plain}: {award}"
     desc = f"Kredensial resmi {cfg['label']} dari {cfg['issuer']}. ID {cid}."
     og_image = f'<meta property="og:image" content="{e(base + badge)}">' if badge else ""
     image = (f'<img class="badge-img" src="{e(shown)}" width="680" height="680" decoding="async" '
@@ -202,7 +206,7 @@ def render(cfg, row, tier, badge, shown):
     caption = (f"Bangga menjadi bagian dari {cfg['full_name']} sebagai {award}!\n\n"
                f"Terima kasih {thanks} atas ruang belajar dan kompetisinya. "
                f"Kredensial resmi ini dapat diverifikasi di:\n{url}\n\n{tags}").strip()
-    share_attrs = (f'data-share-id="{e(cid)}" data-share-name="{e(row["nama_lengkap"])}" '
+    share_attrs = (f'data-share-id="{e(cid)}" data-share-name="{e(names_plain)}" '
                    f'data-share-award="{e(award)}" data-share-event="{e(cfg["label"])}" '
                    f'data-share-url="{e(url)}" data-share-badge="{e(shown or "")}" '
                    f'data-share-accent="{cfg.get("accents", {}).get(tier) or ACCENTS[tier]}" data-share-caption="{e(caption).replace(chr(10), "&#10;")}"')
@@ -242,7 +246,7 @@ def render(cfg, row, tier, badge, shown):
     <div class="credential-art">{image}</div>
     <div class="credential-body">
       <p class="status">Kredensial resmi terverifikasi</p>
-      <h1>{e(row['nama_lengkap'])}</h1>
+      <h1>{names_html}</h1>
       <p class="award">{e(award)}</p>
       <p class="event">{e(cfg['full_name'])}</p>
       <dl>{items}</dl>{note}
