@@ -130,9 +130,9 @@ def check_rules(cfg, rows):
         if award in rules.get("one_team_per_category", []):
             slot = (award, cat)
         elif award in rules.get("one_team_national", []):
-            slot = (award, "nasional")
+            slot = (award, f"{cat}")  # satu pemenang per kategori (Pelajar dan Mahasiswa dinilai terpisah)
         elif award in rules.get("one_team_per_subtema", []):
-            slot = (award, row["subtema"].casefold())
+            slot = (award, f'{row["subtema"].casefold()}, {cat}')
             if "lainnya" in row["subtema"].casefold():
                 errors.append(f"{row['nama_lengkap']}: sub tema Lainnya tidak bisa menerima {award}")
         elif award in rules.get("max_teams", {}):

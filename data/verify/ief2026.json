@@ -1,5 +1,1485 @@
 [
  {
+  "id": "IEF26-GOLD-M0002",
+  "nama": "Aurora Benedicta Christiatmojo",
+  "tim": "Louis Gank",
+  "instansi": "Universitas Merdeka Malang",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara 1",
+  "tier": "gold"
+ },
+ {
+  "id": "IEF26-GOLD-M0003",
+  "nama": "Immel Aprilia Sugianto",
+  "tim": "Louis Gank",
+  "instansi": "Universitas Merdeka Malang",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara 1",
+  "tier": "gold"
+ },
+ {
+  "id": "IEF26-GOLD-M0001",
+  "nama": "Louis Fernando Irawan",
+  "tim": "Louis Gank",
+  "instansi": "Universitas Merdeka Malang",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara 1",
+  "tier": "gold"
+ },
+ {
+  "id": "IEF26-SILV-M0004",
+  "nama": "Elsa Rahmatika Devi",
+  "tim": "Iphone Kupi",
+  "instansi": "Universitas Negeri Surabaya",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara 2",
+  "tier": "gold"
+ },
+ {
+  "id": "IEF26-SILV-M0006",
+  "nama": "Nadiah Amani",
+  "tim": "Iphone Kupi",
+  "instansi": "Universitas Negeri Surabaya",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara 2",
+  "tier": "gold"
+ },
+ {
+  "id": "IEF26-SILV-M0005",
+  "nama": "Naomi Fransisca",
+  "tim": "Iphone Kupi",
+  "instansi": "Universitas Negeri Surabaya",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara 2",
+  "tier": "gold"
+ },
+ {
+  "id": "IEF26-BRON-M0007",
+  "nama": "Muhammad Rifky Hidayat",
+  "tim": "Couple Ganas",
+  "instansi": "UIN Syarif Hidayatullah Jakarta",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara 3",
+  "tier": "gold"
+ },
+ {
+  "id": "IEF26-BRON-M0008",
+  "nama": "Najla Zahra Pramesti",
+  "tim": "Couple Ganas",
+  "instansi": "Telkom University",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara 3",
+  "tier": "gold"
+ },
+ {
+  "id": "IEF26-SPEC-M0010",
+  "nama": "Azmi Nur Azizah",
+  "tim": "Bismillah Doa Ibu",
+  "instansi": "Universitas Negeri Malang",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara Harapan 1",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-M0009",
+  "nama": "Dhaifullah Gymnastiar Farras",
+  "tim": "Bismillah Doa Ibu",
+  "instansi": "Universitas Negeri Malang",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara Harapan 1",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-M0011",
+  "nama": "Nuria Alfisana Yudha",
+  "tim": "Bismillah Doa Ibu",
+  "instansi": "Universitas Negeri Malang",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara Harapan 1",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-M0014",
+  "nama": "Raisa Fazila",
+  "tim": "Tugas Bu Poppy",
+  "instansi": "Universitas Mulawarman",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara Harapan 1",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-M0013",
+  "nama": "Salwa Khairina Aulia Hasbullah",
+  "tim": "Tugas Bu Poppy",
+  "instansi": "Universitas Mulawarman",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara Harapan 1",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-M0012",
+  "nama": "Tiara Nada Assadat",
+  "tim": "Tugas Bu Poppy",
+  "instansi": "Universitas Mulawarman",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara Harapan 1",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-M0020",
+  "nama": "Ahmad Nabil Hendrawan",
+  "tim": "Relumni4",
+  "instansi": "Universitas Darul Ulum Islamic Centre Sudirman (UNDARIS)",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara Harapan 2",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-M0017",
+  "nama": "indah Bila Rahmawati",
+  "tim": "Tim Phinisi",
+  "instansi": "Universitas Negeri Makassar",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara Harapan 2",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-M0019",
+  "nama": "Kristin Setyorini",
+  "tim": "Relumni4",
+  "instansi": "Universitas Sebelas Maret",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara Harapan 2",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-M0015",
+  "nama": "Muh Syarif Hidayatullah Afdal Aspan",
+  "tim": "Tim Phinisi",
+  "instansi": "Universitas Negeri Makassar",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara Harapan 2",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-M0022",
+  "nama": "Nada Lathifah Khoirunissa",
+  "tim": "TRIONA TEAM",
+  "instansi": "Universitas Pembangunan Nasional \"Veteran\" Yogyakarta",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara Harapan 2",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-M0023",
+  "nama": "Nadia Salsabila Adni",
+  "tim": "TRIONA TEAM",
+  "instansi": "Universitas Pembangunan Nasional \"Veteran\" Yogyakarta",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara Harapan 2",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-M0018",
+  "nama": "Najib 'Ali",
+  "tim": "Relumni4",
+  "instansi": "Polbangtan YoMa",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara Harapan 2",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-M0021",
+  "nama": "Najlaa Rahmita Salmaa",
+  "tim": "TRIONA TEAM",
+  "instansi": "Universitas Pembangunan Nasional \"Veteran\" Yogyakarta",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara Harapan 2",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-M0016",
+  "nama": "Wahda Putri Maulia",
+  "tim": "Tim Phinisi",
+  "instansi": "Universitas Negeri Makassar",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara Harapan 2",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-M0029",
+  "nama": "Afifatus Zahro",
+  "tim": "Insyaallah Best Team",
+  "instansi": "Universitas Negeri Yogyakarta",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara Harapan 3",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-M0026",
+  "nama": "Bobi Waruwu",
+  "tim": "OneWay",
+  "instansi": "Universitas Pelita Bangsa",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara Harapan 3",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-M0027",
+  "nama": "Dela Ameliawati",
+  "tim": "Insyaallah Best Team",
+  "instansi": "Universitas Negeri Yogyakarta",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara Harapan 3",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-M0024",
+  "nama": "Firna Yulita Pasaribu",
+  "tim": "Lupa Turu",
+  "instansi": "IPB University",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara Harapan 3",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-M0028",
+  "nama": "Nur Indah Aulia",
+  "tim": "Insyaallah Best Team",
+  "instansi": "Universitas Negeri Yogyakarta",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara Harapan 3",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-M0025",
+  "nama": "Nurul Hamidiah Qutsi",
+  "tim": "Lupa Turu",
+  "instansi": "IPB University",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Juara Harapan 3",
+  "tier": "silver"
+ },
+ {
+  "id": "IEF26-SPEC-M0059",
+  "nama": "Adinda Nurul Aini",
+  "tim": "Duospark",
+  "instansi": "Universitas Negeri Surabaya",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0036",
+  "nama": "Alifia Meida Indrayati",
+  "tim": "Kefir Probiotik",
+  "instansi": "Universitas Negeri Malang",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0058",
+  "nama": "Anggun Renanda",
+  "tim": "Duospark",
+  "instansi": "Universitas Negeri Surabaya",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0040",
+  "nama": "Aprina Maulani",
+  "tim": "Sampai Diusir",
+  "instansi": "Politeknik Negeri Bengkalis",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0033",
+  "nama": "Aurel Leia Dewi M",
+  "tim": "Q4",
+  "instansi": "Universitas Indonesia",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0037",
+  "nama": "Bilqis Rojwa Zanufah",
+  "tim": "Kefir Probiotik",
+  "instansi": "Universitas Negeri Malang",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0031",
+  "nama": "Chelsea Maydellaine Kalangi",
+  "tim": "Bubadibako",
+  "instansi": "Universitas Ciputra Makassar",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0044",
+  "nama": "Darren Hugo Romamti",
+  "tim": "Mafia Tongkang",
+  "instansi": "Bina Nusantara University",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0054",
+  "nama": "Dinda Amelia",
+  "tim": "ZADINARA",
+  "instansi": "Universitas Airlangga",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0047",
+  "nama": "Dwi Ananda",
+  "tim": "Synora",
+  "instansi": "Universitas Teuku Umar",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0057",
+  "nama": "Elzza Fitriani Zahra",
+  "tim": "Syifa Ayu Asmana",
+  "instansi": "Universitas Pamulang",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0050",
+  "nama": "Erich Raditya",
+  "tim": "Cocoken",
+  "instansi": "Universitas Sebelas Maret",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0032",
+  "nama": "Esylia Witri Gunawan",
+  "tim": "Bubadibako",
+  "instansi": "Universitas Ciputra Makassar",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0049",
+  "nama": "Fityan Aqilla Achmad",
+  "tim": "Cocoken",
+  "instansi": "Universitas Sebelas Maret",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0045",
+  "nama": "Fredeline Gendhis Sujoko",
+  "tim": "Mafia Tongkang",
+  "instansi": "Bina Nusantara University",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0061",
+  "nama": "GRACE SONYA BR PELAWI",
+  "tim": "Agro Entrepreneur",
+  "instansi": "Universitas Trunojoyo Madura",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0048",
+  "nama": "Jonathan Lesmana",
+  "tim": "Immunia",
+  "instansi": "Institut Teknologi Bandung",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0039",
+  "nama": "Lutvia Brilliana Safitri",
+  "tim": "Kun Fayakun",
+  "instansi": "Universitas Negeri Surabaya",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0063",
+  "nama": "Muchammad Urvan Gibran Ad'dhuha Bi Abra",
+  "tim": "Three of a Kind",
+  "instansi": "Politeknik Keuangan Negara STAN",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0060",
+  "nama": "Muhammad Farhan Syawaludin",
+  "tim": "Agro Entrepreneur",
+  "instansi": "Universitas Trunojoyo Madura",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0065",
+  "nama": "Muhammad Rifqi Rasyiddin",
+  "tim": "Three of a Kind",
+  "instansi": "Politeknik Keuangan Negara STAN",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0035",
+  "nama": "MUHAMMAD TAUFIK HIDAYAT",
+  "tim": "Kefir Probiotik",
+  "instansi": "Universitas Negeri Malang",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0042",
+  "nama": "Namira Fatumuhumaira",
+  "tim": "Sampai Diusir",
+  "instansi": "Politeknik Negeri Bengkalis",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0053",
+  "nama": "Navila Nur Ramadhan",
+  "tim": "Wisuda Tahun Depan",
+  "instansi": "Universitas Negeri Malang",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0046",
+  "nama": "Nelda Wita",
+  "tim": "Synora",
+  "instansi": "Universitas Teuku Umar",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0052",
+  "nama": "Nur Ayuni Ruwiyda",
+  "tim": "Wisuda Tahun Depan",
+  "instansi": "Universitas Negeri Malang",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0064",
+  "nama": "Razzan Fikri Putera Wahydra",
+  "tim": "Three of a Kind",
+  "instansi": "Politeknik Keuangan Negara STAN",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0034",
+  "nama": "Relfa Athailla Shafiqa Nurdin",
+  "tim": "Q4",
+  "instansi": "Universitas Indonesia",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0062",
+  "nama": "Reynold Luiz Hasugian",
+  "tim": "Agro Entrepreneur",
+  "instansi": "Universitas Trunojoyo Madura",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0030",
+  "nama": "Richwellson Phandy",
+  "tim": "Bubadibako",
+  "instansi": "Universitas Ciputra Makassar",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0043",
+  "nama": "Ryuzo Gunawan",
+  "tim": "Mafia Tongkang",
+  "instansi": "Sampoerna University",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0041",
+  "nama": "Sri Rahmadina",
+  "tim": "Sampai Diusir",
+  "instansi": "Politeknik Negeri Bengkalis",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0056",
+  "nama": "Syifa Ayu Asmana",
+  "tim": "Syifa Ayu Asmana",
+  "instansi": "Universitas Sultan Ageng Tirtayasa",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0038",
+  "nama": "Viona Firda Gresiana",
+  "tim": "Kun Fayakun",
+  "instansi": "Universitas Negeri Surabaya",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0051",
+  "nama": "Wahyu Fatikhah Wardani",
+  "tim": "Wisuda Tahun Depan",
+  "instansi": "Universitas Negeri Malang",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0055",
+  "nama": "Zaskia Khoirunnisa",
+  "tim": "ZADINARA",
+  "instansi": "Universitas Ibrahimy",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 10 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0073",
+  "nama": "Adelia Cantika Fadillah",
+  "tim": "Kimpul creative team",
+  "instansi": "Universitas Pancasakti Tegal",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0066",
+  "nama": "Amelia Dwi Ariyanto",
+  "tim": "Tim Duo Amel",
+  "instansi": "Universitas Mercu Buana",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0067",
+  "nama": "Amelia Salsabila",
+  "tim": "Tim Duo Amel",
+  "instansi": "Universitas Mercu Buana",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0092",
+  "nama": "Amirullah",
+  "tim": "Bismillah",
+  "instansi": "Politeknik Negeri Lhokseumawe",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0085",
+  "nama": "Ardi Muhammad Pratama",
+  "tim": "JawShine",
+  "instansi": "Universitas Jenderal Soedirman",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0070",
+  "nama": "Asmalinda Azis",
+  "tim": "Eka cengen",
+  "instansi": "Universitas Muslim Indonesia",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0094",
+  "nama": "Ayu Lestari Putri",
+  "tim": "Tim Anadan",
+  "instansi": "Universitas Diponegoro",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0079",
+  "nama": "Chelsea Early Pasya",
+  "tim": "CEFELI",
+  "instansi": "Universitas Negeri Surabaya",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0074",
+  "nama": "Dharmarani Wulandari",
+  "tim": "Kimpul creative team",
+  "instansi": "Universitas Pancasakti Tegal",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0080",
+  "nama": "Eliesya Rizky Amalia Sugianto",
+  "tim": "CEFELI",
+  "instansi": "Universitas Negeri Surabaya",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0082",
+  "nama": "Eni Nurrahmawati",
+  "tim": "Bismillah Juara",
+  "instansi": "Universitas Negeri Yogyakarta",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0088",
+  "nama": "Fajrul Ramadhani",
+  "tim": "Elite Preneur Team",
+  "instansi": "Universitas Andalas",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0078",
+  "nama": "Ferlita Febriola Putri Anwar",
+  "tim": "CEFELI",
+  "instansi": "Universitas Negeri Surabaya",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0089",
+  "nama": "Fiona Elisya Prianjani",
+  "tim": "Aura Mahal",
+  "instansi": "Universitas Negeri Surabaya",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0081",
+  "nama": "Fita Rokhmatun Munjiyah",
+  "tim": "Bismillah Juara",
+  "instansi": "Universitas Negeri Yogyakarta",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0068",
+  "nama": "Gabrielle Mattea Zaviera",
+  "tim": "Sololove",
+  "instansi": "Universitas Brawijaya",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0084",
+  "nama": "Gildan Fazirel Muhammad",
+  "tim": "JawShine",
+  "instansi": "Universitas Jenderal Soedirman",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0072",
+  "nama": "Jihan Maitsa Nisrina",
+  "tim": "Kimpul creative team",
+  "instansi": "Universitas Pancasakti Tegal",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0095",
+  "nama": "Kanaya Putri",
+  "tim": "Tim Anadan",
+  "instansi": "Universitas Diponegoro",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0076",
+  "nama": "Mad Rifal Sirijal",
+  "tim": "GondokGrow",
+  "instansi": "Universitas Pamulang Serang",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0069",
+  "nama": "Muh. Zulkifli Hasril",
+  "tim": "Eka cengen",
+  "instansi": "Universitas Muslim Indonesia",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0086",
+  "nama": "Muhammad Afif Rahman",
+  "tim": "Elite Preneur Team",
+  "instansi": "Universitas Andalas",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0093",
+  "nama": "Muhammad Raihan",
+  "tim": "Bismillah",
+  "instansi": "Politeknik Negeri Lhokseumawe",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0087",
+  "nama": "Muhammad Refan",
+  "tim": "Elite Preneur Team",
+  "instansi": "Universitas Andalas",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0096",
+  "nama": "Muhammad Shabilal Rosyad",
+  "tim": "Tim Anadan",
+  "instansi": "Universitas Diponegoro",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0083",
+  "nama": "Naufal Dwiputro",
+  "tim": "JawShine",
+  "instansi": "Universitas Jenderal Soedirman",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0071",
+  "nama": "Nur Eka Saputri",
+  "tim": "Eka cengen",
+  "instansi": "Universitas Muslim Indonesia",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0090",
+  "nama": "Riko Adit Kurniawan",
+  "tim": "Aura Mahal",
+  "instansi": "Universitas Negeri Surabaya",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0091",
+  "nama": "Siska Pratiwi",
+  "tim": "Aura Mahal",
+  "instansi": "Universitas Negeri Surabaya",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0077",
+  "nama": "Siti Koriatun Nisa",
+  "tim": "GondokGrow",
+  "instansi": "Universitas Pamulang Serang",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0075",
+  "nama": "Sugih Darmawan",
+  "tim": "GondokGrow",
+  "instansi": "Universitas Pamulang Serang",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 20 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0119",
+  "nama": "Al Fath Rifat Dafid Maulana",
+  "tim": "Benuaq Beauty",
+  "instansi": "Universitas Negeri Surabaya",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0117",
+  "nama": "Anggelica Sarah Paramitha",
+  "tim": "ROMTERA",
+  "instansi": "Universitas Muhammadiyah Purwokerto",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0109",
+  "nama": "Asherenly Jovio Masrikat",
+  "tim": "Trio Manja",
+  "instansi": "President University",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0101",
+  "nama": "Aufa Nasywa Mianjani",
+  "tim": "NUTRISEA",
+  "instansi": "Universitas Padjadjaran",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0107",
+  "nama": "Azka Laudita",
+  "tim": "3uphoria",
+  "instansi": "Perbanas Institute",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0106",
+  "nama": "Berlian Aiyla Karnezi",
+  "tim": "3uphoria",
+  "instansi": "Perbanas Institute",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0118",
+  "nama": "Bunga Aulia Maharani",
+  "tim": "ROMTERA",
+  "instansi": "Universitas Muhammadiyah Purwokerto",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0114",
+  "nama": "Efapras Panjaitan",
+  "tim": "TOLU Rittik",
+  "instansi": "Institut Teknologi Sumatera (ITERA)",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0115",
+  "nama": "Fatrisya Tarigan",
+  "tim": "TOLU Rittik",
+  "instansi": "Institut Teknologi Sumatera (ITERA)",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0116",
+  "nama": "Ibnu Muhamad Nurrohim",
+  "tim": "ROMTERA",
+  "instansi": "Universitas Muhammadiyah Purwokerto",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0108",
+  "nama": "Jong Meilyn Alifia Nor Verizka",
+  "tim": "3uphoria",
+  "instansi": "Perbanas Institute",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0112",
+  "nama": "Kevin Emmanuel Kurniawan",
+  "tim": "Jeje",
+  "instansi": "Universitas Kristen Petra",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0103",
+  "nama": "Maolina Mutiara Khasanah",
+  "tim": "Satarakasa",
+  "instansi": "Universitas Negeri Semarang",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0099",
+  "nama": "Muhamad Faki Al Habsyie",
+  "tim": "Sareki",
+  "instansi": "Universitas Airlangga",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0111",
+  "nama": "Muhammad Herdani Alamsyah",
+  "tim": "Trio Manja",
+  "instansi": "President University",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0110",
+  "nama": "Muhammad Salman",
+  "tim": "Trio Manja",
+  "instansi": "President University",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0104",
+  "nama": "Nadira Aqilla Tsaqib",
+  "tim": "Npreneur",
+  "instansi": "Universitas Indonesia Membangun (INABA)",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0105",
+  "nama": "Nayra Khairina Zain",
+  "tim": "Npreneur",
+  "instansi": "Universitas Indonesia Membangun (INABA)",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0100",
+  "nama": "Nayza kafka nafisa",
+  "tim": "NUTRISEA",
+  "instansi": "Universitas Padjadjaran",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0113",
+  "nama": "Ocha Chyntia Siringo-ringo",
+  "tim": "TOLU Rittik",
+  "instansi": "Institut Teknologi Sumatera (ITERA)",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0097",
+  "nama": "Rezvan Fardad Fuadi",
+  "tim": "Sareki",
+  "instansi": "Universitas Airlangga",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0098",
+  "nama": "Satrio Anggoro",
+  "tim": "Sareki",
+  "instansi": "Universitas Airlangga",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0102",
+  "nama": "Silvi Maharani Setiaji",
+  "tim": "NUTRISEA",
+  "instansi": "Universitas Padjadjaran",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Top 30 Finalist",
+  "tier": "bronze"
+ },
+ {
+  "id": "IEF26-SPEC-M0128",
+  "nama": "Ahmad Nabil Hendrawan",
+  "tim": "Relumni4",
+  "instansi": "Universitas Darul Ulum Islamic Centre Sudirman (UNDARIS)",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "AgriTech & F&B",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0141",
+  "nama": "Amirullah",
+  "tim": "Bismillah",
+  "instansi": "Politeknik Negeri Lhokseumawe",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "Edutech",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0121",
+  "nama": "Azmi Nur Azizah",
+  "tim": "Bismillah Doa Ibu",
+  "instansi": "Universitas Negeri Malang",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "Healthcare & Wellness",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0120",
+  "nama": "Dhaifullah Gymnastiar Farras",
+  "tim": "Bismillah Doa Ibu",
+  "instansi": "Universitas Negeri Malang",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "Healthcare & Wellness",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0135",
+  "nama": "Dwi Ananda",
+  "tim": "Synora",
+  "instansi": "Universitas Teuku Umar",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "Social Enterprise",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0137",
+  "nama": "Erich Raditya",
+  "tim": "Cocoken",
+  "instansi": "Universitas Sebelas Maret",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "Tech, Hardware & AI",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0132",
+  "nama": "Firna Yulita Pasaribu",
+  "tim": "Lupa Turu",
+  "instansi": "IPB University",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "Retail & Supply Chain",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0136",
+  "nama": "Fityan Aqilla Achmad",
+  "tim": "Cocoken",
+  "instansi": "Universitas Sebelas Maret",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "Tech, Hardware & AI",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0125",
+  "nama": "indah Bila Rahmawati",
+  "tim": "Tim Phinisi",
+  "instansi": "Universitas Negeri Makassar",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "Creative Economy & Tourism",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0127",
+  "nama": "Kristin Setyorini",
+  "tim": "Relumni4",
+  "instansi": "Universitas Sebelas Maret",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "AgriTech & F&B",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0138",
+  "nama": "Muchammad Urvan Gibran Ad'dhuha Bi Abra",
+  "tim": "Three of a Kind",
+  "instansi": "Politeknik Keuangan Negara STAN",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "Fintech",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0123",
+  "nama": "Muh Syarif Hidayatullah Afdal Aspan",
+  "tim": "Tim Phinisi",
+  "instansi": "Universitas Negeri Makassar",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "Creative Economy & Tourism",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0142",
+  "nama": "Muhammad Raihan",
+  "tim": "Bismillah",
+  "instansi": "Politeknik Negeri Lhokseumawe",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "Edutech",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0140",
+  "nama": "Muhammad Rifqi Rasyiddin",
+  "tim": "Three of a Kind",
+  "instansi": "Politeknik Keuangan Negara STAN",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "Fintech",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0130",
+  "nama": "Nada Lathifah Khoirunissa",
+  "tim": "TRIONA TEAM",
+  "instansi": "Universitas Pembangunan Nasional \"Veteran\" Yogyakarta",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "Green Business & Sustainability",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0131",
+  "nama": "Nadia Salsabila Adni",
+  "tim": "TRIONA TEAM",
+  "instansi": "Universitas Pembangunan Nasional \"Veteran\" Yogyakarta",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "Green Business & Sustainability",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0126",
+  "nama": "Najib 'Ali",
+  "tim": "Relumni4",
+  "instansi": "Polbangtan YoMa",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "AgriTech & F&B",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0129",
+  "nama": "Najlaa Rahmita Salmaa",
+  "tim": "TRIONA TEAM",
+  "instansi": "Universitas Pembangunan Nasional \"Veteran\" Yogyakarta",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "Green Business & Sustainability",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0134",
+  "nama": "Nelda Wita",
+  "tim": "Synora",
+  "instansi": "Universitas Teuku Umar",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "Social Enterprise",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0122",
+  "nama": "Nuria Alfisana Yudha",
+  "tim": "Bismillah Doa Ibu",
+  "instansi": "Universitas Negeri Malang",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "Healthcare & Wellness",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0133",
+  "nama": "Nurul Hamidiah Qutsi",
+  "tim": "Lupa Turu",
+  "instansi": "IPB University",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "Retail & Supply Chain",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0139",
+  "nama": "Razzan Fikri Putera Wahydra",
+  "tim": "Three of a Kind",
+  "instansi": "Politeknik Keuangan Negara STAN",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "Fintech",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0124",
+  "nama": "Wahda Putri Maulia",
+  "tim": "Tim Phinisi",
+  "instansi": "Universitas Negeri Makassar",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "Creative Economy & Tourism",
+  "predikat": "Best of Sub Theme",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0144",
+  "nama": "Asmalinda Azis",
+  "tim": "Eka cengen",
+  "instansi": "Universitas Muslim Indonesia",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Best Innovation Award",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0143",
+  "nama": "Muh. Zulkifli Hasril",
+  "tim": "Eka cengen",
+  "instansi": "Universitas Muslim Indonesia",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Best Innovation Award",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0145",
+  "nama": "Nur Eka Saputri",
+  "tim": "Eka cengen",
+  "instansi": "Universitas Muslim Indonesia",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Best Innovation Award",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0148",
+  "nama": "Afifatus Zahro",
+  "tim": "Insyaallah Best Team",
+  "instansi": "Universitas Negeri Yogyakarta",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Best Design Award",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0146",
+  "nama": "Dela Ameliawati",
+  "tim": "Insyaallah Best Team",
+  "instansi": "Universitas Negeri Yogyakarta",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Best Design Award",
+  "tier": "special"
+ },
+ {
+  "id": "IEF26-SPEC-M0147",
+  "nama": "Nur Indah Aulia",
+  "tim": "Insyaallah Best Team",
+  "instansi": "Universitas Negeri Yogyakarta",
+  "kategori": "Mahasiswa & Umum",
+  "subtema": "",
+  "predikat": "Best Design Award",
+  "tier": "special"
+ },
+ {
   "id": "IEF26-GOLD-S0003",
   "nama": "Fredrich Gerrald Choekoerde",
   "tim": "The Fantastic 3",
