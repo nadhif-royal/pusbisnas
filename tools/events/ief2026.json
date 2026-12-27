@@ -121,5 +121,14 @@
   "share_mentions": [
     "@pusbisnas",
     "@mudaberdayaindonesia"
+  ],
+  "category_issue_dates": {
+    "Mahasiswa & Umum": "2026-12-27"
+  },
+  "category_issue_tiers": [
+    "gold",
+    "silver",
+    "bronze",
+    "special"
   ]
 }

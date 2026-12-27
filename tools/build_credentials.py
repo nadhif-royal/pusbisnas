@@ -166,6 +166,8 @@ def render(cfg, row, tier, badge, shown):
         award = f"{award} Kategori {row['kategori']}"
     cert_name = f"{award}, {cfg['label']}"
     issue = cfg["tiers"][tier].get("issue_date", cfg["issue_date"])
+    if tier in cfg.get("category_issue_tiers", []):  # tanggal SK bisa berbeda per kategori (hanya tier penghargaan)
+        issue = cfg.get("category_issue_dates", {}).get(row["kategori"], issue)
     year, month, day = (int(x) for x in issue.split("-"))
     params = {"startTask": "CERTIFICATION_NAME", "name": cert_name}
     if cfg.get("linkedin_organization_id"):
