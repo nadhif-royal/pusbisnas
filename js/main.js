@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
         counterObserver.observe(area);
     });
 
-    /* --- 4. Dynamic Marquee Generation (332 Institutions) --- */
+    /* --- 4. Dynamic Marquee Generation (334 Institutions) --- */
     // Daftar urut A-Z. Dibagi selang-seling ke dua baris supaya tiap baris tetap A-Z dan jenis institusi bercampur.
     const institutions = [
         "Binus University",
@@ -151,6 +151,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "Sekolah Tinggi Ilmu Ekonomi YKPN",
         "Sekolah Tinggi Perpajakan Indonesia",
         "Sekolah Tinggi Teknologi Pomosda",
+        "Shanghai University (Tiongkok)",
         "SMA Al Falah Darmo Surabaya",
         "SMA Al Hikmah Surabaya",
         "SMA Avicenna Jagakarsa",
@@ -288,6 +289,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "Universitas BPD",
         "Universitas Brawijaya",
         "Universitas Bunda Mulia",
+        "Universitas Ciputra Jakarta",
         "Universitas Ciputra Makassar",
         "Universitas Ciputra Surabaya",
         "Universitas Darul Ulum Islamic Centre Sudirman",
