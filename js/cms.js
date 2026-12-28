@@ -16,7 +16,7 @@ const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '
 function slidesOf(d) {
     let list = Array.isArray(d.image_urls) ? d.image_urls : String(d.image_urls || '').split(/[\n,]+/);
     list = list.map(x => String(x).trim()).filter(Boolean);
-    if (!list.length) {
+    if (list.length < 2) {  // field CMS hanya dianggap daftar slide bila berisi 2 URL atau lebih
         const hay = ((d.title || '') + ' ' + (d.modal_target || '')).toLowerCase();
         const hit = slidesStatic.find(x => x.match && hay.includes(String(x.match).toLowerCase()));
         if (hit && Array.isArray(hit.slides)) list = hit.slides.slice();
