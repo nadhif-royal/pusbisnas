@@ -4,10 +4,45 @@
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
 import { getFirestore, doc, getDoc, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
-import { sortOngoing, sortArsip } from "./ongoing-order.js";
+import { sortOngoing, sortArsip, isExclusive } from "./ongoing-order.js";
 
 // Path aset dari CMS kadang relatif (assets/...); jadikan absolut supaya benar dari subfolder seperti /riwayat/
 const asset = (u) => (u && !/^(?:[a-z][a-z0-9+.-]*:|\/|data:)/i.test(u)) ? '/' + u : (u || '');
+// Poster multi-slide: daftar slide dari field CMS "image_urls" (satu URL per baris atau dipisah koma),
+// atau dari data/poster-slides.json (dicocokkan dengan judul). Slide terakhir sebaiknya QR/link pendaftaran.
+let slidesStatic = [];
+const slidesPromise = fetch('/data/poster-slides.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).catch(() => []);
+const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function slidesOf(d) {
+    let list = Array.isArray(d.image_urls) ? d.image_urls : String(d.image_urls || '').split(/[\n,]+/);
+    list = list.map(x => String(x).trim()).filter(Boolean);
+    if (!list.length) {
+        const hay = ((d.title || '') + ' ' + (d.modal_target || '')).toLowerCase();
+        const hit = slidesStatic.find(x => x.match && hay.includes(String(x.match).toLowerCase()));
+        if (hit && Array.isArray(hit.slides)) list = hit.slides.slice();
+    }
+    if (!list.length && d.image_url) list = [d.image_url];
+    return list;
+}
+function posterMedia(d, eager, inModal) {
+    const slides = slidesOf(d);
+    const alt = 'Poster ' + esc(inModal ? d.modal_title : d.title);
+    const load = eager ? 'fetchpriority="high"' : 'loading="lazy"';
+    const wrapCb = inModal ? '' : ` onload="this.parentNode.classList.add('is-loaded')"`;
+    const wrapErr = inModal ? '' : `;this.parentNode.classList.add('is-loaded')`;
+    if (slides.length <= 1) {
+        return `<img src="${asset(slides[0] || d.image_url)}" alt="${alt}" class="poster-img" decoding="async" ${load}${wrapCb} onerror="this.style.visibility='hidden'${wrapErr}">`;
+    }
+    const imgs = slides.map((u, i) => `<img src="${asset(u)}" alt="${alt}, slide ${i + 1} dari ${slides.length}" class="poster-img ps-slide" decoding="async" ${i === 0 ? load : 'loading="lazy"'}${i === 0 ? wrapCb : ''} onerror="this.style.visibility='hidden'${i === 0 ? wrapErr : ''}">`).join('');
+    const dots = slides.map((_, i) => `<button type="button" class="ps-dot${i === 0 ? ' on' : ''}" data-i="${i}" aria-label="Slide ${i + 1}"></button>`).join('');
+    return `<div class="ps" data-ps>
+        <div class="ps-track" tabindex="0" aria-label="Slide poster, geser untuk melihat selanjutnya">${imgs}</div>
+        <button type="button" class="ps-btn ps-prev" aria-label="Slide sebelumnya"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+        <button type="button" class="ps-btn ps-next" aria-label="Slide berikutnya"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+        <span class="ps-count" aria-hidden="true">1/${slides.length}</span>
+        <div class="ps-dots">${dots}</div>
+    </div>`;
+}
 const statusClass = (s) => /tutup|berakhir|selesai|closed/i.test(s || '') ? ' is-closed' : '';
 
 // Cache lokal (stale-while-revalidate): kunjungan berikutnya langsung menampilkan data terakhir,
@@ -97,6 +132,7 @@ async function loadOngoingCompetitions() {
 
     if (gridKontainer && modalKontainer) {
         try {
+            slidesStatic = await slidesPromise;
             const renderOngoing = (ongoingData) => {
             const gridParts = [];
             const modalParts = [];
@@ -104,10 +140,11 @@ async function loadOngoingCompetitions() {
             ongoingData.forEach((data, idx) => {
                 // 1. RAKIT HTML KARTU LOMBA
                 const cardHTML = `
-                <div class="poster-card${data.kemitraan === 'official' ? ' is-official' : ''}" data-aos="fade-up" data-aos-duration="800">
+                <div class="poster-card${data.kemitraan === 'official' ? ' is-official' : ''}${isExclusive(data) ? ' is-exclusive' : ''}" data-aos="fade-up" data-aos-duration="800">
+                    ${isExclusive(data) ? '<div class="exclusive-ribbon" title="Kompetisi eksklusif"><i class="fas fa-star" aria-hidden="true"></i> Exclusive</div>' : ''}
                     ${data.kemitraan === 'official' ? '<div class="official-pin" title="Diselenggarakan atau dinaungi Pusbisnas"><i class="fas fa-thumbtack" aria-hidden="true"></i> Official Pusbisnas</div>' : ''}
                     <div class="poster-img-wrapper img-wait">
-                        <img src="${asset(data.image_url)}" alt="Poster ${data.title || ''}" class="poster-img" decoding="async" ${idx < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} onload="this.parentNode.classList.add('is-loaded')" onerror="this.style.visibility='hidden';this.parentNode.classList.add('is-loaded')">
+                        ${posterMedia(data, idx < 2, false)}
                     </div>
                     <div class="poster-content">
                         ${data.status ? `<span class="status-pill${statusClass(data.status)}">${data.status}</span>` : ''}
@@ -148,7 +185,7 @@ async function loadOngoingCompetitions() {
                             <div class="modal-body">
                                 <div class="modal-split">
                                     <div class="modal-left">
-                                        <img src="${asset(data.image_url)}" alt="Poster ${data.modal_title}" loading="lazy" decoding="async">
+                                        ${posterMedia(data, false, true)}
                                     </div>
                                     <div class="modal-right">
                                         <div class="modal-section">

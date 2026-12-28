@@ -48,3 +48,32 @@ body.light-mode .cta-pair-alt:hover { color: #0B1121; }
 
 /* Pendaftaran ditutup: pill abu-abu agar beda dari status buka */
 .status-pill.is-closed { background: rgba(148, 163, 184, .95); color: #0b1121; }
+
+/* Slider poster multi-slide */
+.ps { position: relative; width: 100%; height: 100%; }
+.ps-track { display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; outline-offset: -3px; }
+.ps-track::-webkit-scrollbar { display: none; }
+.ps-slide { flex: 0 0 100%; width: 100%; height: 100%; scroll-snap-align: start; object-fit: cover; }
+.poster-card:hover .ps-slide { transform: none; }
+.poster-img-wrapper:has(.ps) { aspect-ratio: 4 / 5; }
+.modal-left .ps { height: auto; aspect-ratio: 4 / 5; }
+.modal-left .ps-slide { object-fit: contain; }
+.ps-btn { position: absolute; top: 50%; z-index: 2; width: 38px; height: 38px; margin-top: -19px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; color: #fff; background: rgba(8, 14, 25, .62); backdrop-filter: blur(4px); cursor: pointer; opacity: .85; transition: opacity .25s, transform .25s, background .25s; }
+.ps-prev { left: 10px; } .ps-next { right: 10px; }
+.ps-btn:hover, .ps-btn:focus-visible { opacity: 1; background: rgba(200, 157, 40, .9); color: #1a1405; transform: scale(1.08); }
+.ps.at-start .ps-prev, .ps.at-end .ps-next { opacity: 0; pointer-events: none; }
+.ps-count { position: absolute; z-index: 2; left: 12px; bottom: 36px; padding: 3px 10px; border-radius: 999px; font-size: .72rem; font-weight: 700; color: #fff; background: rgba(8, 14, 25, .7); }
+.ps-dots { position: absolute; z-index: 2; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 7px; pointer-events: none; }
+.ps-dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: rgba(255,255,255,.6); box-shadow: 0 0 0 1px rgba(0,0,0,.25); cursor: pointer; pointer-events: auto; transition: width .3s, background .3s; }
+.ps-dot.on { width: 24px; background: var(--gold-main); }
+@media (hover: none) { .ps-btn { display: none; } }
+
+/* Kartu eksklusif: border emas bergerak, bintang, selalu paling kiri */
+.poster-card.is-exclusive { border: 2px solid transparent; background: linear-gradient(var(--navy-card, #0f1b33), var(--navy-card, #0f1b33)) padding-box, linear-gradient(120deg, #f6e08e, #c89d28, #fff1b8, #b88a1f, #f6e08e) border-box; background-size: 100% 100%, 300% 300%; animation: exShine 5s linear infinite; box-shadow: 0 0 0 5px rgba(200, 157, 40, .28), 0 0 52px rgba(232, 199, 102, .55), 0 18px 40px rgba(0, 0, 0, .4); }
+@media (min-width: 1025px) { .poster-card.is-exclusive:not(:hover) { transform: scale(1.025); } }
+body.light-mode .poster-card.is-exclusive { background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, #f6e08e, #c89d28, #fff1b8, #b88a1f, #f6e08e) border-box; background-size: 100% 100%, 300% 300%; }
+@keyframes exShine { to { background-position: 0 0, 300% 0; } }
+.exclusive-ribbon { position: absolute; z-index: 4; top: 14px; left: -6px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px 6px 12px; font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #1a1405; background: linear-gradient(135deg, #fff1b8, #e8c766 45%, #c89d28); border-radius: 0 999px 999px 0; box-shadow: 0 6px 16px rgba(0, 0, 0, .35); }
+.exclusive-ribbon i { animation: exPulse 1.8s ease-in-out infinite; }
+@keyframes exPulse { 50% { transform: scale(1.35) rotate(18deg); } }
+@media (prefers-reduced-motion: reduce) { .poster-card.is-exclusive, .exclusive-ribbon i { animation: none; } .ps-track { scroll-behavior: auto; } }

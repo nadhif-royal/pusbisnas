@@ -180,6 +180,22 @@
                             <p class="text-xs text-gray-400 mt-1">Isi hanya jika halaman sudah terbit di situs ini dan jenis kemitraannya Official. Tombol "Halaman Resmi Kompetisi" akan muncul di kartu Ongoing. Wajib diawali garis miring.</p>
                         </div>
 
+                        <!-- Slide poster tambahan -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1" for="input-image-urls">Slide Poster (Opsional)</label>
+                            <textarea id="input-image-urls" rows="4" class="w-full px-4 py-2 bg-gray-800 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-yellow-500 outline-none" placeholder="assets/poster-1.webp&#10;assets/poster-2.webp&#10;assets/qr-pendaftaran.webp"></textarea>
+                            <p class="text-xs text-gray-400 mt-1">Satu URL per baris, urutan = urutan geser. Taruh QR/link pendaftaran di baris terakhir. Kosongkan bila posternya hanya satu gambar.</p>
+                        </div>
+
+                        <!-- Sorotan -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1" for="input-sorotan">Sorotan Kartu</label>
+                            <select id="input-sorotan" class="w-full px-4 py-2 bg-gray-800 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-yellow-500 outline-none">
+                                <option value="">Biasa</option>
+                                <option value="exclusive">Exclusive (border emas, bintang, selalu paling kiri)</option>
+                            </select>
+                        </div>
+
                         <!-- ================= AREA ONGOING ================= -->
                         <div class="ongoing-only" style="display: block;">
                             <label class="block text-sm font-medium text-gray-300 mb-1">Status Pendaftaran</label>

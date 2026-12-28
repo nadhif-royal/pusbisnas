@@ -1,0 +1,12 @@
+[
+  {
+    "match": "acustic",
+    "note": "Poster multi-slide. Urutan slide = urutan geser. QR/link pendaftaran harus di slide terakhir. Bisa digantikan field image_urls di CMS.",
+    "slides": [
+      "/assets/acustic2026/slide-1-fotografi.webp",
+      "/assets/acustic2026/slide-2-essai.webp",
+      "/assets/acustic2026/slide-3-poster.webp",
+      "/assets/acustic2026/slide-4-link-pendaftaran.webp"
+    ]
+  }
+]

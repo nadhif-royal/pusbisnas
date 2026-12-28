@@ -23,7 +23,20 @@ export function urutanOf(d) {
 // 1) yang punya urutan tampil lebih dulu, naik menurut angka;
 // 2) sesama angka atau sesama kosong: menurut bobot status;
 // 3) sisanya mempertahankan urutan awal (sort bawaan browser bersifat stabil).
+// Kartu eksklusif (Golden Quill) selalu paling kiri; kartu ACUSTIC dikunci tepat di sebelah kanannya.
+// Penanda: field "sorotan" = "exclusive", atau judul memuat "Golden Quill" / "ACUSTIC".
+export const isExclusive = (d) => !!d && (d.sorotan === "exclusive" || /golden\s*quill/i.test(d.title || ""));
+const isPinnedNext = (d) => !!d && /acustic/i.test(d.title || "");
+
 export function sortOngoing(list) {
+    const sorted = sortBase(list);
+    const ex = sorted.filter(isExclusive);
+    const next = sorted.filter(d => !isExclusive(d) && isPinnedNext(d));
+    const rest = sorted.filter(d => !isExclusive(d) && !isPinnedNext(d));
+    return [...ex, ...next, ...rest];
+}
+
+function sortBase(list) {
     return list.slice().sort((a, b) => {
         const uA = urutanOf(a);
         const uB = urutanOf(b);

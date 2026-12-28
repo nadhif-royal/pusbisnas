@@ -141,6 +141,8 @@ window.editData = async (id, collectionType) => {
             document.getElementById("input-title").value = data.title || "";
             document.getElementById("input-kemitraan").value = data.kemitraan === "official" ? "official" : "medpart";
             document.getElementById("input-halaman-url").value = data.halaman_url || "";
+            document.getElementById("input-image-urls").value = Array.isArray(data.image_urls) ? data.image_urls.join("\n") : (data.image_urls || "");
+            document.getElementById("input-sorotan").value = data.sorotan === "exclusive" ? "exclusive" : "";
             document.getElementById("input-modal-theme").value = data.modal_theme || data.desc || "";
             
             // Isi Instagram jika ada
@@ -242,6 +244,8 @@ if (adminForm) {
                 title: titleValue,
                 kemitraan: document.getElementById("input-kemitraan").value === "official" ? "official" : "medpart",
                 halaman_url: (document.getElementById("input-halaman-url").value || "").trim(),
+                image_urls: (document.getElementById("input-image-urls").value || "").trim(),
+                sorotan: document.getElementById("input-sorotan").value === "exclusive" ? "exclusive" : "",
                 ig1_handle: ig1Handle,
                 ig1_url: ig1Url,
                 ig2_handle: ig2Handle,
