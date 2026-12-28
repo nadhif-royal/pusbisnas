@@ -77,3 +77,5 @@ body.light-mode .poster-card.is-exclusive { background: linear-gradient(#fff, #f
 .exclusive-ribbon i { animation: exPulse 1.8s ease-in-out infinite; }
 @keyframes exPulse { 50% { transform: scale(1.35) rotate(18deg); } }
 @media (prefers-reduced-motion: reduce) { .poster-card.is-exclusive, .exclusive-ribbon i { animation: none; } .ps-track { scroll-behavior: auto; } }
+.poster-img-wrapper:has(.ps)::after { display: none; }
+.poster-img-wrapper:has(.ps) { background: #0B1121; }

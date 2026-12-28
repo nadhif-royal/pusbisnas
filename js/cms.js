@@ -19,7 +19,7 @@ function slidesOf(d) {
     if (list.length < 2) {  // field CMS hanya dianggap daftar slide bila berisi 2 URL atau lebih
         const hay = ((d.title || '') + ' ' + (d.modal_target || '')).toLowerCase();
         const hit = slidesStatic.find(x => x.match && hay.includes(String(x.match).toLowerCase()));
-        if (hit && Array.isArray(hit.slides)) list = hit.slides.slice();
+        if (hit && Array.isArray(hit.slides)) { list = hit.slides.slice(); list.thumbs = !!hit.thumbs540; }
     }
     if (!list.length && d.image_url) list = [d.image_url];
     return list;
@@ -33,7 +33,7 @@ function posterMedia(d, eager, inModal) {
     if (slides.length <= 1) {
         return `<img src="${asset(slides[0] || d.image_url)}" alt="${alt}" class="poster-img" decoding="async" ${load}${wrapCb} onerror="this.style.visibility='hidden'${wrapErr}">`;
     }
-    const imgs = slides.map((u, i) => `<img src="${asset(u)}" alt="${alt}, slide ${i + 1} dari ${slides.length}" class="poster-img ps-slide" decoding="async" ${i === 0 ? load : 'loading="lazy"'}${i === 0 ? wrapCb : ''} onerror="this.style.visibility='hidden'${i === 0 ? wrapErr : ''}">`).join('');
+    const imgs = slides.map((u, i) => `<img src="${asset(u)}"${(slides.thumbs && !inModal) ? ` srcset="${asset(u.replace(/\.webp$/, '-540.webp'))} 540w, ${asset(u)} 1080w" sizes="(max-width: 768px) 92vw, 340px"` : ''} alt="${alt}, slide ${i + 1} dari ${slides.length}" class="poster-img ps-slide" decoding="async" ${inModal ? 'loading="lazy"' : (i === 0 ? load : 'fetchpriority="low"')}${i === 0 ? wrapCb : ''} onerror="this.style.visibility='hidden'${i === 0 ? wrapErr : ''}">`).join('');
     const dots = slides.map((_, i) => `<button type="button" class="ps-dot${i === 0 ? ' on' : ''}" data-i="${i}" aria-label="Slide ${i + 1}"></button>`).join('');
     return `<div class="ps" data-ps>
         <div class="ps-track" tabindex="0" aria-label="Slide poster, geser untuk melihat selanjutnya">${imgs}</div>
