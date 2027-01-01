@@ -238,3 +238,28 @@ body.light-mode .an-card a:hover, body.light-mode .tm-card:hover { border-color:
 @media (max-width: 1024px) { .an-feature { grid-template-columns: 1fr; } .an-vis { min-height: 260px; } .an-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 680px) { .an-section { padding-top: 48px; } .an-grid { grid-template-columns: 1fr; } .an-feat-body { padding: 24px 20px; } .tm-nav { display: none; } .tm-stage { display: block; } }
 @media (prefers-reduced-motion: reduce) { .rv-pre { opacity: 1; transform: none; transition: none; } .tm-track, .tm-card, .an-card a, .tm-qi { transition: none; } .tm-card:hover, .an-card a:hover { transform: none; } }
+
+/* Hero: aksi ganda dan bukti angka */
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.hero-alt { display: inline-flex; align-items: center; padding: 13px 28px; font-weight: 600; text-decoration: none; }
+.hero-alt:hover { background: rgba(200, 157, 40, .14); }
+.hero-proof { list-style: none; margin: 38px auto 0; padding: 0; max-width: 860px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.hero-proof li { padding: 16px 10px; border-radius: 16px; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, .04); backdrop-filter: blur(6px); transition: transform .3s ease, border-color .3s ease; }
+.hero-proof li:hover { transform: translateY(-4px); border-color: var(--gold-main); }
+.hero-proof strong { display: block; font-family: 'Playfair Display', serif; font-size: clamp(1.4rem, 3.2vw, 2rem); line-height: 1.1; color: var(--gold-light); }
+.hero-proof span { display: block; margin-top: 6px; font-size: .74rem; line-height: 1.4; color: var(--text-muted); }
+.hero-proof-note { margin: 12px 0 0; font-size: .7rem; color: var(--text-muted); opacity: .8; }
+body.light-mode .hero-proof li { background: rgba(255, 255, 255, .7); border-color: rgba(11, 17, 33, .12); }
+body.light-mode .hero-proof strong { color: var(--gold-ink); }
+@media (max-width: 680px) { .hero-proof { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 28px; } .hero-actions { flex-direction: column; align-items: stretch; } .hero-alt, .hero-actions .btn-gold-solid { justify-content: center; text-align: center; } }
+
+/* Tombol WhatsApp melayang */
+.wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 900; display: inline-flex; align-items: center; gap: 0; height: 54px; padding: 0 15px; border-radius: 999px; color: #fff; background: #1faa59; box-shadow: 0 10px 26px rgba(0, 0, 0, .35); text-decoration: none; font-weight: 600; font-size: .86rem; overflow: hidden; transition: gap .3s ease, padding .3s ease, transform .25s ease, box-shadow .25s ease; }
+.wa-float svg { width: 26px; height: 26px; flex: none; }
+.wa-float span { max-width: 0; opacity: 0; white-space: nowrap; transition: max-width .35s ease, opacity .25s ease; }
+.wa-float:hover, .wa-float:focus-visible { gap: 9px; padding: 0 20px 0 15px; transform: translateY(-3px); box-shadow: 0 14px 32px rgba(31, 170, 89, .45); }
+.wa-float:hover span, .wa-float:focus-visible span { max-width: 140px; opacity: 1; }
+@media (max-width: 680px) { .wa-float { right: 14px; bottom: 14px; height: 50px; } }
+@media (prefers-reduced-motion: reduce) { .wa-float, .wa-float span, .hero-proof li { transition: none; } }
+.hero .hero-proof-note, .hero-content .hero-proof-note { font-size: .72rem; line-height: 1.5; max-width: 620px; margin: 14px auto 0; }
+.hero .hero-proof span { font-size: .74rem; }
